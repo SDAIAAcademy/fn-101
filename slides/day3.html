@@ -6,7 +6,7 @@
   <div class="kicker">Drill 3 · AI off</div>
   <h1>Read a traceback · 10 minutes</h1>
   <div class="timer" data-minutes="10"></div>
-  <p class="lead">One program, the traceback it ended with, five questions: <code>labs/drills/day3.md</code>. On paper, no computer, no assistant.</p>
+  <p class="lead">A program, its traceback, five questions: <code>labs/drills/day3.md</code>. On paper, no assistant.</p>
   <aside class="notes"><p>Press T. The traceback has three frames and ends in a ValueError on the text N/A. Question 3 asks for the chain of calls read from the bottom up; session 4 returns to it. Answers: labs/solutions/drills.md.</p></aside>
 </section>
 
@@ -14,16 +14,16 @@
   <div class="kicker">Review of Day 2</div>
   <h2>Which collection answers the question?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">For each of 17,690 rows you must decide whether its meter id is one of the 600 registered ids. Which choice keeps the whole job to one pass with one step per row?</p>
+    <p class="lead">For each of 17,690 rows, is its meter id one of the 600 registered ids? Which choice needs one step per row?</p>
     <div class="opts">
       <div class="opt" data-why="Searches up to 600 ids for every row: the loop inside a loop of yesterday's timing">A list of the registered ids, tested with <code>in</code></div>
       <div class="opt" data-why="Sorting makes the list tidy, and in on a list still walks it item by item">A sorted list of the registered ids, tested with <code>in</code></div>
       <div class="opt" data-ok>A set of the registered ids, tested with <code>in</code></div>
       <div class="opt" data-why="A generator can be walked once: the second row would find it empty">A generator of the registered ids, tested with <code>in</code></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A set answers membership in one step whatever its size. This is the <code>known</code> argument of every validation function this week.</div>
+    <div class="callout tip why"><b>Why.</b> A set answers membership in one step, whatever its size.</div>
   </div>
-  <aside class="notes"><p>Answer: the set. The fourth option connects yesterday's two sessions: a generator is consumed by the first search.</p></aside>
+  <aside class="notes"><p>This is the known argument of every validation function this week. Answer: the set. The fourth option connects yesterday's two sessions: a generator is consumed by the first search.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -40,13 +40,13 @@
           newline="") as file:
     rows = list(csv.DictReader(file))</code></pre>
     <ul class="bullets">
-      <li><code>with</code>: the file is closed when the block ends, also when an error happens inside it</li>
-      <li><code>encoding="utf-8"</code>: you decide how bytes become text, not the machine you happen to be on</li>
-      <li><code>newline=""</code>: for CSV, let the csv module handle line ends, so that a line break inside a quoted cell survives</li>
+      <li><code>with</code>: the file is closed when the block ends, even after an error</li>
+      <li><code>encoding="utf-8"</code>: you decide how bytes become text, not the machine</li>
+      <li><code>newline=""</code>: for CSV, the csv module handles line ends</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Leave the encoding out and the same script reads Arabic on one laptop and crashes on the next. Session 2 shows it.</div>
-  <aside class="notes"><p>The forty-line script of Day 1 used open and close by hand. From today every open is a with. The newline argument is what the csv documentation asks for; say it once and move on.</p></aside>
+  <div class="callout warn mt"><b>What goes wrong.</b> No encoding: Arabic reads on one laptop and crashes on the next.</div>
+  <aside class="notes"><p>With newline="", a line break inside a quoted cell survives. Session 2 shows the encoding failure. The forty-line script of Day 1 used open and close by hand. From today every open is a with. The newline argument is what the csv documentation asks for; say it once and move on.</p></aside>
 </section>
 
 <section class="slide" id="csv-everything-is-text" data-lo="LO3" data-label="CSV">
@@ -60,9 +60,9 @@
 >>> row["consumption_m3"] * 2
 '5.3995.399'</code></pre>
     <ul class="bullets">
-      <li><code>csv.DictReader</code> uses the header line as keys: one <code>dict[str, str]</code> per row</li>
-      <li>CSV has no types. <code>'5.399'</code> is five characters until you call <code>float</code></li>
-      <li>Convert in one place, at the door, and reject there what will not convert</li>
+      <li><code>csv.DictReader</code>: one <code>dict[str, str]</code> per row, keyed by the header</li>
+      <li>CSV has no types: <code>'5.399'</code> is text until <code>float</code></li>
+      <li>Convert at the door; reject there what will not convert</li>
     </ul>
   </div>
   <aside class="notes"><p>The doubled text is the classic first surprise; a type checker catches the next one, text plus number. The row is the first data row of the month file. "At the door" is Miqyas's parse_row: text in, a typed Reading or a rejection out.</p></aside>
@@ -82,8 +82,8 @@ M-0580,2026-09-01,"0,361"</code></pre>
     </table>
   </div>
   <ul class="bullets mt">
-    <li>A spreadsheet set to a comma as the decimal mark writes numbers this way, in quotes</li>
-    <li>The month file has 7 such cells. The reader gets them whole; <code>float</code> then refuses them, and they are rejected as NOT_A_NUMBER with the text in the detail</li>
+    <li>A spreadsheet with a decimal comma writes numbers this way, in quotes</li>
+    <li>7 such cells: the reader keeps them whole; <code>float</code> refuses them (NOT_A_NUMBER)</li>
   </ul>
   <aside class="notes"><p>The two rows are lines 2 and 569 of the month file. The 7 cells are counted by the generator: 15 NOT_A_NUMBER rows, 8 with N/A and 7 with a decimal comma. Should the tool convert 0,361 to 0.361? Not silently: that is a decision for the metering team, and until they make it the row is reported.</p></aside>
 </section>
@@ -96,13 +96,13 @@ M-0580,2026-09-01,"0,361"</code></pre>
     for line in file:
         ticket = json.loads(line)</code></pre>
     <ul class="bullets">
-      <li>Each line stands alone: a broken line spoils one record, not the file</li>
-      <li>Records can be appended, and streamed with a generator</li>
-      <li>Unlike CSV, a value has a type: text, number, true or false, null, list, object</li>
+      <li>A broken line spoils one record, not the file</li>
+      <li>Records can be appended and streamed</li>
+      <li>Unlike CSV, values have types: text, number, true, false, null</li>
     </ul>
   </div>
-  <div class="card c-teal mt"><h4>At Manahil</h4><p class="small mb0">Each of the 400 tickets is one line with ten fields. The free text is Arabic, English or both in one sentence.</p></div>
-  <aside class="notes"><p>JSON Lines is also the usual format for logs, for model inputs and outputs and for evaluation sets, which is why the tracks ahead use it everywhere. json.loads returns "anything": a dictionary if the line is an object, and a list or a number if it is not; session 3 checks for that.</p></aside>
+  <div class="card c-teal mt"><h4>At Manahil</h4><p class="small mb0">400 tickets, one line each. Text in Arabic, English or both.</p></div>
+  <aside class="notes"><p>Each ticket has ten fields. JSON values can also be lists and objects. JSON Lines is also the usual format for logs, for model inputs and outputs and for evaluation sets, which is why the tracks ahead use it everywhere. json.loads returns "anything": a dictionary if the line is an object, and a list or a number if it is not; session 3 checks for that.</p></aside>
 </section>
 
 <section class="slide" id="write-reproducible" data-lo="LO3 LO6" data-label="Writing">
@@ -115,25 +115,25 @@ M-0580,2026-09-01,"0,361"</code></pre>
               ensure_ascii=False, indent=2)
     file.write("\n")</code></pre>
     <ul class="bullets">
-      <li><code>ensure_ascii=False</code>: Arabic is written as Arabic, not as escapes such as <code>ا</code></li>
-      <li><code>indent=2</code>: one field per line, so that two versions can be compared</li>
-      <li>Keys in a fixed order: build the dictionary from <code>sorted</code> names</li>
-      <li>No clock time inside the file: put that in the log</li>
+      <li><code>ensure_ascii=False</code>: Arabic stays Arabic, not escapes</li>
+      <li><code>indent=2</code>: one field per line, easy to compare</li>
+      <li>Keys in a fixed order, from <code>sorted</code> names</li>
+      <li>No clock time in the file: put it in the log</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Same input, same bytes.</b> Then "did anything change?" is answered by comparing two files, and Day 4's tool can prove it reruns.</div>
-  <aside class="notes"><p>Reproducibility is one criterion of the capstone rubric. The enemies are all on this slide: unordered sets, the current time, platform line ends, platform encodings.</p></aside>
+  <div class="callout tip mt"><b>Same input, same bytes.</b> Then two files answer "did anything change?".</div>
+  <aside class="notes"><p>Without ensure_ascii=False an Arabic letter is written as an escape code. Day 4's tool proves it reruns by comparing two outputs. Reproducibility is one criterion of the capstone rubric. The enemies are all on this slide: unordered sets, the current time, platform line ends, platform encodings.</p></aside>
 </section>
 
 <section class="slide" id="tickets-are-personal-data" data-lo="LO4" data-label="Personal data">
   <div class="kicker">Responsible use</div>
   <h2>A ticket is personal data in three places, and the third is easy to miss</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>The phone field</h4><p class="small mb0">Every ticket has one. Callbacks need to recognise it, not to show it: the last two digits are enough.</p></div>
-    <div class="card c-coral"><h4>The identity field</h4><p class="small mb0">No report needs it. It is never copied out of the input.</p></div>
-    <div class="card c-purple"><h4>The free text</h4><p class="small mb0">"Call me on 05…": 14 of the 400 texts hold a phone number the customer typed in.</p></div>
+    <div class="card c-coral"><h4>The phone field</h4><p class="small mb0">Callbacks need the last two digits, not the number.</p></div>
+    <div class="card c-coral"><h4>The identity field</h4><p class="small mb0">No report needs it. Never copied out.</p></div>
+    <div class="card c-purple"><h4>The free text</h4><p class="small mb0">"Call me on 05…": 14 of 400 texts hold a phone number.</p></div>
   </div>
-  <div class="callout warn mt"><b>Mask before anything is written, printed or logged.</b> A debug print of one ticket is a leak with a shorter name.</div>
+  <div class="callout warn mt"><b>Mask before anything is written, printed or logged.</b> A debug print is a leak too.</div>
   <aside class="notes"><p>All data here is synthetic; the habit is what the course teaches. The count of 14 is from the generator and from the reference run of lab 3.1. The national reference is the Personal Data Protection Law with its implementing regulation, listed in the sources; the slide makes no claim about their text. Also say: do not paste ticket lines into an assistant.</p></aside>
 </section>
 
@@ -147,27 +147,27 @@ M-0580,2026-09-01,"0,361"</code></pre>
       <tr class="hl"><td><code>\+?\d{9,}</code></td><td class="num">14 of 14</td></tr>
     </table>
     <ul class="bullets">
-      <li>Five customers typed their number in Arabic-Indic digits: <span class="ar">٠٥٥…</span></li>
-      <li>In Python, <code>\d</code> matches a digit of any script; <code>[0-9]</code> matches ten characters only</li>
-      <li>You find this by counting what the mask caught, not by reading the pattern</li>
+      <li>Five numbers are in Arabic-Indic digits: <span class="ar">٠٥٥…</span></li>
+      <li><code>\d</code> matches a digit of any script; <code>[0-9]</code> only ten characters</li>
+      <li>Count what the mask caught; do not trust the pattern's look</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Test a mask on the data it must protect.</b> Then have someone else search the output for what should not be there.</div>
-  <aside class="notes"><p>Counts from the ticket file of the labs: 14 texts with a number, 9 in Western digits, 5 in Arabic-Indic digits. It is the stretch of lab 3.1. Normalising Arabic text properly, digits and letter forms, is FN-104; here it is enough to know that the pattern must not assume one script.</p></aside>
+  <div class="callout tip mt"><b>Test a mask on the data it must protect.</b></div>
+  <aside class="notes"><p>Then have someone else search the output for what should not be there. Counts from the ticket file of the labs: 14 texts with a number, 9 in Western digits, 5 in Arabic-Indic digits. It is the stretch of lab 3.1. Normalising Arabic text properly, digits and letter forms, is FN-104; here it is enough to know that the pattern must not assume one script.</p></aside>
 </section>
 
 <section class="slide" id="check-mask-where" data-lo="LO4" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>Where does the masking go?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A script loads tickets, logs each ticket it processes "for debugging", builds a summary and writes it to a file. The phone numbers must not leave the program. Where is masking applied?</p>
+    <p class="lead">A script loads tickets, logs each one "for debugging" and writes a summary file. Phone numbers must not leave the program. Where does masking go?</p>
     <div class="opts">
       <div class="opt" data-why="Protects one output and forgets the other: the log line has already carried the number out">In the function that writes the summary file</div>
       <div class="opt" data-ok>Where each ticket line is first turned into a record</div>
-      <div class="opt" data-why="Repairs after the leak: the file existed with the numbers in it, on disk and perhaps in a backup">In a second script that cleans the summary file afterwards</div>
+      <div class="opt" data-why="Repairs after the leak: the file existed with the numbers in it, on disk and perhaps in a backup">In a second script that cleans the file afterwards</div>
       <div class="opt" data-why="Relies on readers to behave: an output that holds the number has disclosed it, whoever opens it">Nowhere, if the file is only sent to colleagues</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Everything downstream, the log included, can only leak what it was given. Mask or drop at the door, and no later line can get it wrong.</div>
+    <div class="callout tip why"><b>Why.</b> Everything downstream, the log too, can only leak what it was given.</div>
   </div>
   <aside class="notes"><p>Answer: the second. It is yesterday's Ticket record without a phone field, generalised: what is never carried cannot be printed.</p></aside>
 </section>
@@ -190,26 +190,26 @@ M-0580,2026-09-01,"0,361"</code></pre>
       <tr><td>in Windows-1256</td><td><code>da cf c7 cf</code></td></tr>
     </table>
     <ul class="bullets">
-      <li><b>Text</b> (<code>str</code>) is a sequence of characters: 4 here</li>
-      <li><b>Bytes</b> are numbers from 0 to 255: 8 here, or 4</li>
-      <li>An <b>encoding</b> is the table between the two. <code>encode</code> goes to bytes, <code>decode</code> comes back</li>
+      <li><b>Text</b> (<code>str</code>): 4 characters here</li>
+      <li><b>Bytes</b>: numbers from 0 to 255; 8 here, or 4</li>
+      <li>An <b>encoding</b> is the table between them: <code>encode</code>, <code>decode</code></li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>The bytes do not say which table wrote them.</b> Someone has to tell you, or you have to find out.</div>
-  <aside class="notes"><p>At a prompt: "عداد".encode("utf-8").hex(" ") and the same with "cp1256"; the outputs are the two rows of the table. len of the text is 4, of the UTF-8 bytes 8.</p></aside>
+  <div class="callout tip mt"><b>The bytes do not say which table wrote them.</b></div>
+  <aside class="notes"><p>Someone has to tell you the encoding, or you have to find out. At a prompt: "عداد".encode("utf-8").hex(" ") and the same with "cp1256"; the outputs are the two rows of the table. len of the text is 4, of the UTF-8 bytes 8.</p></aside>
 </section>
 
 <section class="slide" id="utf8-in-one-slide" data-lo="LO4" data-label="UTF-8">
   <div class="kicker">UTF-8</div>
   <h2>UTF-8 covers every script and is the encoding to write, always</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>One byte</h4><p class="small mb0">English letters, digits, punctuation: the same bytes as ASCII. <code>M-0042</code> is six bytes.</p></div>
-    <div class="card c-cyan"><h4>Two bytes</h4><p class="small mb0">Each Arabic letter. The letter <span class="ar">ف</span> is <code>d9 81</code>.</p></div>
-    <div class="card c-purple"><h4>Not every byte order is valid</h4><p class="small mb0">A decoder can tell when bytes are <b>not</b> UTF-8. That is a feature: wrong input fails loudly.</p></div>
+    <div class="card c-teal"><h4>One byte</h4><p class="small mb0">English letters and digits, as in ASCII. <code>M-0042</code> is six bytes.</p></div>
+    <div class="card c-cyan"><h4>Two bytes</h4><p class="small mb0">Each Arabic letter: <span class="ar">ف</span> is <code>d9 81</code>.</p></div>
+    <div class="card c-purple"><h4>Not every byte order is valid</h4><p class="small mb0">Bytes that are <b>not</b> UTF-8 fail loudly.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>Older systems wrote one byte per Arabic letter (Windows-1256). Their files are still arriving</li>
-    <li>Read what you are given, with the encoding it was written in. Write UTF-8</li>
+    <li>Older systems wrote one byte per Arabic letter (Windows-1256)</li>
+    <li>Read with the encoding the file was written in. Write UTF-8</li>
   </ul>
   <aside class="notes"><p>Keep the history to one line. The practical point is the third card: UTF-8 detects a wrong file, the one-byte encodings mostly cannot, which the mojibake slide shows.</p></aside>
 </section>
@@ -221,12 +221,12 @@ M-0580,2026-09-01,"0,361"</code></pre>
     <pre class="code" data-file="decode.py"><code class="language-python">with open(path) as file:        # which encoding?
     return [json.loads(line) for line in file]</code></pre>
     <ul class="bullets">
-      <li>On many Windows laptops the default is a one-byte Western table (cp1252)</li>
-      <li>On most servers and in notebooks in the cloud it is UTF-8</li>
-      <li>So the same script works in one place and fails in the other, on the same file</li>
+      <li>Many Windows laptops: a one-byte Western table (cp1252)</li>
+      <li>Most servers and cloud notebooks: UTF-8</li>
+      <li>The same script and file work in one place, fail in the other</li>
     </ul>
   </div>
-  <div class="callout note mt"><b>This is changing.</b> PEP 686 makes UTF-8 the default from Python 3.15. Until every machine you meet runs it, and for every file that is not UTF-8, name the encoding.</div>
+  <div class="callout note mt"><b>This is changing.</b> PEP 686 makes UTF-8 the default from Python 3.15. Until then, name the encoding.</div>
   <aside class="notes"><p>The lab's first script names the laptop default explicitly, cp1252, so that every participant sees the same failure whatever their system. Sources: PEP 686, "Make UTF-8 mode default", which lists Python 3.15 as its version.</p></aside>
 </section>
 
@@ -236,11 +236,11 @@ M-0580,2026-09-01,"0,361"</code></pre>
   <pre class="code s" data-file="uv run python decode.py"><code class="language-text">UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
     character maps to &lt;undefined&gt;</code></pre>
   <div class="cols cols-3 mt">
-    <div class="card flat c-teal"><h4>The codec</h4><p class="small mb0">"charmap": a one-byte table was decoding. Nobody chose it; it was the default.</p></div>
-    <div class="card flat c-coral"><h4>The byte</h4><p class="small mb0"><code>0x81</code> has no character in that table. In UTF-8 it is the second half of <span class="ar">ف</span>.</p></div>
-    <div class="card flat c-purple"><h4>The position</h4><p class="small mb0">Byte 131 of what was being decoded: where to look in the file.</p></div>
+    <div class="card flat c-teal"><h4>The codec</h4><p class="small mb0">"charmap": a one-byte table, the default.</p></div>
+    <div class="card flat c-coral"><h4>The byte</h4><p class="small mb0"><code>0x81</code>: in UTF-8, half of <span class="ar">ف</span>.</p></div>
+    <div class="card flat c-purple"><h4>The position</h4><p class="small mb0">Byte 131: where to look in the file.</p></div>
   </div>
-  <aside class="notes"><p>The message of the first step of lab 3.2, copied from the run. The second step produces the other classic: 'utf-8' codec can't decode byte 0xc7 in position 2184: invalid continuation byte. There the codec is right for most of the file and the byte is an Arabic letter in Windows-1256.</p></aside>
+  <aside class="notes"><p>Nobody chose the charmap codec; it was the default. 0x81 has no character in that table. The message of the first step of lab 3.2, copied from the run. The second step produces the other classic: 'utf-8' codec can't decode byte 0xc7 in position 2184: invalid continuation byte. There the codec is right for most of the file and the byte is an Arabic letter in Windows-1256.</p></aside>
 </section>
 
 <section class="slide" id="mojibake" data-lo="LO4" data-label="Mojibake">
@@ -252,8 +252,9 @@ M-0580,2026-09-01,"0,361"</code></pre>
     <tr><td>Windows-1256</td><td class="ar">ط¹ط¯ط§ط¯</td><td>no</td></tr>
     <tr><td>cp1252, errors replaced</td><td><span class="ltr">Ø¹Ø¯Ø§Ø¯</span></td><td>no</td></tr>
   </table>
-  <div class="callout warn mt"><b>"It opened without an error" is not "it was decoded correctly".</b> Text like the second and third rows, in a report or a database, means a file was read with the wrong table somewhere upstream.</div>
-  <aside class="notes"><p>All three results are from a prompt: the eight UTF-8 bytes of the word decoded three ways. Once such text is saved, the damage travels; recognising the look of it is a real skill. In the lab the stretch decodes a good line as cp1256 to see exactly this.</p></aside>
+  <div class="callout warn mt"><b>"No error" is not "decoded correctly".</b> Text like rows 2 and 3 means a wrong table upstream.</div>
+  <p class="small mt-s"><b>Undo it:</b> <code>s.encode("cp1256").decode("utf-8")</code>: encode back with the wrong table, decode with the right one.</p>
+  <aside class="notes"><p>The repair works only when the text was decoded once with the wrong table and nothing was lost; it raises an error when the text does not round-trip, so test it on a known word first. FN-104 and the later data courses recall this repair rather than teach it again: on every learning path, bytes and decoding are taught here. All three results are from a prompt: the eight UTF-8 bytes of the word decoded three ways. Once such text is saved, the damage travels; recognising the look of it is a real skill. In the lab the stretch decodes a good line as cp1256 to see exactly this.</p></aside>
 </section>
 
 <section class="slide" id="never-ignore" data-lo="LO4" data-label="errors=">
@@ -262,11 +263,11 @@ M-0580,2026-09-01,"0,361"</code></pre>
   <table class="t small">
     <tr><th>Line 12 of the branch file, decoded as UTF-8 with</th><th>The text of the ticket becomes</th></tr>
     <tr><td><code>errors="strict"</code> (the default)</td><td>a <code>UnicodeDecodeError</code>: you are told</td></tr>
-    <tr><td><code>errors="ignore"</code></td><td>a few spaces, one stray letter and <span class="ltr">M-0365</span></td></tr>
+    <tr><td><code>errors="ignore"</code></td><td>spaces, a stray letter, <span class="ltr">M-0365</span></td></tr>
     <tr><td><code>errors="replace"</code></td><td>rows of <span class="ltr">�</span> marks and <span class="ltr">M-0365</span></td></tr>
     <tr class="hl"><td>the encoding it was written in (Windows-1256)</td><td class="ar">الفاتورة مرتفعة جدا هذا الشهر، أرجو مراجعة قراءة العداد <span class="ltr">M-0365</span></td></tr>
   </table>
-  <div class="callout tip mt"><b>Fail loudly, then report.</b> Decode strictly, catch the error per line, and list the lines that fail with the byte that stopped you. Then someone can decide.</div>
+  <div class="callout tip mt"><b>Fail loudly, then report.</b> Decode strictly and list each failing line with its byte.</div>
   <aside class="notes"><p>From the reference data of lab 3.2: line 12 is one of the seven lines written by an old terminal. With "ignore" the complaint, a bill that is far too high, is gone and the line still parses as JSON: a ticket with an empty text and nobody the wiser. That is the worst outcome of the four.</p></aside>
 </section>
 
@@ -282,25 +283,25 @@ for line_no, raw in enumerate(
     except UnicodeDecodeError as problem:
         failed.append(...)</code></pre>
     <div class="stack">
-      <div class="stat center"><div class="big">113 + 7</div><div class="lbl">lines decoded and lines reported: all 120 accounted for</div></div>
-      <p class="small">Lines 12, 22, 37, 55, 82, 84 and 94 fail, each at an Arabic letter written in Windows-1256.</p>
+      <div class="stat center"><div class="big">113 + 7</div><div class="lbl">decoded and reported: all 120 lines</div></div>
+      <p class="small">The 7 fail at Arabic letters written in Windows-1256.</p>
     </div>
   </div>
-  <aside class="notes"><p>Reading the whole file reports one error, at position 2184, and stops. Reading as bytes and decoding per line turns "the file is broken" into "seven lines of 120, here they are". The same shape, try around one record and collect the failures, is session 3. Do not leave the code on screen during the lab.</p></aside>
+  <aside class="notes"><p>The failing lines are 12, 22, 37, 55, 82, 84 and 94. Reading the whole file reports one error, at position 2184, and stops. Reading as bytes and decoding per line turns "the file is broken" into "seven lines of 120, here they are". The same shape, try around one record and collect the failures, is session 3. Do not leave the code on screen during the lab.</p></aside>
 </section>
 
 <section class="slide" id="check-decode-choice" data-lo="LO4" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>The export fails on a few lines. What do you do?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a <code>UnicodeDecodeError</code> at one byte. The customer care lead needs the queue in the morning.</p>
+    <p class="lead">A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a <code>UnicodeDecodeError</code>. The queue is needed by morning.</p>
     <div class="opts">
-      <div class="opt" data-why="Trades a loud failure for a silent one: the tickets load with parts of their text deleted and nobody is told">Add <code>errors="ignore"</code> so that the load finishes</div>
-      <div class="opt" data-why="Guesses a table that raises nothing: the 50,000 good tickets would load as unreadable text">Switch the whole file to Windows-1256, which never raises</div>
+      <div class="opt" data-why="Trades a loud failure for a silent one: the tickets load with parts of their text deleted and nobody is told">Add <code>errors="ignore"</code> so the load finishes</div>
+      <div class="opt" data-why="Guesses a table that raises nothing: the 50,000 good tickets would load as unreadable text">Read the whole file as Windows-1256, which never raises</div>
       <div class="opt" data-why="Stops everything for a few lines: thousands of good tickets wait for a problem that concerns a handful">Refuse the file until the sender fixes it</div>
       <div class="opt" data-ok>Load the lines that decode; report the rest by line and byte</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The good lines are good. The bad ones are few, and a report that says which and where lets someone repair them at the source. Nothing is lost and nothing is invented.</div>
+    <div class="callout tip why"><b>Why.</b> The good lines are good. A report of the few bad ones lets the source repair them. Nothing is lost or invented.</div>
   </div>
   <aside class="notes"><p>Answer: the last. The third option is not absurd, some pipelines must be all or nothing, but then the refusal still needs the per-line report to be useful to the sender.</p></aside>
 </section>
@@ -317,11 +318,11 @@ for line_no, raw in enumerate(
   <div class="kicker">Bad input</div>
   <h2>A program can meet a bad record in three ways. Only one is acceptable.</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Crash</h4><p class="small mb0">Line 37 is broken, so nobody gets the other 434. And tomorrow, line 52.</p></div>
-    <div class="card c-coral"><h4>Pass silently</h4><p class="small mb0">Skip it, or fill in a default. The report looks complete and is wrong by an unknown amount.</p></div>
-    <div class="card c-teal"><h4>Reject with a reason</h4><p class="small mb0">The run finishes, the good records are used, and each bad one is listed with where and why.</p></div>
+    <div class="card c-coral"><h4>Crash</h4><p class="small mb0">Line 37 is broken, so nobody gets the other 434.</p></div>
+    <div class="card c-coral"><h4>Pass silently</h4><p class="small mb0">Skip it or fill a default. The report is wrong by an unknown amount.</p></div>
+    <div class="card c-teal"><h4>Reject with a reason</h4><p class="small mb0">The good records are used; each bad one is listed with where and why.</p></div>
   </div>
-  <div class="callout tip mt"><b>The rule of the house.</b> Accepted plus rejected equals the lines of the input. Always, and checked by the program itself.</div>
+  <div class="callout tip mt"><b>The rule of the house.</b> Accepted plus rejected equals the lines of the input, checked by the program.</div>
   <aside class="notes"><p>Ask for an example of the middle card from the room's own experience: a total that was quietly missing a branch, a month. Silent loss is the expensive one because nobody goes looking.</p></aside>
 </section>
 
@@ -337,10 +338,10 @@ for line_no, raw in enumerate(
       <div class="step c-teal"><b>load_readings(path)</b>has try and except: handles it, goes on</div>
     </div>
     <ul class="bullets">
-      <li><code>raise</code> stops the function at once; nothing is returned</li>
-      <li>Each caller in turn either handles it or is stopped too</li>
-      <li>If nobody handles it, the program ends and prints the stack: the traceback</li>
-      <li>So the place that <b>detects</b> a problem need not be the place that <b>decides</b> what to do</li>
+      <li><code>raise</code> stops the function at once</li>
+      <li>Each caller handles it or is stopped too</li>
+      <li>If nobody handles it, the program prints the traceback</li>
+      <li>The place that <b>detects</b> need not be the place that <b>decides</b></li>
     </ul>
   </div>
   <aside class="notes"><p>Day 1's call-stack picture, with an error moving through it. The last bullet is the design idea: parse_value knows the text is not a number; only the loop knows that the right response is to record the row and continue.</p></aside>
@@ -360,10 +361,10 @@ except ValueError:
     skipped += 1</code></pre>
   </div>
   <ul class="bullets mt">
-    <li>Left: the misspelt <code>flaot</code> raises a <code>NameError</code> on every row. The net catches it, and the script reports that all 17,690 rows were "skipped"</li>
-    <li>Right: only "this text is not a number" is handled. Anything else still stops the run and shows you where</li>
+    <li>Left: <code>flaot</code> raises <code>NameError</code> on every row; all 17,690 are "skipped"</li>
+    <li>Right: only "not a number" is handled. Anything else stops the run</li>
   </ul>
-  <div class="callout warn mt"><b>A bare <code>except:</code> is the widest net of all.</b> The labs' checks refuse it.</div>
+  <div class="callout warn mt"><b>A bare <code>except:</code> is the widest net.</b> The labs refuse it.</div>
   <aside class="notes"><p>Let the room find the typo on the left before you say it. The lesson is not style: a wide except converts programming errors into wrong data, which is the silent failure of the first slide.</p></aside>
 </section>
 
@@ -380,9 +381,9 @@ except ValueError:
 raise Rejected("BAD_PRIORITY",
                f"priority is {value!r}")</code></pre>
     <ul class="bullets">
-      <li>A <b>reason code</b> for programs: it can be counted, grouped and tested</li>
-      <li>A <b>detail</b> for people: the actual value, so that someone can repair the line</li>
-      <li>The handler catches <code>Rejected</code> and nothing else: every other exception is a bug to see</li>
+      <li>A <b>reason code</b> for programs: counted, grouped, tested</li>
+      <li>A <b>detail</b> for people: the actual value</li>
+      <li>The handler catches only <code>Rejected</code>; anything else is a bug</li>
     </ul>
   </div>
   <aside class="notes"><p>Six lines of class are all the object-oriented programming this session needs: a kind of exception with two extra fields. <code>!r</code> shows the value with its quotes, which makes an empty text or a stray space visible in the log.</p></aside>
@@ -400,13 +401,13 @@ except ValueError:
     raise Rejected("BAD_DATE", ...) from None
 return ticket</code></pre>
     <ul class="bullets">
-      <li>The function now returns <b>only</b> good tickets. A caller cannot forget to look at a reason</li>
-      <li>Let the library judge: <code>fromisoformat</code> knows that September has 30 days</li>
-      <li>Translate its <code>ValueError</code> into your own exception, with your own code</li>
+      <li>It returns <b>only</b> good tickets</li>
+      <li>Let the library judge: <code>fromisoformat</code> knows September has 30 days</li>
+      <li>Translate its <code>ValueError</code> into your own exception</li>
       <li>The first guard that fires wins: one reason per line</li>
     </ul>
   </div>
-  <aside class="notes"><p>On Day 1 validate_reading returned a reason text and "" for a good row; every caller had to remember to test it. Raising makes the good path the only path. "from None" keeps the traceback short; mention it only if asked.</p></aside>
+  <aside class="notes"><p>Returning only good tickets means a caller cannot forget to look at a reason. On Day 1 validate_reading returned a reason text and "" for a good row; every caller had to remember to test it. Raising makes the good path the only path. "from None" keeps the traceback short; mention it only if asked.</p></aside>
 </section>
 
 <section class="slide" id="try-around-one-record" data-lo="LO4" data-label="The loop">
@@ -422,11 +423,11 @@ return ticket</code></pre>
                          problem.detail))</code></pre>
     <ul class="bullets">
       <li>Inside the loop: one bad line costs one line</li>
-      <li>A <code>try</code> around the <b>whole loop</b> would end at the first rejection and lose every line after it</li>
-      <li>The line number is counted here, where it is known, and stored with the reason</li>
+      <li>Around the <b>whole loop</b>: the first rejection ends it</li>
+      <li>The line number is stored with the reason</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>You wrote this shape an hour ago.</b> Decode each line, catch the decode error, collect the failure: the same loop with another exception.</div>
+  <div class="callout tip mt"><b>Session 2's decode loop has the same shape.</b></div>
   <aside class="notes"><p>This is the reference loop of lab 3.3; hide it during the lab. Two outputs, two lists, one pass: also why this is a loop and not a comprehension, as yesterday's session 3 said.</p></aside>
 </section>
 
@@ -446,9 +447,9 @@ return ticket</code></pre>
     <div class="stack">
       <pre class="code s" data-file="intake.py"><code class="language-python">assert len(accepted) + len(rejected) == lines</code></pre>
       <ul class="bullets">
-        <li>The program checks its own accounting on every run</li>
+        <li>The program checks its own accounting</li>
         <li>The table tells the sender what to fix first</li>
-        <li>The log, <code>rejections.csv</code>, says which line and what was in it</li>
+        <li><code>rejections.csv</code> gives each line and its content</li>
       </ul>
     </div>
   </div>
@@ -459,14 +460,14 @@ return ticket</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>The log says 435 rejected and 0 accepted. Why?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A colleague's intake finishes without a crash. Every line is in the rejection log with the reason <code>UNKNOWN</code>. The loop reads: <code>try: accepted.append(parse_tiket(line))</code>, then <code>except Exception: rejected.append((line_no, "UNKNOWN", ""))</code>.</p>
+    <p class="lead">Every line is rejected as <code>UNKNOWN</code>. The loop: <code>try: accepted.append(parse_tiket(line))</code>, then <code>except Exception: rejected.append((line_no, "UNKNOWN", ""))</code>.</p>
     <div class="opts">
       <div class="opt" data-why="Blames the data: 400 of the lines are known to be good">Every line of the file is malformed</div>
       <div class="opt" data-ok>A typo raises NameError on every line; the wide except logs it</div>
       <div class="opt" data-why="Blames the position of the try: inside the loop is right, which is why all 435 lines were reached">The try is inside the loop and should be around it</div>
       <div class="opt" data-why="Blames the file's encoding: a decode error would stop the read before any line was handled">The file was opened with the wrong encoding</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> <code>except Exception</code> cannot tell a bad line from a bad program. With <code>except Rejected</code> the first line would have stopped the run with a NameError that names the typo.</div>
+    <div class="callout tip why"><b>Why.</b> <code>except Exception</code> cannot tell a bad line from a bad program. <code>except Rejected</code> would show the NameError.</div>
   </div>
   <aside class="notes"><p>Answer: the second. The empty detail and the invented reason UNKNOWN are the smell: a rejection nobody designed. This is the first-slide silent failure, produced by an error handler.</p></aside>
 </section>
@@ -516,15 +517,14 @@ ValueError: could not convert string to float: 'N/A'</code></pre>
   <div class="kicker">When it does not crash</div>
   <h2>The harder defects raise nothing: they give a wrong answer politely</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Report A</h4><p class="small mb0">The same file, read twice in one job. Run 1: 17,561 accepted. Run 2: 0 accepted.</p></div>
-    <div class="card c-purple"><h4>Report B</h4><p class="small mb0">The report gives a median of 0.653 for meter M-0012. Sorted by hand, it is 0.696.</p></div>
+    <div class="card c-coral"><h4>Report A</h4><p class="small mb0">One file, read twice in one job. Run 1: 17,561 accepted. Run 2: 0.</p></div>
+    <div class="card c-purple"><h4>Report B</h4><p class="small mb0">Median 0.653 for M-0012. Sorted by hand: 0.696.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>No traceback to read. You start from a <b>difference</b>: what you got against what must be true</li>
-    <li>So step 1 is to make that difference appear on demand, with one command</li>
-    <li>And somebody has to know what "must be true" is: here, the operator and the metering analyst</li>
+    <li>No traceback. You start from a <b>difference</b>: what you got against what must be true</li>
+    <li>Step 1 makes that difference appear with one command</li>
   </ul>
-  <aside class="notes"><p>These are the two reports of lab 3.4, as the participants will read them in symptoms.md; the causes are not on any slide. Both are real categories: state that survives between calls, and a calculation that is wrong for some orders of input.</p></aside>
+  <aside class="notes"><p>Somebody has to know what "must be true" is: here, the operator and the metering analyst. These are the two reports of lab 3.4, as the participants will read them in symptoms.md; the causes are not on any slide. Both are real categories: state that survives between calls, and a calculation that is wrong for some orders of input.</p></aside>
 </section>
 
 <section class="slide" id="shrink-the-input" data-lo="LO5" data-label="Shrink">
@@ -538,11 +538,11 @@ ValueError: could not convert string to float: 'N/A'</code></pre>
     <div class="step c-teal"><b>2 rows, or 3 values</b>fails, and you can check it by hand</div>
   </div>
   <ul class="bullets mt">
-    <li>Shrink the <b>data</b> (fewer rows, one meter), the <b>steps</b> (one function, not the whole tool) and the <b>calls</b> (does it need two?)</li>
-    <li>Each cut either keeps the failure, so you continue, or loses it, and then you have learnt what matters</li>
+    <li>Shrink the <b>data</b>, the <b>steps</b> and the <b>calls</b></li>
+    <li>A cut that loses the failure shows what matters</li>
     <li>The smallest failing case is the regression test, almost written</li>
   </ul>
-  <aside class="notes"><p>The lab supplies data/tiny.csv, two rows, for exactly this. For report B the shrunk case needs no file at all. If shrinking loses the failure, that is information: the ingredient you just removed is part of the cause.</p></aside>
+  <aside class="notes"><p>Data: fewer rows, one meter. Steps: one function, not the whole tool. Calls: does it need two? The lab supplies data/tiny.csv, two rows, for exactly this. For report B the shrunk case needs no file at all. If shrinking loses the failure, that is information: the ingredient you just removed is part of the cause.</p></aside>
 </section>
 
 <section class="slide" id="hypothesis-then-test" data-lo="LO5" data-label="Hypothesis">
@@ -550,18 +550,15 @@ ValueError: could not convert string to float: 'N/A'</code></pre>
   <h2>Say what you think is wrong before you touch the code, then try to prove yourself wrong</h2>
   <div class="cols cols-2">
     <div class="stack">
-      <div class="card c-cyan"><h4>A hypothesis</h4><p class="small mb0">"I think the count is wrong because line 40 of report.py starts the total at 1." A file, a line, a reason.</p></div>
-      <div class="card c-teal"><h4>A test of it</h4><p class="small mb0">"If so, a file of one row gives 2." Run it. One row gives 1: the hypothesis is dead, in thirty seconds, with no code changed.</p></div>
+      <div class="card c-cyan"><h4>A hypothesis</h4><p class="small mb0">"Line 40 of report.py starts the total at 1." A file, a line, a reason.</p></div>
+      <div class="card c-teal"><h4>A test of it</h4><p class="small mb0">"Then one row gives 2." It gives 1: the hypothesis is dead, no code changed.</p></div>
     </div>
-    <pre class="code" data-file="looking inside"><code class="language-python">print("start:", len(seen))   # the quick look
-
-breakpoint()                 # or stop here, then:
-# p name    print a name
-# n         next line
-# s         step into a call
-# c         continue      q   quit</code></pre>
+    <pre class="code" data-file="looking inside"><code class="language-python">print("start:", len(seen))   # quick look
+breakpoint()                 # or stop here:
+# p name  print   n  next line
+# s  step into    c  continue</code></pre>
   </div>
-  <aside class="notes"><p>The example hypothesis is invented and not one of the lab's defects. The discipline is to predict an observation before making it; changing lines until the output looks right is not debugging and leaves no understanding behind. The debugger commands are pdb's; an editor's debugger has the same five as buttons.</p></aside>
+  <aside class="notes"><p>The example hypothesis is invented and not one of the lab's defects. The discipline is to predict an observation before making it; changing lines until the output looks right is not debugging and leaves no understanding behind. The debugger commands are pdb's; an editor's debugger has the same commands as buttons, and q quits.</p></aside>
 </section>
 
 <section class="slide" id="regression-test" data-lo="LO5" data-label="Regression">
@@ -572,13 +569,12 @@ breakpoint()                 # or stop here, then:
     rows = [{"consumption_m3": "0.5"}]
     assert total(rows) == 0.5</code></pre>
     <ul class="bullets">
-      <li>Write it from the shrunk case, <b>before</b> or right after the fix</li>
-      <li>See it fail on the old code. A test you never saw fail may be testing nothing</li>
-      <li>See it pass on the new code</li>
-      <li>Keep it: it runs with every later change, for as long as the code lives</li>
+      <li>Write it from the shrunk case</li>
+      <li>See it fail on the old code: a test never seen failing may test nothing</li>
+      <li>See it pass on the new code, then keep it</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>The lab's check does step 2 of that list for you.</b> It puts each defect back into a copy of the package and expects your test to fail there.</div>
+  <div class="callout tip mt"><b>The lab's check</b> puts each defect back and expects your test to fail.</div>
   <aside class="notes"><p>The example test belongs to the invented hypothesis of the slide before. pytest is introduced properly tomorrow; today a test is a function whose name starts with test_ and that asserts something. "Fixed" without a test means "fixed until someone tidies this function".</p></aside>
 </section>
 
@@ -587,28 +583,27 @@ breakpoint()                 # or stop here, then:
   <h2>The first attempt at a debugging lab is yours alone</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>An assistant will often find a seeded defect in seconds. Then the lab has taught you to ask</li>
-      <li>The skill is the six steps: you need them for the defect no assistant has seen</li>
-      <li>The supervised check has one debugging task, in a locked editor</li>
+      <li>An assistant finds a seeded defect in seconds; then you only learnt to ask</li>
+      <li>You need the six steps for the defect no assistant has seen</li>
+      <li>The supervised check has one debugging task</li>
     </ul>
-    <div class="card c-purple"><h4>After the attempt</h4><p class="small mb0">Still stuck? Tomorrow's last lab uses the course tutor for hints, which you turn into your own explanation.</p></div>
+    <div class="card c-purple"><h4>After the attempt</h4><p class="small mb0">Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.</p></div>
   </div>
-  <div class="callout note mt"><b>The evidence comes tomorrow.</b> Day 4 looks at what a controlled study found when people learnt with and without an assistant.</div>
-  <aside class="notes"><p>Say it plainly and without moralising: this is practice for a skill that is assessed, and delegating the practice skips it. The catalog's policy for the course is AI-off for the first attempt at each debugging lab.</p></aside>
+  <aside class="notes"><p>The supervised check runs in a locked editor. Day 4 shows what a controlled study found when people learnt with and without an assistant. Say it plainly and without moralising: this is practice for a skill that is assessed, and delegating the practice skips it. The catalog's policy for the course is AI-off for the first attempt at each debugging lab.</p></aside>
 </section>
 
 <section class="slide" id="check-debug-next-step" data-lo="LO5" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>What is the next step?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">The district report shows Al-Rabwa with twice the readings it should have. You can make it happen every time with one command on the month file. You have not opened the code yet.</p>
+    <p class="lead">The report shows Al-Rabwa with twice its readings. One command reproduces it every time. You have not opened the code yet.</p>
     <div class="opts">
-      <div class="opt" data-ok>Find the smallest input that still doubles: one district, a handful of rows</div>
+      <div class="opt" data-ok>Find the smallest input that still doubles: a handful of rows</div>
       <div class="opt" data-why="Skips shrinking and guessing: reading 300 lines without a question finds whatever looks odd, not the cause">Read the whole package from the top until something looks wrong</div>
       <div class="opt" data-why="Fixes the symptom at the output: the count is still wrong inside, and wrong for every other use of it">Divide the count of that district by two in the report</div>
       <div class="opt" data-why="Writes the test before knowing the case: on 17,690 rows it would be slow and would not say what is wrong">Write a regression test on the whole month file</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Reproduce is done. Shrink comes next: a case small enough to check by hand turns the search into a short one, and becomes the regression test.</div>
+    <div class="callout tip why"><b>Why.</b> Reproduce is done; shrink is next. A case you can check by hand shortens the search and becomes the test.</div>
   </div>
   <aside class="notes"><p>Answer: the first. Each wrong option is a step taken out of order, or not a step at all. Ask what they would try first when shrinking: one district, then one meter, then a few rows.</p></aside>
 </section>
@@ -621,9 +616,9 @@ breakpoint()                 # or stop here, then:
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Name the encoding</h4><p class="small mb0">Bytes become text through a table you choose. Decode strictly, report what fails, never ignore.</p></div>
-    <div class="card c-coral"><h4>Every line is accounted for</h4><p class="small mb0">Reject with a code and a detail; catch only what you expect; accepted plus rejected equals the input.</p></div>
-    <div class="card c-purple"><h4>Six steps</h4><p class="small mb0">Reproduce, shrink, hypothesis, test, fix, regression check. The test is what makes the fix last.</p></div>
+    <div class="card c-teal"><h4>Name the encoding</h4><p class="small mb0">Decode strictly, report what fails, never ignore.</p></div>
+    <div class="card c-coral"><h4>Every line is accounted for</h4><p class="small mb0">Reject with a code and a detail; catch only what you expect.</p></div>
+    <div class="card c-purple"><h4>Six steps</h4><p class="small mb0">Reproduce, shrink, hypothesis, test, fix, regression check.</p></div>
   </div>
   <aside class="notes"><p>Ask which of today's failures was loud and which was quiet, and which they would rather have in production.</p></aside>
 </section>
@@ -631,6 +626,6 @@ breakpoint()                 # or stop here, then:
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 4: From notebook to tool</h2>
-  <p class="lead">Tomorrow the metering analyst's notebook becomes a command that anyone can rerun, with tests around its one rule. Lab 4.1 opens a notebook: have JupyterLab or an editor that opens notebooks ready.</p>
+  <p class="lead">Tomorrow the analyst's notebook becomes a command anyone can rerun. Have a tool that opens notebooks ready.</p>
   <aside class="notes"><p>The one thing to prepare: a way to open a notebook. In the workspace, "uv run --with jupyterlab jupyter lab" downloads and starts JupyterLab; VS Code or VSCodium with the Python and Jupyter extensions also works. Try it today, on the network of the room.</p></aside>
 </section>

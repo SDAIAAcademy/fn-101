@@ -12,20 +12,18 @@
     <div class="rung c-coral off"><b>Day 4</b>From notebook to tool<small>entry point, tests, the tutor</small></div>
     <div class="rung c-amber off"><b>Capstone</b>Your own tool<small>work orders, a public repository</small></div>
   </div>
-  <div class="callout tip mt"><b>What you leave with.</b> A command-line tool that validates a month of readings, flags anomalies and writes the same report on every run, and the habit of reading code before trusting it.</div>
-  <aside class="notes"><p>The order is deliberate: reading comes before writing because every later skill, and every review of code an assistant wrote, depends on it. Each lab starts from its own supplied folder, so nobody is locked out of a lab by an earlier one.</p></aside>
+  <aside class="notes"><p>They leave with a working tool and the habit of reading code before trusting it. The tool validates a month of readings, flags anomalies and writes the same report on every run. The order is deliberate: reading comes before writing because every later skill, and every review of code an assistant wrote, depends on it. Each lab starts from its own supplied folder, so nobody is locked out of a lab by an earlier one.</p></aside>
 </section>
 
 <section class="slide" id="ai-off-tutor-full" data-label="How we work">
   <div class="kicker">How we work</div>
   <h2>Three ways of working with an assistant, and every lab says which</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>AI off</h4><p class="small mb0">The daily drills, the first attempt at each debugging lab, and the supervised check. Paper, an editor, the documentation.</p></div>
-    <div class="card c-teal"><h4>AI tutor</h4><p class="small mb0">The other labs. The assistant gives hints and explains messages. It does not give code.</p></div>
-    <div class="card c-purple"><h4>AI full</h4><p class="small mb0">The capstone. You may delegate, and you then walk through the code and change it live, on request.</p></div>
+    <div class="card c-coral"><h4>AI off</h4><p class="small mb0">Drills, the first try at each debugging lab, the supervised check.</p></div>
+    <div class="card c-teal"><h4>AI tutor</h4><p class="small mb0">The other labs. Hints and explanations, no code.</p></div>
+    <div class="card c-purple"><h4>AI full</h4><p class="small mb0">The capstone. You delegate, then explain and change the code live.</p></div>
   </div>
-  <div class="callout note mt"><b>Why not full from the start.</b> Day 4 shows the evidence: people who delegate while learning finish, and then cannot debug what they finished.</div>
-  <aside class="notes"><p>The course repository carries the tutor rule in its agent instructions, so an assistant opened in the workspace is told to hint and not to write. The supervised check, the first hour of the capstone day, is AI-off and needs 60% by itself: say it now, not on Day 4.</p></aside>
+  <aside class="notes"><p>Why not AI full from the start? People who delegate while learning finish, then cannot debug what they finished; Day 4 shows the evidence. AI off means paper, an editor and the documentation. In the capstone, the participant walks through the code and changes it live, on request. The course repository carries the tutor rule in its agent instructions, so an assistant opened in the workspace is told to hint and not to write. The supervised check, the first hour of the capstone day, is AI-off and needs 60% by itself: say it now, not on Day 4.</p></aside>
 </section>
 
 <section class="slide" id="manahil-case" data-label="Case study">
@@ -39,14 +37,12 @@
       <tr><td><code>tickets.jsonl</code></td><td>400 service tickets, Arabic and English</td></tr>
     </table>
     <ul class="bullets">
-      <li><b>The metering analyst</b> has a notebook nobody else can rerun</li>
-      <li><b>The customer care lead</b> wants the ticket queue sorted</li>
-      <li><b>You</b> join as the junior analyst</li>
-      <li>The fix is <b>Miqyas</b>, a command-line tool you build by Day 4</li>
+      <li><b>The metering analyst</b>: a notebook nobody else can rerun</li>
+      <li><b>The customer care lead</b>: wants the ticket queue sorted</li>
+      <li><b>You</b>: the junior analyst who builds <b>Miqyas</b>, a command-line tool</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>All of it is synthetic.</b> No real person, meter or phone number. You still treat the tickets as personal data, because the habits are the point.</div>
-  <aside class="notes"><p>Manahil is fictional. The numbers on this slide come from the data generator of the labs: 17,690 rows in the month file, of which 17,561 are accepted and 129 rejected for six reasons. Participants meet each reason in a lab. The data protection officer appears on Day 3; the maintenance planner owns the capstone data.</p></aside>
+  <aside class="notes"><p>Manahil is fictional: no real person, meter or phone number. Still, participants treat the tickets as personal data: the habit is the point. The numbers on this slide come from the data generator of the labs: 17,690 rows in the month file, of which 17,561 are accepted and 129 rejected for six reasons. Participants meet each reason in a lab. The data protection officer appears on Day 3; the maintenance planner owns the capstone data.</p></aside>
 </section>
 
 <section class="slide" id="workspace-setup" data-label="Setup">
@@ -58,13 +54,12 @@ cd ../manahil-labs
 uv run lab.py list
 cd 1.1</code></pre>
     <ul class="bullets">
-      <li><code>uv run …</code> runs Python with the project's tools: a test runner, a type checker, a linter</li>
-      <li><code>lab.py start 2.1 --discard</code> gives a lab back its supplied state</li>
-      <li><code>lab.py check 2.1</code> runs your code and says what is still to do</li>
+      <li><code>uv run …</code> runs Python with the project's tools</li>
+      <li><code>lab.py start 2.1 --discard</code> resets a lab</li>
+      <li><code>lab.py check 2.1</code> says what is still to do</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Nothing to install by hand.</b> The first <code>uv run</code> downloads the tools once. No model is downloaded at any point of the course.</div>
-  <aside class="notes"><p>Do this together before the drill. The first run needs the network. On Windows in a very deep folder, set UV_PROJECT_ENVIRONMENT to a short folder first; the labs' README says how. Anyone without uv: the pre-work covered the install; pair them for the first lab.</p></aside>
+  <aside class="notes"><p>The project's tools are a test runner, a type checker and a linter. Nothing to install by hand: the first uv run downloads the tools once, and no model is downloaded at any point of the course. Do this together before the drill. The first run needs the network. On Windows in a very deep folder, set UV_PROJECT_ENVIRONMENT to a short folder first; the labs' README says how. Anyone without uv: the pre-work covered the install; pair them for the first lab.</p></aside>
 </section>
 
 <section class="slide dark" id="drill-1" data-label="Drill 1" data-lo="LO1" data-minutes="10">
@@ -90,13 +85,13 @@ latest = reading
 reading = 0.810
 print(latest)        # 0.742</code></pre>
     <ul class="bullets">
-      <li>Line 1 makes an object, <code>0.742</code>, and ties the name <code>reading</code> to it</li>
+      <li>Line 1 ties <code>reading</code> to the object <code>0.742</code></li>
       <li>Line 2 ties a <b>second name</b> to the same object</li>
-      <li>Line 3 ties <code>reading</code> to a new object; <code>latest</code> is not asked</li>
+      <li>Line 3 ties <code>reading</code> to a new object</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Read <code>=</code> as "now names".</b> The right side is worked out first; then the name on the left is tied to the result.</div>
-  <aside class="notes"><p>Draw it: two labels, one object, then move one label. Everything else in this session is this drawing with a list in place of the number. Ask what line 4 prints before you reveal the comment.</p></aside>
+  <div class="callout tip mt"><b>Read <code>=</code> as "now names".</b></div>
+  <aside class="notes"><p>The right side of = is worked out first; then the name on the left is tied to the result. In line 3, latest is not asked. Draw it: two labels, one object, then move one label. Everything else in this session is this drawing with a list in place of the number. Ask what line 4 prints before you reveal the comment.</p></aside>
 </section>
 
 <section class="slide" id="assignment-never-copies" data-lo="LO1" data-label="No copy">
@@ -109,10 +104,10 @@ b.append(4)
 print(a, len(b))</code></pre>
     <div class="stack">
       <div class="card c-coral"><h4>It prints</h4><p class="mb0"><code>[1, 2, 3, 4] 4</code></p></div>
-      <p class="small">There was only ever one list. <code>append</code> changed it, and both names show the change.</p>
+      <p class="small">One list. <code>append</code> changed it; both names show it.</p>
     </div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> You "save the original" with <code>backup = rows</code>, clean <code>rows</code>, and the backup is cleaned too.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> <code>backup = rows</code>, then you clean <code>rows</code>: the backup is cleaned too.</div>
   <aside class="notes"><p>This is snippet 1 of the lab, and its answer is given on the lab page as the model of the form. Ask the room what <code>a is b</code> would print. Two names for one object is called an alias.</p></aside>
 </section>
 
@@ -121,25 +116,25 @@ print(a, len(b))</code></pre>
   <h2>A line either changes an object or moves a name. Know which.</h2>
   <table class="t">
     <tr><th>The line</th><th>What it does</th><th>Who sees it</th></tr>
-    <tr><td><code>b.append(4)</code>, <code>b[0] = 9</code>, <code>d["k"] = 1</code></td><td>changes the object (<b>mutation</b>)</td><td>every name tied to that object</td></tr>
-    <tr><td><code>b = b + [4]</code>, <code>b = []</code>, <code>n = n + 1</code></td><td>ties the name to another object (<b>rebinding</b>)</td><td>only that name</td></tr>
+    <tr><td><code>b.append(4)</code>, <code>b[0] = 9</code>, <code>d["k"] = 1</code></td><td>changes the object (<b>mutation</b>)</td><td>every name</td></tr>
+    <tr><td><code>b = b + [4]</code>, <code>b = []</code>, <code>n = n + 1</code></td><td>moves the name (<b>rebinding</b>)</td><td>that name only</td></tr>
   </table>
-  <div class="callout tip mt"><b>The test.</b> Is there a bare name on the left of <code>=</code>? Then it is rebinding. A dot or a bracket on the left, or a method that changes in place, is mutation.</div>
-  <aside class="notes"><p>Spend time here: this table decides snippets 3, 4 and 6. Note for the curious: <code>b += [4]</code> on a list mutates in place, which is why the table avoids it; say so only if asked.</p></aside>
+  <div class="callout tip mt"><b>The test.</b> A bare name left of <code>=</code> is rebinding. A dot or a bracket is mutation.</div>
+  <aside class="notes"><p>A method that changes its object in place, such as append, is also mutation. Spend time here: this table decides snippets 3, 4 and 6. Note for the curious: <code>b += [4]</code> on a list mutates in place, which is why the table avoids it; say so only if asked.</p></aside>
 </section>
 
 <section class="slide" id="immutable-values" data-lo="LO1" data-label="Immutable">
   <div class="kicker">Mutable and immutable</div>
   <h2>Numbers, strings and tuples cannot change, so sharing them is harmless</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Cannot be changed</h4><p class="small mb0"><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code>, <code>None</code>. Every "change" makes a new object: <code>y = y + 5</code>, <code>name.upper()</code>.</p></div>
-    <div class="card c-coral"><h4>Can be changed in place</h4><p class="small mb0"><code>list</code>, <code>dict</code>, <code>set</code>, and most objects you define. Sharing one of these is where surprises come from.</p></div>
+    <div class="card c-teal"><h4>Cannot be changed</h4><p class="small mb0"><code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>tuple</code>, <code>None</code>. A "change" makes a new object.</p></div>
+    <div class="card c-coral"><h4>Can be changed in place</h4><p class="small mb0"><code>list</code>, <code>dict</code>, <code>set</code>, most objects you define. Sharing these surprises people.</p></div>
   </div>
   <pre class="code mt" data-file="snippets/s2.py"><code class="language-python">x = 10
 y = x
 y = y + 5
 print(x, y)          # 10 15</code></pre>
-  <aside class="notes"><p>Snippet 2 has the same shape as snippet 1 and the opposite result. The difference is not the type of the name, names have no type; it is that line 3 rebinds. With an immutable value rebinding is the only thing a line can do.</p></aside>
+  <aside class="notes"><p>Examples of a change that makes a new object: y = y + 5, name.upper(). Snippet 2 has the same shape as snippet 1 and the opposite result. The difference is not the type of the name, names have no type; it is that line 3 rebinds. With an immutable value rebinding is the only thing a line can do.</p></aside>
 </section>
 
 <section class="slide" id="copies-are-shallow" data-lo="LO1" data-label="Copies">
@@ -152,12 +147,12 @@ backup["id"] = "M-0043"
 backup["readings"].append(0.7)
 print(meter["id"], meter["readings"])</code></pre>
     <ul class="bullets">
-      <li><code>a[:]</code>, <code>list(a)</code>, <code>dict(d)</code> and <code>.copy()</code> make a new outer object</li>
-      <li>What is inside is <b>not</b> copied: both dictionaries point at one list of readings</li>
-      <li><code>copy.deepcopy</code> copies all levels, when you need it</li>
+      <li><code>a[:]</code>, <code>list(a)</code>, <code>dict(d)</code>, <code>.copy()</code>: a new outer object</li>
+      <li>The inside is <b>not</b> copied: one list of readings, two dictionaries</li>
+      <li><code>copy.deepcopy</code> copies all levels</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>It prints</b> <code>M-0042 [0.6, 0.7]</code>: the id was safe, the readings were not.</div>
+  <div class="callout warn mt"><b>It prints</b> <code>M-0042 [0.6, 0.7]</code>: only the id was safe.</div>
   <aside class="notes"><p>Draw two dictionaries with their own "id" arrows and one shared list. Records that hold lists are everywhere in data work, so this is the aliasing bug participants will really meet. Do not reveal the callout before the room has voted.</p></aside>
 </section>
 
@@ -173,10 +168,9 @@ print(a == b, a is b)    # True True</code></pre>
     <ul class="bullets">
       <li>Use <code>==</code> for values, almost always</li>
       <li>Use <code>is</code> for <code>None</code>: <code>if value is None</code></li>
-      <li>When a trace surprises you, <code>a is b</code> tells you whether you have one object or two</li>
     </ul>
   </div>
-  <aside class="notes"><p>Keep it short. The one rule to leave: compare with None using <code>is</code>; the type checker session returns to it.</p></aside>
+  <aside class="notes"><p>When a trace surprises you, a is b tells you whether you have one object or two. Keep it short. The one rule to leave: compare with None using <code>is</code>; the type checker session returns to it.</p></aside>
 </section>
 
 <section class="slide" id="functions-share-arguments" data-lo="LO1" data-label="Arguments">
@@ -207,28 +201,28 @@ print(day)</code></pre>
   <h2>Trace on paper: a column per name, a row per line that runs</h2>
   <table class="t small">
     <tr><th>Line</th><th><code>readings</code></th><th><code>copy</code></th><th>Note</th></tr>
-    <tr><td><code>readings = [0.7, 0.9]</code></td><td>list A: 0.7, 0.9</td><td></td><td>a new list, A</td></tr>
-    <tr><td><code>copy = readings[:]</code></td><td>A</td><td>list B: 0.7, 0.9</td><td>a slice makes a second list</td></tr>
-    <tr><td><code>copy[0] = 9.9</code></td><td>A</td><td>B: 9.9, 0.9</td><td>mutation of B only</td></tr>
-    <tr><td><code>readings.append(1.1)</code></td><td>A: 0.7, 0.9, 1.1</td><td>B</td><td>mutation of A only</td></tr>
+    <tr><td><code>readings = [0.7, 0.9]</code></td><td>A: 0.7, 0.9</td><td></td><td>new list A</td></tr>
+    <tr><td><code>copy = readings[:]</code></td><td>A</td><td>B: 0.7, 0.9</td><td>slice: new list B</td></tr>
+    <tr><td><code>copy[0] = 9.9</code></td><td>A</td><td>B: 9.9, 0.9</td><td>B changes</td></tr>
+    <tr><td><code>readings.append(1.1)</code></td><td>A: 0.7, 0.9, 1.1</td><td>B</td><td>A changes</td></tr>
     <tr class="hl"><td><code>print(readings, copy)</code></td><td colspan="3"><code>[0.7, 0.9, 1.1] [9.9, 0.9]</code></td></tr>
   </table>
-  <div class="callout tip mt"><b>Give objects letters.</b> Two names with the same letter share an object. That is the whole trick, and it is what a step visualiser draws for you.</div>
-  <aside class="notes"><p>This is snippet 3. Do it on the board with the room dictating each row. In the lab they do the same eight times, then check with Python Tutor or the supplied tracer. Insist on paper first: the check cannot know, but the supervised check will.</p></aside>
+  <div class="callout tip mt"><b>Give objects letters.</b> Two names with one letter share an object.</div>
+  <aside class="notes"><p>That is the whole trick, and it is what a step visualiser draws for you. This is snippet 3. Do it on the board with the room dictating each row. In the lab they do the same eight times, then check with Python Tutor or the supplied tracer. Insist on paper first: the check cannot know, but the supervised check will.</p></aside>
 </section>
 
 <section class="slide" id="check-shared-list" data-lo="LO1" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>What does the last line print?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">The metering analyst keeps yesterday's readings before cleaning today's: <code>before = rows</code>, then <code>rows.remove(-1.0)</code>, then <code>rows = rows + [0.5]</code>. The list started as <code>[0.7, -1.0]</code>. What is <code>before</code> now?</p>
+    <p class="lead"><code>rows</code> starts as <code>[0.7, -1.0]</code>. Then: <code>before = rows</code>, <code>rows.remove(-1.0)</code>, <code>rows = rows + [0.5]</code>. What is <code>before</code> now?</p>
     <div class="opts">
       <div class="opt" data-why="Treats assignment as a copy: before and rows were one list when remove ran">[0.7, -1.0]</div>
       <div class="opt" data-ok>[0.7]</div>
       <div class="opt" data-why="Treats rows + [0.5] as a change in place: it builds a new list and rebinds rows only">[0.7, 0.5]</div>
       <div class="opt" data-why="Swaps the two rules: treats remove as acting on a copy and rows + [0.5] as a change to the shared list">[0.7, -1.0, 0.5]</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> <code>remove</code> mutates the one shared list, so <code>before</code> loses the value too. <code>rows + [0.5]</code> makes a new list and ties only <code>rows</code> to it.</div>
+    <div class="callout tip why"><b>Why.</b> <code>remove</code> mutates the shared list. <code>rows + [0.5]</code> makes a new list for <code>rows</code> only.</div>
   </div>
   <aside class="notes"><p>Answer: [0.7]. Both rules in one question: mutation is seen through every name, rebinding through one. If the room splits between the first and the second option, redraw the labels of the "no copy" slide.</p></aside>
 </section>
@@ -253,11 +247,8 @@ print(day)</code></pre>
     <div class="arrow">→</div>
     <div class="step c-coral"><b>4 · Present</b>four lines of text</div>
   </div>
-  <ul class="bullets mt">
-    <li>To check the tariff you must have a file, run everything, and read the last line</li>
-    <li>A function per job gives each job a <b>name</b>, a <b>way in</b> and a <b>way out</b></li>
-  </ul>
-  <aside class="notes"><p>The script is <code>monthly_bill.py</code> of lab 1.2: meter M-0042, 27 days billed and 3 skipped, 17.211 cubic metres, 44.95 SAR. The tariff is invented for the course. Ask: the tariff changes; how do you prove the new one is right for exactly 15 cubic metres?</p></aside>
+  <div class="callout tip mt">A function per job gives each job a <b>name</b>, a <b>way in</b> and a <b>way out</b>.</div>
+  <aside class="notes"><p>Today, to check the tariff you need a file, a full run and the last line of output. The script is <code>monthly_bill.py</code> of lab 1.2: meter M-0042, 27 days billed and 3 skipped, 17.211 cubic metres, 44.95 SAR. The tariff is invented for the course. Ask: the tariff changes; how do you prove the new one is right for exactly 15 cubic metres?</p></aside>
 </section>
 
 <section class="slide" id="contract-in-signature" data-lo="LO3" data-label="Contract">
@@ -274,12 +265,12 @@ print(day)</code></pre>
         amount = 30.0 + (total_m3 - 15) * 4.5
     return amount + 5.0</code></pre>
     <ul class="bullets">
-      <li>The first line and the docstring are the <b>contract</b>: what goes in, what comes out</li>
-      <li>No name from outside is read, nothing outside is changed</li>
-      <li>So one line checks it: <code>bill(15.0) == 35.0</code></li>
+      <li>The signature and docstring are the <b>contract</b></li>
+      <li>Nothing outside is read or changed</li>
+      <li>One line checks it: <code>bill(15.0) == 35.0</code></li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> A function that <code>print</code>s its result returns <code>None</code>. The caller has nothing to work with.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> A function that <code>print</code>s its result returns <code>None</code>.</div>
   <aside class="notes"><p>The three values the lab's tests use: bill(0.0) is 5.0, bill(15.0) is 35.0, bill(20.0) is 57.5. Print against return is the most common beginner confusion: show <code>x = print(3)</code> then <code>print(x)</code> if the room hesitates.</p></aside>
 </section>
 
@@ -288,11 +279,11 @@ print(day)</code></pre>
   <h2>Keep files and printing at the edge, and the middle becomes easy to test</h2>
   <div class="cols cols-3">
     <div class="card c-amber"><h4>Edge in</h4><p class="small mb0"><code>load_rows(path)</code> is the only function that opens a file.</p></div>
-    <div class="card c-teal"><h4>The middle</h4><p class="small mb0"><code>clean</code>, <code>bill</code>, <code>format_bill</code>: values in, values out. The same input always gives the same output.</p></div>
+    <div class="card c-teal"><h4>The middle</h4><p class="small mb0"><code>clean</code>, <code>bill</code>, <code>format_bill</code>: same input, same output.</p></div>
     <div class="card c-amber"><h4>Edge out</h4><p class="small mb0"><code>main()</code> is the only place that prints.</p></div>
   </div>
-  <div class="callout tip mt"><b>You will see this shape all week.</b> Miqyas loads at one end, writes a report at the other, and everything between is functions you can call with three rows typed by hand.</div>
-  <aside class="notes"><p>Do not use the word "pure" as jargon; "same input, same output, touches nothing else" is enough. Three of the four functions of the lab can be tested without any file on disk: that is the first question of the lab's "check yourself".</p></aside>
+  <div class="callout tip mt"><b>This shape returns all week</b> in Miqyas.</div>
+  <aside class="notes"><p>Miqyas loads at one end, writes a report at the other, and everything between is functions you can call with three rows typed by hand. Do not use the word "pure" as jargon; "same input, same output, touches nothing else" is enough. Three of the four functions of the lab can be tested without any file on disk: that is the first question of the lab's "check yourself".</p></aside>
 </section>
 
 <section class="slide" id="scope-local-names" data-lo="LO1 LO3" data-label="Scope">
@@ -308,13 +299,12 @@ def add(value):
 add(5)
 print(total, add(7))     # 0 7</code></pre>
     <ul class="bullets">
-      <li>Assigning to <code>total</code> inside <code>add</code> makes a <b>local</b> name</li>
-      <li>The <code>total</code> of line 1 is a different name in a different scope</li>
+      <li>Assigning <code>total</code> inside <code>add</code> makes a <b>local</b> name</li>
+      <li>The <code>total</code> of line 1 is another name, in another scope</li>
       <li>A function may <b>read</b> an outer name; assigning never reaches it</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>So do not rely on outer names at all.</b> Pass what the function needs; return what it produces.</div>
-  <aside class="notes"><p>Snippet 5. There is a <code>global</code> statement; mention it only to say the course never needs it. The useful consequence: a function cannot quietly change your variables by assignment. It can change your lists by mutation, as snippet 4 showed.</p></aside>
+  <aside class="notes"><p>The habit: do not rely on outer names; pass what the function needs and return what it produces. Snippet 5. There is a <code>global</code> statement; mention it only to say the course never needs it. The useful consequence: a function cannot quietly change your variables by assignment. It can change your lists by mutation, as snippet 4 showed.</p></aside>
 </section>
 
 <section class="slide" id="call-stack" data-lo="LO1" data-label="Call stack">
@@ -330,8 +320,8 @@ print(total, add(7))     # 0 7</code></pre>
     </div>
     <ul class="bullets">
       <li>The top frame is the function running now</li>
-      <li>When it returns, its frame and its local names are gone</li>
-      <li>A <b>traceback</b> is this stack printed at the moment of an error, the top frame last</li>
+      <li>When it returns, its frame and names are gone</li>
+      <li>A <b>traceback</b> prints this stack at an error, top frame last</li>
     </ul>
   </div>
   <aside class="notes"><p>The stack is read from the bottom of the slide up: the module called main, main called bill. Tie it forward: on Day 3 they read tracebacks from the last line upward, which is this picture. A debugger's "step into" and "step out" move along it.</p></aside>
@@ -351,13 +341,12 @@ print(total, add(7))     # 0 7</code></pre>
     12.0
     """</code></pre>
     <ul class="bullets">
-      <li>First line: what goes in, what comes out, in words</li>
-      <li>Lines that start with <code>&gt;&gt;&gt;</code> are a session someone can retype</li>
-      <li><code>python -m doctest file.py</code> runs them and reports any that no longer hold</li>
+      <li>First line: what goes in, what comes out</li>
+      <li><code>&gt;&gt;&gt;</code> lines are examples anyone can retype</li>
+      <li><code>python -m doctest file.py</code> runs them</li>
     </ul>
   </div>
-  <div class="callout note mt"><b>Examples age well.</b> A sentence can drift from the code without anyone noticing; an example that runs cannot.</div>
-  <aside class="notes"><p>This function is from Miqyas, the tool they meet on Day 3. Doctests are for a few telling examples; the full tests live in test files, which is Day 4. The stretch of lab 1.2 adds one doctest.</p></aside>
+  <aside class="notes"><p>Doctest reports any example that no longer holds. Examples age well: a sentence can drift from the code without anyone noticing; an example that runs cannot. This function is from Miqyas, the tool they meet on Day 3. Doctests are for a few telling examples; the full tests live in test files, which is Day 4. The stretch of lab 1.2 adds one doctest.</p></aside>
 </section>
 
 <section class="slide" id="main-guard" data-lo="LO3 LO6" data-label="Main guard">
@@ -373,9 +362,9 @@ print(total, add(7))     # 0 7</code></pre>
 if __name__ == "__main__":
     main()</code></pre>
     <ul class="bullets">
-      <li>Run the file: Python sets <code>__name__</code> to <code>"__main__"</code>, so <code>main()</code> runs</li>
-      <li>Import the file: <code>__name__</code> is <code>"monthly_bill"</code>, nothing runs</li>
-      <li>The tests import it. Without the guard, every test run would print a bill</li>
+      <li>Run the file: <code>__name__</code> is <code>"__main__"</code>, so <code>main()</code> runs</li>
+      <li>Import it: <code>__name__</code> is <code>"monthly_bill"</code>, nothing runs</li>
+      <li>Tests import it, so they print no bill</li>
     </ul>
   </div>
   <aside class="notes"><p>The lab's check imports the file and expects no output. This two-line idiom is the seed of Day 4, session 2, where the script becomes a command with arguments.</p></aside>
@@ -399,7 +388,7 @@ print(first, second, first is second)</code></pre>
         tags = []</code></pre>
     </div>
   </div>
-  <div class="callout warn mt"><b>One list for every call.</b> A mutable default remembers what earlier calls did. Remember this slide on Day 3.</div>
+  <div class="callout warn mt"><b>One list for every call.</b> A mutable default remembers earlier calls.</div>
   <aside class="notes"><p>Snippet 8. It is aliasing again: the default object is shared by all calls that do not pass their own. One of the seeded defects of the Day 3 debugging lab is exactly this, in a function that loads readings; do not say which.</p></aside>
 </section>
 
@@ -407,12 +396,12 @@ print(first, second, first is second)</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which version of the function can be tested with one line?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">The junior analyst needs a function that counts the rows of a month with an empty consumption cell. Four colleagues propose one each. Which can be checked by a single <code>assert</code>, with no file on disk?</p>
+    <p class="lead">A function counts the rows with an empty consumption cell. Which version can one <code>assert</code> check, with no file on disk?</p>
     <div class="opts">
-      <div class="opt" data-why="Hides an input: the function opens a fixed file, so a test needs that file and cannot choose the rows">count_missing() opens the month's file and returns the count</div>
+      <div class="opt" data-why="Hides an input: the function opens a fixed file, so a test needs that file and cannot choose the rows">count_missing() opens the file and returns the count</div>
       <div class="opt" data-why="Confuses showing with returning: the caller receives None and has nothing to compare">count_missing(rows) prints the count</div>
       <div class="opt" data-ok>count_missing(rows) returns the count</div>
-      <div class="opt" data-why="Uses a hidden output: the result lands in a global that any other code can overwrite before it is read">count_missing(rows) stores the count in a global named missing</div>
+      <div class="opt" data-why="Uses a hidden output: the result lands in a global that any other code can overwrite before it is read">count_missing(rows) stores the count in a global</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Rows in through the parameter, a number out through <code>return</code>: <code>assert count_missing([{"consumption_m3": ""}]) == 1</code>.</div>
   </div>
@@ -436,10 +425,10 @@ print(first, second, first is second)</code></pre>
         return None
     return float(text)</code></pre>
     <ul class="bullets">
-      <li><code>text: str</code>: callers promise to pass text</li>
-      <li><code>-> float | None</code>: the function promises a number, or <code>None</code></li>
-      <li>Python itself <b>ignores</b> hints when it runs the code</li>
-      <li>A <b>type checker</b> reads them and finds every line that breaks a promise</li>
+      <li><code>text: str</code>: callers pass text</li>
+      <li><code>-> float | None</code>: a number, or <code>None</code></li>
+      <li>Python <b>ignores</b> hints at run time</li>
+      <li>A <b>type checker</b> finds lines that break them</li>
     </ul>
   </div>
   <aside class="notes"><p>The contract of session 2, made precise enough for a machine. Stress the third bullet: <code>parse_value(3)</code> still runs and still crashes; hints are for the checker and for the reader.</p></aside>
@@ -453,11 +442,11 @@ print(first, second, first is second)</code></pre>
     <tr><td><code>list[float]</code></td><td>a list of numbers</td><td>one meter's month</td></tr>
     <tr><td><code>dict[str, int]</code></td><td>text keys, whole-number values</td><td>readings per district</td></tr>
     <tr><td><code>set[str]</code></td><td>a set of text</td><td>the known meter ids</td></tr>
-    <tr><td><code>tuple[str, str, float]</code></td><td>exactly three values, in this order</td><td>meter, day, cubic metres</td></tr>
+    <tr><td><code>tuple[str, str, float]</code></td><td>three values, in order</td><td>meter, day, cubic metres</td></tr>
     <tr><td><code>dict[str, str]</code></td><td>text to text</td><td>one row of a CSV file</td></tr>
   </table>
-  <div class="callout tip mt"><b>The last row matters.</b> A CSV reader gives you text for every cell, numbers included. The hint says so, and the checker stops you adding text to a number.</div>
-  <aside class="notes"><p>These are the built-in names, lower case, no import needed on any Python the course supports. Tomorrow's collections session uses these same five shapes.</p></aside>
+  <div class="callout tip mt"><b>The last row matters.</b> A CSV reader gives text for every cell.</div>
+  <aside class="notes"><p>The hint says so, and the checker stops you adding text to a number. These are the built-in names, lower case, no import needed on any Python the course supports. Tomorrow's collections session uses these same five shapes.</p></aside>
 </section>
 
 <section class="slide" id="none-is-a-value" data-lo="LO3" data-label="None">
@@ -472,10 +461,10 @@ if value is None:
 return meter_id, day, round(value, 3)</code></pre>
   </div>
   <ul class="bullets mt">
-    <li>Before: an empty cell crashes at <code>round(None, 3)</code>, some day, on some file</li>
-    <li>After the check, the checker knows <code>value</code> is a <code>float</code> on the last line: this is called <b>narrowing</b></li>
+    <li>Before: an empty cell crashes at <code>round(None, 3)</code></li>
+    <li>After: the checker knows <code>value</code> is a <code>float</code> (<b>narrowing</b>)</li>
   </ul>
-  <div class="callout warn mt"><b>Not <code>if not value</code>.</b> A reading of <code>0.0</code> is a real reading, and it is "not value" too.</div>
+  <div class="callout warn mt"><b>Not <code>if not value</code>.</b> A reading of <code>0.0</code> is real, and "not value" too.</div>
   <aside class="notes"><p>The warning is a real bug in utility data: empty houses read zero. <code>is None</code> asks the question you mean. Most of the nine errors of the lab are this one pattern in different places.</p></aside>
 </section>
 
@@ -483,11 +472,11 @@ return meter_id, day, round(value, 3)</code></pre>
   <div class="kicker">From the lab's run</div>
   <h2>On code without hints, a clean report from the checker proves nothing</h2>
   <div class="cols cols-3">
-    <div class="stat center"><div class="big">0</div><div class="lbl">issues reported on the supplied parser, while 4 of its 6 tests fail</div></div>
-    <div class="stat center"><div class="big">9</div><div class="lbl">errors in strict mode: every one says "missing a type annotation"</div></div>
-    <div class="stat center"><div class="big">9</div><div class="lbl">different errors once five signatures are annotated: each a real bug</div></div>
+    <div class="stat center"><div class="big">0</div><div class="lbl">issues on the supplied parser; 4 of 6 tests fail</div></div>
+    <div class="stat center"><div class="big">9</div><div class="lbl">strict errors, all "missing a type annotation"</div></div>
+    <div class="stat center"><div class="big">9</div><div class="lbl">new errors after five signatures: real bugs</div></div>
   </div>
-  <div class="callout tip mt"><b>Strict mode</b> refuses unannotated functions, so "no issues" means what it says. The labs and the capstone use <code>mypy --strict</code>.</div>
+  <div class="callout tip mt"><b>Strict mode</b> refuses unannotated functions. The labs use <code>mypy --strict</code>.</div>
   <aside class="notes"><p>Numbers from the reference run of lab 1.3 with mypy: plain run "Success: no issues found in 1 source file"; strict run on the unannotated file 9 errors; after adding only the five signatures 9 errors again, none of them about annotations. By default mypy checks only functions that carry annotations. Sources: mypy documentation.</p></aside>
 </section>
 
@@ -498,9 +487,9 @@ return meter_id, day, round(value, 3)</code></pre>
 parser.py:43: error: Unsupported operand types for > ("float" and "str")  [operator]
 parser.py:45: error: Incompatible return value type (got "str", expected "float | None")  [return-value]</code></pre>
   <div class="cols cols-3 mt">
-    <div class="card flat c-teal"><h4>Line 26</h4><p class="small mb0">Three names are unpacked from something that may be <code>None</code>.</p></div>
-    <div class="card flat c-coral"><h4>Line 43</h4><p class="small mb0">A number is compared with text. Python would raise a TypeError here.</p></div>
-    <div class="card flat c-purple"><h4>Line 45</h4><p class="small mb0">The function returns text where its hint promised a number.</p></div>
+    <div class="card flat c-teal"><h4>Line 26</h4><p class="small mb0">Unpacks something that may be <code>None</code>.</p></div>
+    <div class="card flat c-coral"><h4>Line 43</h4><p class="small mb0">Compares a number with text: a TypeError.</p></div>
+    <div class="card flat c-purple"><h4>Line 45</h4><p class="small mb0">Returns text where a number was promised.</p></div>
   </div>
   <aside class="notes"><p>Three of the nine messages of the lab, copied from the run. Method: start at the top, open the line, ask "which promise does this line break?", fix, run again. One fix often removes several messages. The code in brackets is what you search the documentation for.</p></aside>
 </section>
@@ -509,10 +498,10 @@ parser.py:45: error: Incompatible return value type (got "str", expected "float 
   <div class="kicker">What hints cannot do</div>
   <h2>A checker verifies your code, not the file someone sends you</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The checker catches</h4><p class="small mb0">Text added to a number, a forgotten <code>None</code>, a wrong return, a misspelt field of a record: mistakes in the <b>program</b>.</p></div>
-    <div class="card c-coral"><h4>The checker cannot see</h4><p class="small mb0">A cell that holds <code>N/A</code>, a reading of 9,000 cubic metres, a meter that is not in the registry: mistakes in the <b>data</b>.</p></div>
+    <div class="card c-teal"><h4>The checker catches</h4><p class="small mb0">Text added to a number, a forgotten <code>None</code>, a wrong return: mistakes in the <b>program</b>.</p></div>
+    <div class="card c-coral"><h4>The checker cannot see</h4><p class="small mb0">A cell holding <code>N/A</code>, 9,000 cubic metres, an unknown meter: mistakes in the <b>data</b>.</p></div>
   </div>
-  <div class="callout tip mt"><b>Both are needed.</b> Hints keep the code honest. Validation at the door, with a reason for every rejected row, keeps the data honest. That is Day 3.</div>
+  <div class="callout tip mt"><b>Both are needed.</b> Hints check code; validation checks data (Day 3).</div>
   <aside class="notes"><p>Prevent the false comfort: "it type-checks" says nothing about whether row 12,440 holds a number. The lab of session 4 builds the first validation function; Day 3 makes it report reasons.</p></aside>
 </section>
 
@@ -522,25 +511,24 @@ parser.py:45: error: Incompatible return value type (got "str", expected "float 
   <table class="t">
     <tr><th>Tool</th><th>Asks</th><th>Examples</th><th>In the workspace</th></tr>
     <tr><td>Type checker</td><td>do the values fit the hints?</td><td>mypy, Pyright</td><td><code>uv run mypy --strict file.py</code></td></tr>
-    <tr><td>Linter</td><td>is anything unused, shadowed or suspicious?</td><td>Ruff</td><td><code>uv run ruff check</code></td></tr>
+    <tr><td>Linter</td><td>anything unused or suspicious?</td><td>Ruff</td><td><code>uv run ruff check</code></td></tr>
     <tr><td>Formatter</td><td>is the layout the usual one?</td><td>Ruff</td><td><code>uv run ruff format</code></td></tr>
   </table>
-  <div class="callout note mt"><b>The names are examples.</b> An editor such as VS Code or VSCodium shows the same reports as you type. What matters is that a clean report is part of "done".</div>
-  <aside class="notes"><p>Tools are examples, not endorsements; any checker that implements the standard typing rules will do. The capstone rubric scores "structure and types" on a clean strict report.</p></aside>
+  <aside class="notes"><p>A clean report is part of "done". An editor such as VS Code or VSCodium shows the same reports as you type. Tools are examples, not endorsements; any checker that implements the standard typing rules will do. The capstone rubric scores "structure and types" on a clean strict report.</p></aside>
 </section>
 
 <section class="slide" id="check-optional-return" data-lo="LO3" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>The checker rejects this line. What is the right repair?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead"><code>highest(lines)</code> is annotated <code>-> float | None</code>. A colleague writes <code>peak = highest(lines) * 1.1</code> and the checker reports that <code>None</code> does not support <code>*</code>.</p>
+    <p class="lead"><code>highest(lines)</code> returns <code>float | None</code>. On <code>peak = highest(lines) * 1.1</code> the checker says <code>None</code> has no <code>*</code>.</p>
     <div class="opts">
-      <div class="opt" data-ok>Keep the result in a name, test it <code>is None</code> first, then multiply</div>
-      <div class="opt" data-why="Silences the report and keeps the crash: an empty file still multiplies None at run time">Add <code># type: ignore</code> to the line, since the files are never empty in practice</div>
+      <div class="opt" data-ok>Keep the result in a name, test <code>is None</code>, then multiply</div>
+      <div class="opt" data-why="Silences the report and keeps the crash: an empty file still multiplies None at run time">Add <code># type: ignore</code>, since files are never empty</div>
       <div class="opt" data-why="Changes the promise to fit the caller: the function still returns None for an empty file, now without warning anyone">Change the hint of <code>highest</code> to <code>-> float</code></div>
       <div class="opt" data-why="Treats zero as missing: a month whose highest reading is 0.0 would be handled as if there were no readings">Write <code>if not highest(lines)</code> and return early</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The hint says a missing value is possible. Only the caller knows what to do then, and the checker makes sure the question is answered.</div>
+    <div class="callout tip why"><b>Why.</b> A value may be missing; only the caller knows what to do then.</div>
   </div>
   <aside class="notes"><p>Answer: the first. The second and third are the two ways people make a checker quiet without making the code right; the lab's check refuses both. The fourth is the zero trap from the None slide.</p></aside>
 </section>
@@ -565,13 +553,12 @@ total += value
 for value in values:
 total = 0.0</code></pre>
     <ul class="bullets">
-      <li>No syntax to recall: every character you need is on the page</li>
-      <li>What is left is the <b>structure</b>: what runs first, what is inside what</li>
-      <li>One line is a <b>distractor</b>: it looks right and does not belong</li>
+      <li>No syntax to recall: every character is on the page</li>
+      <li>Left to you: the <b>structure</b></li>
+      <li>One line is a <b>distractor</b>: it does not belong</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Why practise this.</b> It is the skill between reading and writing, and it is one part of the supervised check.</div>
-  <aside class="notes"><p>This is the warm-up of lab 1.4. Let the room solve it aloud: someone names the first line, the next person the second. The distractor is <code>total = value</code>: ask what the function would return for [1.5, 2.5] with it (2.5, the last value).</p></aside>
+  <aside class="notes"><p>This is the skill between reading and writing, and it is one part of the supervised check. This is the warm-up of lab 1.4. Let the room solve it aloud: someone names the first line, the next person the second. The distractor is <code>total = value</code>: ask what the function would return for [1.5, 2.5] with it (2.5, the last value).</p></aside>
 </section>
 
 <section class="slide" id="bind-before-use" data-lo="LO1" data-label="Order">
@@ -585,9 +572,8 @@ total = 0.0</code></pre>
     <div class="step c-coral"><b>if value &lt; 0 or value &gt; 200:</b>needs <code>value</code></div>
   </div>
   <ul class="bullets mt">
-    <li>For each line, list the names it <b>reads</b>; find the line that <b>binds</b> each</li>
-    <li>That gives you chains like this one before you think about meaning at all</li>
-    <li>Run a line too early and Python says <code>NameError: name 'value' is not defined</code></li>
+    <li>For each line, list the names it <b>reads</b>; find where each is <b>bound</b></li>
+    <li>Too early, and Python says <code>NameError: name 'value' is not defined</code></li>
   </ul>
   <aside class="notes"><p>It is session 1 again: names are bound by assignment, by <code>def</code>, by parameters, by <code>for</code>. A NameError in the lab means an order mistake, and the message names the name.</p></aside>
 </section>
@@ -606,11 +592,10 @@ return total</code></pre>
     return total</code></pre>
   </div>
   <ul class="bullets mt">
-    <li>Left: return after the loop, the sum of all valid values</li>
-    <li>Right: return <b>inside</b> the loop, so the function ends after the first value</li>
-    <li>Both are valid Python. Only a test, or a trace, tells them apart</li>
+    <li>Left: return after the loop: the sum of valid values</li>
+    <li>Right: return <b>inside</b> the loop: ends after the first value</li>
   </ul>
-  <aside class="notes"><p>For [1.5, -2.0, 0.0, 2.5] the left version returns 4.0 and the right one 1.5. The lab's warm-up test uses exactly this list. Ask: what does the right version return for an empty list? (None: the loop body never runs and the function falls off the end.)</p></aside>
+  <aside class="notes"><p>Both are valid Python; only a test or a trace tells them apart. For [1.5, -2.0, 0.0, 2.5] the left version returns 4.0 and the right one 1.5. The lab's warm-up test uses exactly this list. Ask: what does the right version return for an empty list? (None: the loop body never runs and the function falls off the end.)</p></aside>
 </section>
 
 <section class="slide" id="guard-clauses-first" data-lo="LO1 LO4" data-label="Guards">
@@ -627,12 +612,10 @@ return total</code></pre>
     return ""</code></pre>
     <ul class="bullets">
       <li>Each <code>if</code> guards one <code>return</code> with one reason</li>
-      <li>The order of the guards is part of the specification</li>
-      <li>The final line is not indented under any <code>if</code></li>
+      <li>The order of guards is part of the specification</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Pair them up.</b> In a scrambled validation function, match every <code>if</code> with its <code>return</code> first. Half the puzzle is done.</div>
-  <aside class="notes"><p>The four reasons of the lab, in order: MISSING_VALUE, NOT_A_NUMBER, OUT_OF_RANGE, UNKNOWN_METER. They are four of the six reason codes Miqyas reports; the month file holds 40, 15, 18 and 20 rows of them. On Day 3 the returns become exceptions with a reason.</p></aside>
+  <aside class="notes"><p>In a scrambled validation function, pair every if with its return first: half the puzzle is done. The four reasons of the lab, in order: MISSING_VALUE, NOT_A_NUMBER, OUT_OF_RANGE, UNKNOWN_METER. They are four of the six reason codes Miqyas reports; the month file holds 40, 15, 18 and 20 rows of them. On Day 3 the returns become exceptions with a reason.</p></aside>
 </section>
 
 <section class="slide" id="try-wraps-one-line" data-lo="LO1 LO4" data-label="try">
@@ -645,51 +628,50 @@ except ValueError:
     return "NOT_A_NUMBER"</code></pre>
     <ul class="bullets">
       <li><code>float("N/A")</code> raises <b>ValueError</b></li>
-      <li><code>except TypeError:</code> would catch nothing here: the error passes through and the function crashes</li>
-      <li><code>except:</code> alone would catch everything, including your own typing mistakes</li>
+      <li><code>except TypeError:</code> catches nothing here: the function crashes</li>
+      <li>A bare <code>except:</code> also catches your own mistakes</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>Name the exception you expect.</b> You find its name by trying the failing call once and reading the last line of what Python prints.</div>
+  <div class="callout warn mt"><b>Name the exception you expect.</b> Try the failing call once and read the last line.</div>
   <aside class="notes"><p>Demonstration: at a Python prompt type <code>float("N/A")</code> and read "ValueError: could not convert string to float: 'N/A'". Then <code>float("0,742")</code>: also ValueError; the month file has 7 values written with a decimal comma. Exceptions get a whole session on Day 3.</p></aside>
 </section>
 
 <section class="slide" id="distractors-look-alike" data-lo="LO1" data-label="Distractors">
   <div class="kicker">Distractors</div>
-  <h2>Decide between two lines that look alike by running one concrete row in your head</h2>
+  <h2>Decide between two lines that look alike by running one row in your head</h2>
   <table class="t">
     <tr><th>The row has</th><th><code>if value &lt; 0 or value &gt; 200:</code></th><th><code>if value &lt; 0 and value &gt; 200:</code></th></tr>
     <tr><td><code>"250"</code></td><td>False or True: <b>rejected</b></td><td>False and True: accepted</td></tr>
     <tr><td><code>"-0.5"</code></td><td>True or False: <b>rejected</b></td><td>True and False: accepted</td></tr>
     <tr><td><code>"0.742"</code></td><td>accepted</td><td>accepted</td></tr>
   </table>
-  <div class="callout tip mt"><b>No number is below 0 and above 200 at once.</b> The second line never rejects anything. You see it in ten seconds with one value; you may not see it in ten minutes of staring.</div>
-  <aside class="notes"><p>The habit to build: do not judge a line by how it looks; give it an input. This is the same move as predicting output in session 1, on one line. It is also how to review a line an assistant suggests.</p></aside>
+  <div class="callout tip mt"><b>No number is below 0 and above 200 at once.</b></div>
+  <aside class="notes"><p>One value shows it in ten seconds; staring may not show it in ten minutes. The habit to build: do not judge a line by how it looks; give it an input. This is the same move as predicting output in session 1, on one line. It is also how to review a line an assistant suggests.</p></aside>
 </section>
 
 <section class="slide" id="from-lines-to-writing" data-lo="LO1 LO3" data-label="Next step">
   <div class="kicker">From reading to writing</div>
   <h2>The same three questions build a function when no lines are given</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · What is the contract?</h4><p class="small mb0">Inputs, output, and the cases in words. Session 2.</p></div>
-    <div class="card c-cyan"><h4>2 · What must exist first?</h4><p class="small mb0">The chain of names: load, then convert, then compare. Today's rule 1.</p></div>
-    <div class="card c-coral"><h4>3 · What is inside what?</h4><p class="small mb0">Which lines belong to the loop, the branch, the try. Today's rule 2.</p></div>
+    <div class="card c-teal"><h4>1 · What is the contract?</h4><p class="small mb0">Inputs, output, the cases. Session 2.</p></div>
+    <div class="card c-cyan"><h4>2 · What must exist first?</h4><p class="small mb0">The chain of names. Rule 1.</p></div>
+    <div class="card c-coral"><h4>3 · What is inside what?</h4><p class="small mb0">Loop, branch, try. Rule 2.</p></div>
   </div>
-  <div class="callout note mt"><b>From tomorrow you write.</b> Every lab still starts from a supplied state and a set of tests that say what "right" means.</div>
-  <aside class="notes"><p>Close the day's arc: trace, state a contract, promise types, order lines. Tomorrow they write functions over collections; if someone freezes on a blank file, send them back to these three questions.</p></aside>
+  <aside class="notes"><p>From tomorrow they write; every lab still starts from a supplied state and tests that say what right means. Close the day's arc: trace, state a contract, promise types, order lines. Tomorrow they write functions over collections; if someone freezes on a blank file, send them back to these three questions.</p></aside>
 </section>
 
 <section class="slide" id="check-parsons-order" data-lo="LO1" data-label="Checkpoint">
   <div class="kicker">Checkpoint</div>
   <h2>Where does the last line of the function go?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">A function counts the good rows. Placed so far: <code>count = 0</code>, the <code>for</code> line, the <code>if</code> line, <code>count += 1</code>. Left: <code>return count</code>. A test shows it returns 1 for 30 good rows.</p>
+    <p class="lead">Placed: <code>count = 0</code>, the <code>for</code> line, the <code>if</code> line, <code>count += 1</code>. Left: <code>return count</code>. A test gets 1 for 30 good rows.</p>
     <div class="opts">
-      <div class="opt" data-why="Puts the result before the work: count is still 0 here and the loop below never runs">Directly under <code>count = 0</code>, before the loop</div>
-      <div class="opt" data-why="Returns from inside the branch: the function ends at the first good row, which is the reported 1">Under <code>count += 1</code>, at the same depth</div>
-      <div class="opt" data-why="Returns from inside the loop: the function ends after the first row, whatever it is">Under the <code>if</code> line, at the depth of the <code>if</code></div>
-      <div class="opt" data-ok>After the loop, at the depth of the <code>for</code> line</div>
+      <div class="opt" data-why="Puts the result before the work: count is still 0 here and the loop below never runs">Before the loop</div>
+      <div class="opt" data-why="Returns from inside the branch: the function ends at the first good row, which is the reported 1">Under <code>count += 1</code>, same depth</div>
+      <div class="opt" data-why="Returns from inside the loop: the function ends after the first row, whatever it is">Under the <code>if</code> line, same depth</div>
+      <div class="opt" data-ok>After the loop, at the depth of <code>for</code></div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A result that depends on every row is returned once, after the loop. A return of 1 for 30 good rows says the return sits inside the loop.</div>
+    <div class="callout tip why"><b>Why.</b> A result that needs every row is returned after the loop.</div>
   </div>
   <aside class="notes"><p>Answer: the last option. The scenario describes the bug of the second option: ask which wrong position produces exactly 1 for 30 good rows, and which produces 0 or 1 depending on the first row (the third).</p></aside>
 </section>
@@ -702,9 +684,9 @@ except ValueError:
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>One object, many names</h4><p class="small mb0">Assignment and calls never copy. Mutation is seen through every name; rebinding through one.</p></div>
-    <div class="card c-coral"><h4>A function is a contract</h4><p class="small mb0">In through parameters, out through return, effects at the edge. Hints make the contract checkable.</p></div>
-    <div class="card c-purple"><h4>Give the line an input</h4><p class="small mb0">To judge a line, a distractor or a suggestion, run one concrete value through it by hand.</p></div>
+    <div class="card c-teal"><h4>One object, many names</h4><p class="small mb0">Assignment never copies. Mutation shows in every name; rebinding in one.</p></div>
+    <div class="card c-coral"><h4>A function is a contract</h4><p class="small mb0">In through parameters, out through return. Hints make it checkable.</p></div>
+    <div class="card c-purple"><h4>Give the line an input</h4><p class="small mb0">Judge a line by running one value through it by hand.</p></div>
   </div>
   <aside class="notes"><p>Ask each table for the line of code that surprised them most today. Collect the answers of drill 1 now if you did not in session 1.</p></aside>
 </section>
@@ -712,6 +694,6 @@ except ValueError:
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Collections for data work</h2>
-  <p class="lead">Finish any lab at home from its own folder; each one starts from a supplied state. Tomorrow opens with drill 2, on lists and dictionaries that share their contents.</p>
-  <aside class="notes"><p>Nothing to install for tomorrow. Lab 2.1 writes a 100,000-row file when the workspace is built; anyone who built the workspace today already has it.</p></aside>
+  <p class="lead">Finish any lab at home from its own folder. Tomorrow opens with drill 2.</p>
+  <aside class="notes"><p>Each lab starts from a supplied state. Drill 2 is on lists and dictionaries that share their contents. Nothing to install for tomorrow. Lab 2.1 writes a 100,000-row file when the workspace is built; anyone who built the workspace today already has it.</p></aside>
 </section>
