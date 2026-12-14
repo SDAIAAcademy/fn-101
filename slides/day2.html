@@ -37,8 +37,8 @@
   <h2>A dictionary answers "what belongs to this key?" in one step</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="index.py"><code class="language-python">district_of = {
-    "M-0001": "Al-Rabwa",
-    "M-0002": "Al-Yasmin",
+    "M-0001": "D-05",
+    "M-0002": "D-06",
 }
 print(district_of["M-0002"])
 print("M-9001" in district_of)</code></pre>
@@ -49,7 +49,7 @@ print("M-9001" in district_of)</code></pre>
     </ul>
   </div>
   <div class="callout tip mt"><b>Think "index", like the back of a book.</b> You do not read the book to find a word; you look it up.</div>
-  <aside class="notes"><p>Keys keep the order in which they were added. The two prints: Al-Yasmin and False. Everything in this session is one of three uses of this structure: an index (key to record), a counter (key to number), a grouping (key to list).</p></aside>
+  <aside class="notes"><p>Keys keep the order in which they were added. The two prints: D-06 and False. Everything in this session is one of three uses of this structure: an index (key to record), a counter (key to number), a grouping (key to list).</p></aside>
 </section>
 
 <section class="slide" id="counting-pattern" data-lo="LO3" data-label="Counting">
@@ -82,11 +82,11 @@ for reading in readings:
     <ul class="bullets">
       <li><code>setdefault(key, [])</code> gives the key's list, made empty the first time</li>
       <li>After the loop, <code>by_meter["M-0042"]</code> is that meter's month</li>
-      <li>Miqyas groups like this to find each meter's median</li>
+      <li><code>readcheck</code> groups like this to find each meter's median</li>
     </ul>
   </div>
   <div class="callout warn mt"><b>What goes wrong.</b> <code>dict.fromkeys(ids, [])</code> gives every key the <b>same</b> list.</div>
-  <aside class="notes"><p>Grouping is how Miqyas finds each meter's median before it looks for anomalies. The fromkeys trap is yesterday's aliasing, in a dictionary. The warning is a seeded defect of a later lab; plant the idea and move on. Counting and grouping are the two halves of every "per something" question a manager asks.</p></aside>
+  <aside class="notes"><p>Grouping is how readcheck finds each meter's median before it looks for anomalies. The fromkeys trap is yesterday's aliasing, in a dictionary. The warning is a seeded defect of a later lab; plant the idea and move on. Counting and grouping are the two halves of every "per something" question a manager asks.</p></aside>
 </section>
 
 <section class="slide" id="index-then-lookup" data-lo="LO3" data-label="Join">
@@ -143,7 +143,7 @@ TypeError: unhashable type: 'list'
     <tr><td><code>district_of.get(meter_id)</code></td><td>gives <code>None</code></td><td>missing is normal; handle <code>None</code></td></tr>
     <tr><td><code>meter_id in district_of</code></td><td>gives <code>False</code></td><td>you only need to know</td></tr>
   </table>
-  <div class="callout tip mt"><b>At Manahil,</b> 20 rows name an unknown meter. A loud <code>KeyError</code> finds them; a quiet <code>get</code> hides them.</div>
+  <div class="callout tip mt"><b>At the regional water utility (the case organisation),</b> 20 rows name an unknown meter. A loud <code>KeyError</code> finds them; a quiet <code>get</code> hides them.</div>
   <aside class="notes"><p>The twenty rows are four rows each of M-9001 to M-9005; lab 2.2 finds them with sets. Lab 2.1 uses the clean file, where every meter is known, so the plain lookup is right there.</p></aside>
 </section>
 
@@ -193,7 +193,7 @@ print("M-9001" in known)      # False</code></pre>
   <div class="kicker">Comparing two collections</div>
   <h2>Three operators answer what is missing, what is extra and what is shared</h2>
   <table class="t">
-    <tr><th>Expression</th><th>Reads as</th><th class="num">At Manahil</th></tr>
+    <tr><th>Expression</th><th>Reads as</th><th class="num">At the water utility</th></tr>
     <tr><td><code>registered</code></td><td>ids in the registry</td><td class="num">600</td></tr>
     <tr><td><code>reporting</code></td><td>ids in the month's readings</td><td class="num">593</td></tr>
     <tr><td><code>registered - reporting</code></td><td>registered and silent</td><td class="num">12</td></tr>
@@ -211,8 +211,8 @@ print("M-9001" in known)      # False</code></pre>
     <div class="card c-coral"><h4>12 meters sent nothing</h4><p class="small mb0">Registered, no row in September. Perhaps a dead meter or an empty house. A question for <b>the field team</b>.</p></div>
     <div class="card c-purple"><h4>5 ids are unknown</h4><p class="small mb0">M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in <b>the data</b>: no one to bill.</p></div>
   </div>
-  <div class="callout tip mt"><b>A check that finds something says who acts on it.</b> Miqyas rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.</div>
-  <aside class="notes"><p>Silent meters: a dead meter, an empty house, a reader that never synchronised. Unknown ids: a registry that is behind, or a mistyped id. Miqyas rejects the 20 rows with the reason UNKNOWN_METER; the silent meters go into a list for the field team. Keep the analyst's question in front of the code: what do I tell the metering analyst? The silent meters are not bad rows, there are no rows; no row-by-row validation can find them. Only comparing the two sets does.</p></aside>
+  <div class="callout tip mt"><b>A check that finds something says who acts on it.</b> <code>readcheck</code> rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.</div>
+  <aside class="notes"><p>Silent meters: a dead meter, an empty house, a reader that never synchronised. Unknown ids: a registry that is behind, or a mistyped id. The tool rejects the 20 rows with the reason UNKNOWN_METER; the silent meters go into a list for the field team. Keep the analyst's question in front of the code: what do I tell the metering analyst? The silent meters are not bad rows, there are no rows; no row-by-row validation can find them. Only comparing the two sets does.</p></aside>
 </section>
 
 <section class="slide" id="dedup-and-order" data-lo="LO3" data-label="No order">
@@ -251,7 +251,7 @@ for reading in readings:
       <li><code>set()</code> is an empty set; <code>{}</code> an empty dictionary</li>
     </ul>
   </div>
-  <div class="card c-teal mt"><h4>On the month</h4><p class="small mb0">30 pairs repeat. Miqyas keeps the first and rejects the repeat as DUPLICATE.</p></div>
+  <div class="card c-teal mt"><h4>On the month</h4><p class="small mb0">30 pairs repeat. <code>readcheck</code> keeps the first and rejects the repeat as DUPLICATE.</p></div>
   <aside class="notes"><p>One pass, no nested loop, and the first occurrence is kept: the order of the file decides which row is "the" reading. Ask what would be wrong with comparing every row with every other row: 17,690 squared is 313 million comparisons.</p></aside>
 </section>
 
@@ -385,7 +385,7 @@ TypeError: object of type 'generator' has no len()</code></pre>
     </ul>
   </div>
   <div class="callout warn mt"><b>The silent zero.</b> A second pass raises nothing: it gives the result for no data.</div>
-  <aside class="notes"><p>The stretch of the lab. The silent zero is a real source of wrong reports: a total of 0 looks like a quiet month. Anomaly detection needs each meter's median, hence all its values: Miqyas loads the month into a list, on purpose.</p></aside>
+  <aside class="notes"><p>The stretch of the lab. The silent zero is a real source of wrong reports: a total of 0 looks like a quiet month. Anomaly detection needs each meter's median, hence all its values: readcheck loads the month into a list, on purpose.</p></aside>
 </section>
 
 <section class="slide" id="generator-expression" data-lo="LO3" data-label="In one line">
@@ -483,7 +483,7 @@ dataclasses.FrozenInstanceError:
       <li>Frozen records can be dictionary keys and set members</li>
     </ul>
   </div>
-  <aside class="notes"><p>Yesterday: a shared mutable object changes for every name that holds it. replace works like upper() on a string. The whole of Day 1's aliasing problem disappears for records that cannot change. Miqyas's Reading, Meter, Rejection and Anomaly are all frozen data classes.</p></aside>
+  <aside class="notes"><p>Yesterday: a shared mutable object changes for every name that holds it. replace works like upper() on a string. The whole of Day 1's aliasing problem disappears for records that cannot change. The Reading, Meter, Rejection and Anomaly of readcheck are all frozen data classes.</p></aside>
 </section>
 
 <section class="slide" id="methods-on-records" data-lo="LO3" data-label="Methods">
@@ -531,10 +531,10 @@ by_rank = sorted(tickets,
   <pre class="code" data-file="tickets.py"><code class="language-python">sorted(waiting, key=lambda t: (PRIORITY_RANK[t.priority], t.opened, t.ticket_id))</code></pre>
   <table class="t small mt">
     <tr><th>Ticket</th><th>Rank</th><th>Opened</th><th class="num">Age in days</th><th>District</th></tr>
-    <tr><td>T-20087</td><td>0 urgent</td><td>2026-08-21</td><td class="num">41</td><td>Al-Yasmin</td></tr>
-    <tr><td>T-20274</td><td>0 urgent</td><td>2026-08-24</td><td class="num">38</td><td>Al-Naseem</td></tr>
-    <tr><td>T-20066</td><td>0 urgent</td><td>2026-08-25</td><td class="num">37</td><td>Al-Khuzama</td></tr>
-    <tr><td>T-20196</td><td>0 urgent</td><td>2026-08-26</td><td class="num">36</td><td>Al-Naseem</td></tr>
+    <tr><td>T-20087</td><td>0 urgent</td><td>2026-08-21</td><td class="num">41</td><td>D-06</td></tr>
+    <tr><td>T-20274</td><td>0 urgent</td><td>2026-08-24</td><td class="num">38</td><td>D-04</td></tr>
+    <tr><td>T-20066</td><td>0 urgent</td><td>2026-08-25</td><td class="num">37</td><td>D-02</td></tr>
+    <tr><td>T-20196</td><td>0 urgent</td><td>2026-08-26</td><td class="num">36</td><td>D-04</td></tr>
   </table>
   <div class="callout tip mt"><b>The last item breaks ties.</b> Without it, two urgent tickets of one day come out in file order. With it, the queue is the same on every run.</div>
   <aside class="notes"><p>Without the ticket id, two urgent tickets of the same day would come out in file order. The first four of the 246 open tickets, from the reference run of lab 2.4. Tuples compare item by item, like words in a dictionary. reverse=True would flip all three fields at once, newest first too: a common wrong turn in the lab.</p></aside>

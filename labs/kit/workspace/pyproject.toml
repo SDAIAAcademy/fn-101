@@ -1,5 +1,5 @@
 [project]
-name = "manahil-labs"
+name = "water-labs"
 version = "2027.1.0"
 description = "The lab workspace of FN-101 Python for Data and AI Work"
 requires-python = ">=3.11"

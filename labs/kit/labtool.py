@@ -76,12 +76,12 @@ VARIANTS = {
 
 
 def package(dest: Path, defects: list[str] | tuple[str, ...] = (), only: list[str] | None = None) -> None:
-    """Copy the Miqyas package into dest/miqyas, with the named defects seeded."""
-    target = dest / "miqyas"
+    """Copy the readcheck package into dest/readcheck, with the named defects seeded."""
+    target = dest / "readcheck"
     if target.exists():
         shutil.rmtree(target)
     target.mkdir(parents=True)
-    for source in sorted((KIT / "base" / "miqyas").glob("*.py")):
+    for source in sorted((KIT / "base" / "readcheck").glob("*.py")):
         if only is not None and source.name not in only:
             continue
         text = source.read_text(encoding="utf-8")
@@ -94,9 +94,9 @@ def package(dest: Path, defects: list[str] | tuple[str, ...] = (), only: list[st
 
 
 def variant(dest: Path, name: str) -> None:
-    """Write the anomaly rule with one planted change into dest/miqyas/anomalies.py."""
+    """Write the anomaly rule with one planted change into dest/readcheck/anomalies.py."""
     sound, changed = VARIANTS[name]
-    file = dest / "miqyas" / "anomalies.py"
+    file = dest / "readcheck" / "anomalies.py"
     text = file.read_text(encoding="utf-8")
     assert sound in text, name
     file.write_text(text.replace(sound, changed), encoding="utf-8", newline="\n")
@@ -115,8 +115,8 @@ def build(lab: str, dest: Path) -> None:
         package(dest, SEEDED[lab])
     elif lab == "4.2":
         package(dest, only=["__init__.py", "readings.py", "anomalies.py", "report.py"])
-        for extra in sorted((source / "miqyas").glob("*.py")):
-            shutil.copy(extra, dest / "miqyas" / extra.name)
+        for extra in sorted((source / "readcheck").glob("*.py")):
+            shutil.copy(extra, dest / "readcheck" / extra.name)
     elif lab == "4.3":
         package(dest, only=["__init__.py", "readings.py", "anomalies.py"])
 

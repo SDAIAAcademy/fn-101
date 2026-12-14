@@ -469,7 +469,7 @@
     {
       "id": "q-d3-decode-error-read",
       "type": "single",
-      "prompt": "A load stops with: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 2184: invalid continuation byte. What does this tell you about the file?",
+      "prompt": "A load stops with: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 2113: invalid continuation byte. What does this tell you about the file?",
       "options": [
         "The file ends after 2,184 bytes",
         "Byte 2,184 is not valid UTF-8",

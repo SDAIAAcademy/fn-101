@@ -1,6 +1,6 @@
 # Labs
 
-Sixteen labs of 25 minutes on one case, Manahil Water Services, done in a terminal and an
+Sixteen labs of 25 minutes on one case, a regional water utility (the case organisation), done in a terminal and an
 editor on a laptop. No lab needs a GPU, a paid service or a downloaded model. One lab (4.4)
 can use a free hosted model and works without it.
 
@@ -10,10 +10,10 @@ You need [uv](https://docs.astral.sh/uv/) and nothing else; uv fetches Python.
 
     uv run labs/kit/setup.py
 
-This writes a folder `manahil-labs` beside the course folder: one sub-folder per lab with its
+This writes a folder `water-labs` beside the course folder: one sub-folder per lab with its
 supplied starting state and its data, and one Python project for all of them. Then:
 
-    cd ../manahil-labs
+    cd ../water-labs
     uv sync                    # once, with a network: pytest, mypy, ruff and the notebook kernel
     uv run lab.py list
     uv run lab.py check 1.2    # is the evidence of lab 1.2 there?
@@ -28,7 +28,7 @@ every machine, all synthetic.
 | Path | What it is |
 |---|---|
 | `D1_1_….html` to `D4_4_….html` | The sixteen lab pages: goal, steps with minutes, a stretch, questions, notes for the trainer |
-| `kit/` | The workspace builder: starting files (`start/`), the reference package Miqyas (`base/`), the checks, the data generator, the tutor's recorded hints |
+| `kit/` | The workspace builder: starting files (`start/`), the reference package `readcheck` (`base/`), the checks, the data generator, the tutor's recorded hints |
 | `solutions/` | A reference answer for every lab, the answers of the drills and of the pre-work, and `answer_key.md` |
 | `drills/` | The four ten-minute paper drills that open the days, done with AI off |
 | `prework/` | Exercises and an entry quiz for those who have not programmed before |
@@ -61,5 +61,5 @@ and 4.4, and for the supervised check.
     cd 4.1
     uv run --with jupyterlab jupyter lab analysis.ipynb
 
-An editor that opens notebooks works as well; choose the environment of `manahil-labs` as the
+An editor that opens notebooks works as well; choose the environment of `water-labs` as the
 kernel.

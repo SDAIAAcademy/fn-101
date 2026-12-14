@@ -139,7 +139,7 @@ print(len(anomalies), "anomalies")
     <tr><td>Do several programs, or a test, need the same piece?</td><td>Module</td></tr>
   </table>
   <div class="callout note mt"><b>The usual journey.</b> Explore in a notebook, move functions to a module, run them from a script.</div>
-  <aside class="notes"><p>The lab gives four tasks from Manahil's analysts and asks for one word and one reason each. Two honest answers can differ on a boundary case; the reason is what you discuss.</p></aside>
+  <aside class="notes"><p>The lab gives four tasks from the analysts of the regional water utility (the case organisation) and asks for one word and one reason each. Two honest answers can differ on a boundary case; the reason is what you discuss.</p></aside>
 </section>
 
 <section class="slide" id="check-notebook-home" data-lo="LO2" data-label="Checkpoint">
@@ -179,7 +179,7 @@ print(len(anomalies), "anomalies")
     <tr><td>You, pressing run in order</td><td><code>main()</code></td></tr>
   </table>
   <div class="callout tip mt"><b>What changed.</b> Kernel names became arguments and return values.</div>
-  <aside class="notes"><p>Nothing is remembered between runs. The functions on the right are the ones the participants wrote pieces of on Days 1 to 3, now in one package, miqyas. Hidden state is gone by construction: a function sees only what it is passed.</p></aside>
+  <aside class="notes"><p>Nothing is remembered between runs. The functions on the right are the ones the participants wrote pieces of on Days 1 to 3, now in one package, readcheck. Hidden state is gone by construction: a function sees only what it is passed.</p></aside>
 </section>
 
 <section class="slide" id="import-against-run" data-lo="LO6" data-label="Import or run">
@@ -207,7 +207,7 @@ if __name__ == "__main__":
   <div class="kicker">A package as a program</div>
   <h2>An entry point is the one door through which the tool is started</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="the package"><code class="language-text">miqyas/
+    <pre class="code" data-file="the package"><code class="language-text">readcheck/
   __init__.py
   __main__.py     the door
   cli.py          arguments and main()
@@ -215,11 +215,11 @@ if __name__ == "__main__":
   anomalies.py    the rule
   report.py       aggregate and render</code></pre>
     <div class="stack">
-      <pre class="code s" data-file="miqyas/__main__.py"><code class="language-python">from miqyas.cli import main
+      <pre class="code s" data-file="readcheck/__main__.py"><code class="language-python">from readcheck.cli import main
 
 raise SystemExit(main())</code></pre>
       <ul class="bullets">
-        <li><code>python -m miqyas</code> runs <code>__main__.py</code></li>
+        <li><code>python -m readcheck</code> runs <code>__main__.py</code></li>
         <li><code>SystemExit</code> hands <code>main()</code>'s number to the system</li>
       </ul>
     </div>
@@ -230,7 +230,7 @@ raise SystemExit(main())</code></pre>
 <section class="slide" id="arguments" data-lo="LO6" data-label="Arguments">
   <div class="kicker">argparse</div>
   <h2>Arguments replace the file names typed into cells</h2>
-  <pre class="code" data-file="miqyas/cli.py"><code class="language-python">report.add_argument("--readings", type=Path, required=True,
+  <pre class="code" data-file="readcheck/cli.py"><code class="language-python">report.add_argument("--readings", type=Path, required=True,
                     help="the readings file (CSV)")
 report.add_argument("--factor", type=float, default=3.0,
                     help="anomaly threshold, times the median")</code></pre>
@@ -239,7 +239,7 @@ report.add_argument("--factor", type=float, default=3.0,
     <div class="card flat c-cyan"><h4>Required or default</h4><p class="small mb0">An input is required; a setting has a default.</p></div>
     <div class="card flat c-purple"><h4>Documented</h4><p class="small mb0"><code>--help</code> is built from these calls.</p></div>
   </div>
-  <aside class="notes"><p>Because --help is built from the calls, the usage text cannot drift from the code. Show "python -m miqyas report --help" from the reference package if there is a terminal on screen. Type hints did for functions what type= does here for the command line: the conversion and the refusal happen at the edge.</p></aside>
+  <aside class="notes"><p>Because --help is built from the calls, the usage text cannot drift from the code. Show "python -m readcheck report --help" from the reference package if there is a terminal on screen. Type hints did for functions what type= does here for the command line: the conversion and the refusal happen at the edge.</p></aside>
 </section>
 
 <section class="slide" id="exit-codes" data-lo="LO6" data-label="Exit codes">
@@ -247,7 +247,7 @@ report.add_argument("--factor", type=float, default=3.0,
   <h2>The exit code is how a tool tells a schedule whether it worked</h2>
   <div class="cols cols-2">
     <table class="t">
-      <tr><th class="num">Code</th><th>Meaning in Miqyas</th></tr>
+      <tr><th class="num">Code</th><th>Meaning in readcheck</th></tr>
       <tr><td class="num">0</td><td>The report was written</td></tr>
       <tr><td class="num">2</td><td>A missing input or wrong arguments</td></tr>
       <tr><td class="num">1</td><td>Unexpected: a traceback</td></tr>
@@ -265,7 +265,7 @@ report.add_argument("--factor", type=float, default=3.0,
   <div class="kicker">Messages</div>
   <h2>The result goes to the file. What happened on the way goes to the log.</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="miqyas/cli.py"><code class="language-python">log = logging.getLogger("miqyas")
+    <pre class="code" data-file="readcheck/cli.py"><code class="language-python">log = logging.getLogger("readcheck")
 
 log.info("%d rows accepted, %d rejected",
          len(readings), len(rejections))
@@ -290,8 +290,8 @@ log.error("no such file: %s", path)</code></pre>
       <li>Encoding and line ends named when writing</li>
       <li>Nothing remembered between runs</li>
     </ul>
-    <pre class="code" data-file="terminal"><code class="language-bash">python -m miqyas report ... --out a.md
-python -m miqyas report ... --out b.md
+    <pre class="code" data-file="terminal"><code class="language-bash">python -m readcheck report ... --out a.md
+python -m readcheck report ... --out b.md
 # then compare the bytes of a.md and b.md</code></pre>
   </div>
   <div class="callout tip mt"><b>Why it matters.</b> When the report changes, the input or the code changed.</div>
@@ -315,7 +315,7 @@ python -m miqyas report ... --out b.md
 </section>
 
 <section class="slide lab" id="lab-4-2" data-auto="lab" data-lab="4.2">
-  <aside class="notes"><p>The modules are supplied and sound; the participants write three arguments, the two-line __main__.py and the body of main. The first run of "python -m miqyas" fails with "No module named miqyas.__main__": let them read it. The check compares the report byte for byte with the reference, so the file must be written with newline set, and it wants exit code 2 without a traceback for a missing file, 27 anomalies at factor 2, no print and a clean strict type check. Typical problems: write_text without newline on Windows; args.factor not passed on; main without a return value.</p></aside>
+  <aside class="notes"><p>The modules are supplied and sound; the participants write three arguments, the two-line __main__.py and the body of main. The first run of "python -m readcheck" fails with "No module named readcheck.__main__": let them read it. The check compares the report byte for byte with the reference, so the file must be written with newline set, and it wants exit code 2 without a traceback for a missing file, 27 anomalies at factor 2, no print and a clean strict type check. Typical problems: write_text without newline on Windows; args.factor not passed on; main without a return value.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -543,7 +543,7 @@ test_anomalies.py:14: AssertionError
     <div class="card c-coral"><h4>Gets an answer to paste</h4><p class="small mb0">"Here is report.py. The district counts are wrong. Fix it."</p></div>
     <div class="card c-teal"><h4>Gets a hint to use</h4><p class="small mb0">"Every district shows 18; I expected different counts. Two meters, one anomaly: both districts show it. I think the lists are shared. No code: what should I check?"</p></div>
   </div>
-  <div class="callout note mt"><b>The course tutor, Dalil,</b> gives one hint at a time and no code.</div>
+  <div class="callout note mt"><b>The course tutor</b> gives one hint at a time and no code.</div>
   <aside class="notes"><p>The workspace's agent instructions ask the same of any assistant opened there. The second question is longer because it contains the first three steps of the method. Writing it often answers it. The tutor's instruction is in tutor.py and in AGENTS.md of the workspace; the stretch of the lab reads both.</p></aside>
 </section>
 
@@ -607,6 +607,6 @@ test_anomalies.py:14: AssertionError
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>The capstone: a tool of your own</h2>
-  <p class="lead">Manahil's maintenance work orders: load, validate, report, with one command. Any tool is allowed; then ten minutes live. The brief: <code>labs/capstone/</code>.</p>
+  <p class="lead">The water utility's maintenance work orders: load, validate, report, with one command. Any tool is allowed; then ten minutes live. The brief: <code>labs/capstone/</code>.</p>
   <aside class="notes"><p>Hand out the brief now so that questions come before the capstone day, not during it. Remind them of the supervised check and its format: the paper drills of the four mornings, and one debugging task.</p></aside>
 </section>

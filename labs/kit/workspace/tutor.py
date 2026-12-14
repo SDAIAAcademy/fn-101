@@ -1,8 +1,8 @@
-"""Dalil, the course tutor: it gives hints, never the code.
+"""The course tutor: it gives hints, never the code.
 
     uv run ../tutor.py --recorded                          # the next recorded hint for this lab
     uv run ../tutor.py "why do two keys show the same list?"   # a free hosted model answers
-    uv run ../tutor.py --file miqyas/report.py "where would you look first?"
+    uv run ../tutor.py --file readcheck/report.py "where would you look first?"
 
 Run it from inside a lab folder. Every question and every answer is added to tutor_log.md in
 that folder: the log is part of the lab's evidence, and it is what you reread before you
@@ -38,7 +38,7 @@ LOG = "tutor_log.md"
 SENDABLE = {".py", ".md"}
 MAX_FILE = 12_000        # characters of one file that may be sent
 
-RULE = """You are Dalil, the tutor of a Python course for beginners. The learner is debugging.
+RULE = """You are the tutor of a Python course for beginners. The learner is debugging.
 Your job is that the learner finds and understands the defect, not that the defect gets fixed.
 
 Rules, in this order:

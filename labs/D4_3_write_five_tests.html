@@ -6,13 +6,13 @@
 
   <h2>What you need</h2>
   <ul>
-    <li>The folder <code>4.3</code> of the workspace: the package <code>miqyas/</code> with <code>is_anomaly</code> in <code>anomalies.py</code>, and <code>test_anomalies.py</code> with one test written</li>
+    <li>The folder <code>4.3</code> of the workspace: the package <code>readcheck/</code> with <code>is_anomaly</code> in <code>anomalies.py</code>, and <code>test_anomalies.py</code> with one test written</li>
     <li>AI policy: tutor. Ask what a boundary case is, if you need to; choosing the examples is the lab</li>
   </ul>
 
   <div class="step">
     <h3>Read the rule's docstring and the one supplied test <span class="min">3 min</span></h3>
-    <pre class="code" data-file="miqyas/anomalies.py"><code class="language-python">def is_anomaly(value: float, history: list[float], factor: float = 3.0) -> bool:
+    <pre class="code" data-file="readcheck/anomalies.py"><code class="language-python">def is_anomaly(value: float, history: list[float], factor: float = 3.0) -> bool:
     """True when value is more than factor times the median of history.
 
     With no history there is nothing to compare with: the answer is False.

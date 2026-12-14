@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 
-from miqyas.readings import Reading
+from readcheck.readings import Reading
 
 
 @dataclass(frozen=True)

@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parent / "capstone" / "data"
 
-DISTRICTS = ["Al-Rabwa", "Al-Yasmin", "Al-Faisaliyah", "Al-Naseem", "Al-Murooj", "Al-Khuzama"]
+DISTRICTS = ["D-05", "D-06", "D-01", "D-04", "D-03", "D-02"]  # coded labels; this order keeps the seeded draws
 KINDS = ["leak", "replace_meter", "inspection", "reconnect"]
 REASONS = ["MISSING_VALUE", "BAD_DATE", "CLOSED_BEFORE_OPENED", "NOT_A_NUMBER", "OUT_OF_RANGE",
            "UNKNOWN_KIND", "UNKNOWN_CREW", "DUPLICATE"]

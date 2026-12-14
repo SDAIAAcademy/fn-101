@@ -26,9 +26,9 @@
   <aside class="notes"><p>Why not AI full from the start? People who delegate while learning finish, then cannot debug what they finished; Day 4 shows the evidence. AI off means paper, an editor and the documentation. In the capstone, the participant walks through the code and changes it live, on request. The course repository carries the tutor rule in its agent instructions, so an assistant opened in the workspace is told to hint and not to write. The supervised check, the first hour of the capstone day, is AI-off and needs 60% by itself: say it now, not on Day 4.</p></aside>
 </section>
 
-<section class="slide" id="manahil-case" data-label="Case study">
+<section class="slide" id="utility-case" data-label="Case study">
   <div class="kicker">The case study</div>
-  <h2>Manahil Water Services: 600 meters, one month, two messy files</h2>
+  <h2>A regional water utility: 600 meters, one month, two messy files</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>File</th><th>Holds</th></tr>
@@ -39,10 +39,10 @@
     <ul class="bullets">
       <li><b>The metering analyst</b>: a notebook nobody else can rerun</li>
       <li><b>The customer care lead</b>: wants the ticket queue sorted</li>
-      <li><b>You</b>: the junior analyst who builds <b>Miqyas</b>, a command-line tool</li>
+      <li><b>You</b>: the junior analyst who builds <b>readcheck</b>, a command-line tool</li>
     </ul>
   </div>
-  <aside class="notes"><p>Manahil is fictional: no real person, meter or phone number. Still, participants treat the tickets as personal data: the habit is the point. The numbers on this slide come from the data generator of the labs: 17,690 rows in the month file, of which 17,561 are accepted and 129 rejected for six reasons. Participants meet each reason in a lab. The data protection officer appears on Day 3; the maintenance planner owns the capstone data.</p></aside>
+  <aside class="notes"><p>The water utility, the case organisation, is fictional: no real person, meter or phone number. Still, participants treat the tickets as personal data: the habit is the point. The numbers on this slide come from the data generator of the labs: 17,690 rows in the month file, of which 17,561 are accepted and 129 rejected for six reasons. Participants meet each reason in a lab. The data protection officer appears on Day 3; the maintenance planner owns the capstone data.</p></aside>
 </section>
 
 <section class="slide" id="workspace-setup" data-label="Setup">
@@ -50,7 +50,7 @@
   <h2>One command builds the workspace; every lab has its own folder</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="terminal"><code class="language-bash">uv run labs/kit/setup.py
-cd ../manahil-labs
+cd ../water-labs
 uv run lab.py list
 cd 1.1</code></pre>
     <ul class="bullets">
@@ -282,8 +282,8 @@ print(day)</code></pre>
     <div class="card c-teal"><h4>The middle</h4><p class="small mb0"><code>clean</code>, <code>bill</code>, <code>format_bill</code>: same input, same output.</p></div>
     <div class="card c-amber"><h4>Edge out</h4><p class="small mb0"><code>main()</code> is the only place that prints.</p></div>
   </div>
-  <div class="callout tip mt"><b>This shape returns all week</b> in Miqyas.</div>
-  <aside class="notes"><p>Miqyas loads at one end, writes a report at the other, and everything between is functions you can call with three rows typed by hand. Do not use the word "pure" as jargon; "same input, same output, touches nothing else" is enough. Three of the four functions of the lab can be tested without any file on disk: that is the first question of the lab's "check yourself".</p></aside>
+  <div class="callout tip mt"><b>This shape returns all week</b> in <code>readcheck</code>.</div>
+  <aside class="notes"><p>The tool loads at one end, writes a report at the other, and everything between is functions you can call with three rows typed by hand. Do not use the word "pure" as jargon; "same input, same output, touches nothing else" is enough. Three of the four functions of the lab can be tested without any file on disk: that is the first question of the lab's "check yourself".</p></aside>
 </section>
 
 <section class="slide" id="scope-local-names" data-lo="LO1 LO3" data-label="Scope">
@@ -346,7 +346,7 @@ print(total, add(7))     # 0 7</code></pre>
       <li><code>python -m doctest file.py</code> runs them</li>
     </ul>
   </div>
-  <aside class="notes"><p>Doctest reports any example that no longer holds. Examples age well: a sentence can drift from the code without anyone noticing; an example that runs cannot. This function is from Miqyas, the tool they meet on Day 3. Doctests are for a few telling examples; the full tests live in test files, which is Day 4. The stretch of lab 1.2 adds one doctest.</p></aside>
+  <aside class="notes"><p>Doctest reports any example that no longer holds. Examples age well: a sentence can drift from the code without anyone noticing; an example that runs cannot. This function is from readcheck, the tool they meet on Day 3. Doctests are for a few telling examples; the full tests live in test files, which is Day 4. The stretch of lab 1.2 adds one doctest.</p></aside>
 </section>
 
 <section class="slide" id="main-guard" data-lo="LO3 LO6" data-label="Main guard">
@@ -438,7 +438,7 @@ print(first, second, first is second)</code></pre>
   <div class="kicker">Hints for collections</div>
   <h2>Say what is inside: a list of what, a dictionary from what to what</h2>
   <table class="t">
-    <tr><th>Hint</th><th>Reads as</th><th>At Manahil</th></tr>
+    <tr><th>Hint</th><th>Reads as</th><th>At the water utility</th></tr>
     <tr><td><code>list[float]</code></td><td>a list of numbers</td><td>one meter's month</td></tr>
     <tr><td><code>dict[str, int]</code></td><td>text keys, whole-number values</td><td>readings per district</td></tr>
     <tr><td><code>set[str]</code></td><td>a set of text</td><td>the known meter ids</td></tr>
@@ -615,7 +615,7 @@ return total</code></pre>
       <li>The order of guards is part of the specification</li>
     </ul>
   </div>
-  <aside class="notes"><p>In a scrambled validation function, pair every if with its return first: half the puzzle is done. The four reasons of the lab, in order: MISSING_VALUE, NOT_A_NUMBER, OUT_OF_RANGE, UNKNOWN_METER. They are four of the six reason codes Miqyas reports; the month file holds 40, 15, 18 and 20 rows of them. On Day 3 the returns become exceptions with a reason.</p></aside>
+  <aside class="notes"><p>In a scrambled validation function, pair every if with its return first: half the puzzle is done. The four reasons of the lab, in order: MISSING_VALUE, NOT_A_NUMBER, OUT_OF_RANGE, UNKNOWN_METER. They are four of the six reason codes readcheck reports; the month file holds 40, 15, 18 and 20 rows of them. On Day 3 the returns become exceptions with a reason.</p></aside>
 </section>
 
 <section class="slide" id="try-wraps-one-line" data-lo="LO1 LO4" data-label="try">

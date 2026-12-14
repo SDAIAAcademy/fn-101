@@ -65,7 +65,7 @@
       <li>Convert at the door; reject there what will not convert</li>
     </ul>
   </div>
-  <aside class="notes"><p>The doubled text is the classic first surprise; a type checker catches the next one, text plus number. The row is the first data row of the month file. "At the door" is Miqyas's parse_row: text in, a typed Reading or a rejection out.</p></aside>
+  <aside class="notes"><p>The doubled text is the classic first surprise; a type checker catches the next one, text plus number. The row is the first data row of the month file. "At the door" is parse_row in readcheck: text in, a typed Reading or a rejection out.</p></aside>
 </section>
 
 <section class="slide" id="csv-is-not-split" data-lo="LO3" data-label="Not split">
@@ -101,7 +101,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
       <li>Unlike CSV, values have types: text, number, true, false, null</li>
     </ul>
   </div>
-  <div class="card c-teal mt"><h4>At Manahil</h4><p class="small mb0">400 tickets, one line each. Text in Arabic, English or both.</p></div>
+  <div class="card c-teal mt"><h4>At the water utility (the case organisation)</h4><p class="small mb0">400 tickets, one line each. Text in Arabic, English or both.</p></div>
   <aside class="notes"><p>Each ticket has ten fields. JSON values can also be lists and objects. JSON Lines is also the usual format for logs, for model inputs and outputs and for evaluation sets, which is why the tracks ahead use it everywhere. json.loads returns "anything": a dictionary if the line is an object, and a list or a number if it is not; session 3 checks for that.</p></aside>
 </section>
 
@@ -233,14 +233,14 @@ M-0580,2026-09-01,"0,361"</code></pre>
 <section class="slide" id="read-a-decode-error" data-lo="LO4" data-label="The error">
   <div class="kicker">Reading the error</div>
   <h2>A decode error names the codec, the byte and the position. Use all three.</h2>
-  <pre class="code s" data-file="uv run python decode.py"><code class="language-text">UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
+  <pre class="code s" data-file="uv run python decode.py"><code class="language-text">UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 125:
     character maps to &lt;undefined&gt;</code></pre>
   <div class="cols cols-3 mt">
     <div class="card flat c-teal"><h4>The codec</h4><p class="small mb0">"charmap": a one-byte table, the default.</p></div>
     <div class="card flat c-coral"><h4>The byte</h4><p class="small mb0"><code>0x81</code>: in UTF-8, half of <span class="ar">ف</span>.</p></div>
-    <div class="card flat c-purple"><h4>The position</h4><p class="small mb0">Byte 131: where to look in the file.</p></div>
+    <div class="card flat c-purple"><h4>The position</h4><p class="small mb0">Byte 125: where to look in the file.</p></div>
   </div>
-  <aside class="notes"><p>Nobody chose the charmap codec; it was the default. 0x81 has no character in that table. The message of the first step of lab 3.2, copied from the run. The second step produces the other classic: 'utf-8' codec can't decode byte 0xc7 in position 2184: invalid continuation byte. There the codec is right for most of the file and the byte is an Arabic letter in Windows-1256.</p></aside>
+  <aside class="notes"><p>Nobody chose the charmap codec; it was the default. 0x81 has no character in that table. The message of the first step of lab 3.2, copied from the run. The second step produces the other classic: 'utf-8' codec can't decode byte 0xc7 in position 2113: invalid continuation byte. There the codec is right for most of the file and the byte is an Arabic letter in Windows-1256.</p></aside>
 </section>
 
 <section class="slide" id="mojibake" data-lo="LO4" data-label="Mojibake">
@@ -287,7 +287,7 @@ for line_no, raw in enumerate(
       <p class="small">The 7 fail at Arabic letters written in Windows-1256.</p>
     </div>
   </div>
-  <aside class="notes"><p>The failing lines are 12, 22, 37, 55, 82, 84 and 94. Reading the whole file reports one error, at position 2184, and stops. Reading as bytes and decoding per line turns "the file is broken" into "seven lines of 120, here they are". The same shape, try around one record and collect the failures, is session 3. Do not leave the code on screen during the lab.</p></aside>
+  <aside class="notes"><p>The failing lines are 12, 22, 37, 55, 82, 84 and 94. Reading the whole file reports one error, at position 2113, and stops. Reading as bytes and decoding per line turns "the file is broken" into "seven lines of 120, here they are". The same shape, try around one record and collect the failures, is session 3. Do not leave the code on screen during the lab.</p></aside>
 </section>
 
 <section class="slide" id="check-decode-choice" data-lo="LO4" data-label="Checkpoint">
@@ -307,7 +307,7 @@ for line_no, raw in enumerate(
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>AI tutor. Step 1 fails with the charmap error at position 131 on every machine, because the script names the laptop default. Step 2 fails with the utf-8 error at position 2184. Expected at the end: 113 decoded, 7 failed (12, 22, 37, 55, 82, 84, 94). The check refuses errors="ignore" and "replace". Typical problems: looping over a file opened in text mode; lines counted from 0; position in the file, not in the line. A Windows console may refuse to print some characters of the stretch; set PYTHONUTF8=1 or write the result to a file.</p></aside>
+  <aside class="notes"><p>AI tutor. Step 1 fails with the charmap error at position 125 on every machine, because the script names the laptop default. Step 2 fails with the utf-8 error at position 2113. Expected at the end: 113 decoded, 7 failed (12, 22, 37, 55, 82, 84, 94). The check refuses errors="ignore" and "replace". Typical problems: looping over a file opened in text mode; lines counted from 0; position in the file, not in the line. A Windows console may refuse to print some characters of the stretch; set PYTHONUTF8=1 or write the result to a file.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -596,7 +596,7 @@ breakpoint()                 # or stop here:
   <div class="kicker">Checkpoint</div>
   <h2>What is the next step?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">The report shows Al-Rabwa with twice its readings. One command reproduces it every time. You have not opened the code yet.</p>
+    <p class="lead">The report shows district D-05 with twice its readings. One command reproduces it every time. You have not opened the code yet.</p>
     <div class="opts">
       <div class="opt" data-ok>Find the smallest input that still doubles: a handful of rows</div>
       <div class="opt" data-why="Skips shrinking and guessing: reading 300 lines without a question finds whatever looks odd, not the cause">Read the whole package from the top until something looks wrong</div>

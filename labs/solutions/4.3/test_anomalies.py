@@ -1,6 +1,6 @@
 """Tests for the anomaly rule: an ordinary case and five that pin the rule down."""
 
-from miqyas.anomalies import is_anomaly
+from readcheck.anomalies import is_anomaly
 
 
 def test_an_ordinary_reading_is_not_an_anomaly():

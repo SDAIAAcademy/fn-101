@@ -12,7 +12,7 @@ same on every machine. Each lab page has its own trainer's notes with the common
 | Rows in the month file; accepted; rejected | 17,690; 17,561; 129 |
 | Rejected by reason | MISSING_VALUE 40, DUPLICATE 30, UNKNOWN_METER 20, OUT_OF_RANGE 18, NOT_A_NUMBER 15, BAD_DATE 6 |
 | Anomalies at factor 3.0; at 2.0 | 18; 27 |
-| Anomalies per district at 3.0 | Al-Faisaliyah 4, Al-Khuzama 3, Al-Murooj 3, Al-Naseem 1, Al-Rabwa 5, Al-Yasmin 2 |
+| Anomalies per district at 3.0 | D-01 4, D-02 3, D-03 3, D-04 1, D-05 5, D-06 2 |
 | Tickets; open; urgent callbacks | 400; 246; 25 |
 | Ticket texts with a phone number | 14, of which 5 in Arabic-Indic digits |
 | Branch ticket file: lines; lines that are not UTF-8 | 120; 7 (lines 12, 22, 37, 55, 82, 84, 94) |
@@ -36,7 +36,7 @@ same on every machine. Each lab page has its own trainer's notes with the common
 | 3.3 | `out/rejections.csv`: 35 lines with one of eight reasons; 400 + 35 = 435 | `solutions/3.3/` |
 | 3.4 | `debug_log.md` for defects A and B; a regression test for each | `solutions/3.4/` |
 | 4.1 | A notebook that a fresh kernel runs to the end with 18 anomalies; `finding.md`; `homes.md` | `solutions/4.1/` |
-| 4.2 | `python -m miqyas report …` writing the same bytes twice; exit code 2 for a missing file | the sound package, `kit/base/miqyas/` |
+| 4.2 | `python -m readcheck report …` writing the same bytes twice; exit code 2 for a missing file | the sound package, `kit/base/readcheck/` |
 | 4.3 | Six or more tests that catch the four wrong versions of the rule | `solutions/4.3/` |
 | 4.4 | `debug_log.md` for defect C, `tutor_log.md`, a regression test, `explanation.md` | `solutions/4.4/` |
 
@@ -44,9 +44,9 @@ same on every machine. Each lab page has its own trainer's notes with the common
 
 | | Where | The defect | The symptom | The fix |
 |---|---|---|---|---|
-| A | `load_readings`, `miqyas/readings.py` | a mutable default argument, `seen = set()` | a second load in one process accepts 0 rows and rejects 17,690 as DUPLICATE | default `None`, a new set inside the function |
-| B | `median`, `miqyas/anomalies.py` | the values are not sorted | the report shows 0.653 as the median of M-0012; it is 0.696 | `sorted(values)` |
-| C | `anomalies_by_district`, `miqyas/report.py` | `dict.fromkeys(districts, [])`: one list for all keys | every district shows 18 anomalies | a comprehension that makes a list per district |
+| A | `load_readings`, `readcheck/readings.py` | a mutable default argument, `seen = set()` | a second load in one process accepts 0 rows and rejects 17,690 as DUPLICATE | default `None`, a new set inside the function |
+| B | `median`, `readcheck/anomalies.py` | the values are not sorted | the report shows 0.653 as the median of M-0012; it is 0.696 | `sorted(values)` |
+| C | `anomalies_by_district`, `readcheck/report.py` | `dict.fromkeys(districts, [])`: one list for all keys | every district shows 18 anomalies | a comprehension that makes a list per district |
 
 ## Where each course outcome is evidenced
 

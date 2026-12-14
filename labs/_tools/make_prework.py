@@ -30,7 +30,7 @@ CONDITIONS = [
     ("m3 = 0.9\nif m3 > 1:\n    print(\"high\")\nelse:\n    print(\"normal\")", "0.9 is not above 1, so the else branch runs."),
     ("m3 = 250\nif m3 > 200:\n    print(\"reject\")\nelif m3 > 100:\n    print(\"check\")\nelse:\n    print(\"accept\")",
      "The first true condition wins; the others are not looked at."),
-    ("district = \"Al-Rabwa\"\nprint(district == \"al-rabwa\")\nprint(district != \"Al-Naseem\")", "Comparison of text is exact: capital letters count."),
+    ("district = \"D-05\"\nprint(district == \"d-05\")\nprint(district != \"D-04\")", "Comparison of text is exact: capital letters count."),
     ("m3 = 5\nprint(0 <= m3 <= 200)\nprint(m3 > 1 and m3 < 3)\nprint(not m3 == 5)", "and needs both sides; not turns True into False."),
     ("text = \"\"\nif text:\n    print(\"has text\")\nelse:\n    print(\"empty\")", "An empty string counts as false in a condition."),
     ("m3 = 5\nif m3 = 5:\n    print(\"five\")", "= binds a name, == compares. A condition needs ==."),

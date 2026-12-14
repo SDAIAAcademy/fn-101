@@ -39,7 +39,7 @@ Participants write Python the way data and AI work needs it: small typed functio
 
 ## Case study
 
-**Manahil Water Services (مناهل لخدمات المياه).** A fictional regional water utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file of 17,690 rows, 129 of them bad for six different reasons) and its customer care team works a queue of 400 service tickets in Arabic and English (JSON Lines). The labs grow into Miqyas (مقياس), a command-line tool that validates the readings, flags anomalies and writes the same report on every run. All data is synthetic, written by a generator with a fixed seed; no person, meter, phone number or identity number is real.
+**The case organisation: a regional water utility (مرفق مياه إقليمي).** A fictional utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file of 17,690 rows, 129 of them bad for six different reasons) and its customer care team works a queue of 400 service tickets in Arabic and English (JSON Lines). The labs grow into `readcheck`, a command-line tool that validates the readings, flags anomalies and writes the same report on every run. All data is synthetic, written by a generator with a fixed seed; no person, meter, phone number or identity number is real.
 
 ## How the course is organised
 

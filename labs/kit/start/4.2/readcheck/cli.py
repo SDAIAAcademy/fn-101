@@ -1,6 +1,6 @@
-"""The command line of Miqyas.
+"""The command line of readcheck.
 
-    python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
+    python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
 
 The cells of the notebook have become functions in readings.py, anomalies.py and report.py.
 What is left of the notebook is the order in which it ran them. That order is main().
@@ -12,15 +12,15 @@ import argparse
 import logging
 from pathlib import Path
 
-from miqyas.anomalies import find_anomalies  # noqa: F401
-from miqyas.readings import load_meters, load_readings  # noqa: F401
-from miqyas.report import render  # noqa: F401
+from readcheck.anomalies import find_anomalies  # noqa: F401
+from readcheck.readings import load_meters, load_readings  # noqa: F401
+from readcheck.report import render  # noqa: F401
 
-log = logging.getLogger("miqyas")
+log = logging.getLogger("readcheck")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="miqyas", description="Check a month of meter readings.")
+    parser = argparse.ArgumentParser(prog="readcheck", description="Check a month of meter readings.")
     commands = parser.add_subparsers(dest="command", required=True)
     report = commands.add_parser("report", help="validate the readings and write the report")
     report.add_argument("--readings", type=Path, required=True, help="the readings file (CSV)")

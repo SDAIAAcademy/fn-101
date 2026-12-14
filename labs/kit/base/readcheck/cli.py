@@ -1,6 +1,6 @@
-"""The command line of Miqyas.
+"""The command line of readcheck.
 
-    python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
+    python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
 """
 
 from __future__ import annotations
@@ -10,15 +10,15 @@ import csv
 import logging
 from pathlib import Path
 
-from miqyas.anomalies import find_anomalies
-from miqyas.readings import Rejection, load_meters, load_readings
-from miqyas.report import render
+from readcheck.anomalies import find_anomalies
+from readcheck.readings import Rejection, load_meters, load_readings
+from readcheck.report import render
 
-log = logging.getLogger("miqyas")
+log = logging.getLogger("readcheck")
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="miqyas", description="Check a month of meter readings.")
+    parser = argparse.ArgumentParser(prog="readcheck", description="Check a month of meter readings.")
     commands = parser.add_subparsers(dest="command", required=True)
     report = commands.add_parser("report", help="validate the readings and write the report")
     report.add_argument("--readings", type=Path, required=True, help="the readings file (CSV)")
