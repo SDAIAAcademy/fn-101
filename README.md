@@ -86,6 +86,7 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 ## Prerequisites
 
+- [Productivity](https://sdaiaacademy.github.io/productivity/), the course that starts every learning path
 - Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops
 
 <!-- academy:tools -->

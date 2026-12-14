@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
@@ -18,6 +18,7 @@
   },
   "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
+    "Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path",
     "Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops"
   ],
   "site": {
@@ -454,7 +455,7 @@
         {
           "title": "Text, bytes and encodings",
           "outcomes": [
-            "Explain the difference between bytes and text, and what an encoding does",
+            "Explain the difference between bytes and text, what an encoding does, and how to undo text decoded with the wrong table",
             "Read a UnicodeDecodeError: the codec, the byte and the position",
             "Decode a file line by line and report the lines that fail instead of ignoring them"
           ],
