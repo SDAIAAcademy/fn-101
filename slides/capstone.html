@@ -27,17 +27,17 @@
   <h2>One command that turns the work-order export into a report the maintenance planner can trust</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>In:</b> 505 work orders (CSV) and the crews (JSON Lines), with planted problems</li>
-      <li><b>Rules:</b> eight reasons to reject a row, applied in a fixed order</li>
-      <li><b>Out:</b> a report for a person, a summary for a program, a rejection log</li>
-      <li><b>Always:</b> accepted plus rejected equals the rows; two runs, the same bytes; nothing from the notes in any output</li>
+      <li class="frag"><b>In:</b> 505 work orders (CSV) and the crews (JSON Lines), with planted problems</li>
+      <li class="frag"><b>Rules:</b> eight reasons to reject a row, applied in a fixed order</li>
+      <li class="frag"><b>Out:</b> a report for a person, a summary for a program, a rejection log</li>
+      <li class="frag"><b>Always:</b> accepted plus rejected equals the rows; two runs, the same bytes; nothing from the notes in any output</li>
     </ul>
     <pre class="code" data-file="terminal"><code class="language-bash">python -m workorders report \
   --orders data/work_orders.csv \
   --crews data/crews.jsonl \
   --as-of 2026-10-31 --out out</code></pre>
   </div>
-  <aside class="notes"><p>The brief is labs/capstone/README.md and was handed out at the end of Day 4. Every part of it was practised: the rules are Day 1 and Day 3, the aggregation Day 2, the command line and the same-bytes property Day 4. Any assistant is allowed for the building.</p></aside>
+  <aside class="notes"><p>The brief is labs/capstone/README.md and was handed out at the end of Day 4. The command is on screen; one press per part: in, rules, out, and what must always hold. Every part of it was practised: the rules are Day 1 and Day 3, the aggregation Day 2, the command line and the same-bytes property Day 4. Any assistant is allowed for the building.</p></aside>
 </section>
 
 <section class="slide" id="rubric" data-label="The rubric">
@@ -50,20 +50,20 @@
     <div class="row"><span>Reproducibility</span><div class="bar c-purple" style="--w:50%"></div><span class="val">15%</span></div>
     <div class="row"><span>README</span><div class="bar c-amber" style="--w:50%"></div><span class="val">15%</span></div>
   </div>
-  <div class="callout tip mt"><b>The hidden tests run your command on files you have not seen.</b> Other rows, the same rules. The public sample shows their shape.</div>
-  <aside class="notes"><p>Full marks, one example each. Hidden tests: every count of the summary right on the assessor's file. Validation: one reason per bad row, specific exceptions, exit code 2 for a missing file. Structure: loading, rules and reporting in separate modules, a clean strict type check. Reproducibility: a fresh clone, one command, the same bytes twice. README: the command, the report, and what the tool does not check.</p></aside>
+  <div class="callout tip mt frag"><b>The hidden tests run your command on files you have not seen.</b> Other rows, the same rules. The public sample shows their shape.</div>
+  <aside class="notes"><p>Read the bars, then press 1 for what the hidden tests are. Full marks, one example each. Hidden tests: every count of the summary right on the assessor's file. Validation: one reason per bad row, specific exceptions, exit code 2 for a missing file. Structure: loading, rules and reporting in separate modules, a clean strict type check. Reproducibility: a fresh clone, one command, the same bytes twice. README: the command, the report, and what the tool does not check.</p></aside>
 </section>
 
 <section class="slide" id="format" data-label="Format">
   <div class="kicker">The walkthrough · no assistant</div>
   <h2>10 minutes each, questions included</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>1 · Run it</h4><p class="small mb0">From a fresh clone: the one command, then the report. About three minutes.</p></div>
-    <div class="card c-cyan"><h4>2 · Change it</h4><p class="small mb0">The assessor asks for one small change. You make it live, with a test. About four minutes.</p></div>
-    <div class="card c-coral"><h4>3 · Read a traceback</h4><p class="small mb0">Produced from your code, chosen by the assessor. From the last line up: what, where, what you would check first.</p></div>
+    <div class="card c-teal frag"><h4>1 · Run it</h4><p class="small mb0">From a fresh clone: the one command, then the report. About three minutes.</p></div>
+    <div class="card c-cyan frag"><h4>2 · Change it</h4><p class="small mb0">The assessor asks for one small change. You make it live, with a test. About four minutes.</p></div>
+    <div class="card c-coral frag"><h4>3 · Read a traceback</h4><p class="small mb0">Produced from your code, chosen by the assessor. From the last line up: what, where, what you would check first.</p></div>
   </div>
-  <div class="callout note mt"><b>While you wait.</b> Read a neighbour's README and run their command. Write one thing that is clear and one question.</div>
-  <aside class="notes"><p>The walkthrough is twenty per cent of the assessment and shows whose understanding the repository is. Requested changes that fit four minutes: a ninth reason, another overdue threshold, a column in the report. For the traceback, run their tool on a file with a broken header or a crews file with a missing key and keep the output.</p></aside>
+  <div class="callout note mt frag"><b>While you wait.</b> Read a neighbour's README and run their command. Write one thing that is clear and one question.</div>
+  <aside class="notes"><p>One press per part, then what to do while waiting. The walkthrough is twenty per cent of the assessment and shows whose understanding the repository is. Requested changes that fit four minutes: a ninth reason, another overdue threshold, a column in the report. For the traceback, run their tool on a file with a broken header or a crews file with a missing key and keep the output.</p></aside>
 </section>
 
 <section class="slide order" id="running-order" data-label="Running order">
@@ -104,22 +104,22 @@
   <div class="kicker">Trainer review</div>
   <h2>What the tools showed</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several repositories got right.</p></div>
-    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most tools would fix next.</p></div>
-    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+    <div class="card c-teal frag"><h4>Strongest patterns</h4><p class="small mb0">What several repositories got right.</p></div>
+    <div class="card c-coral frag"><h4>Common gaps</h4><p class="small mb0">What most tools would fix next.</p></div>
+    <div class="card c-purple frag"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
   </div>
-  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name repositories for strengths; keep gaps anonymous. Likely gaps: the order of the rules, a duplicate counted against a rejected first row, a note quoted in a rejection detail.</p></aside>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last break, and press once per card as you speak to it. Name repositories for strengths; keep gaps anonymous. Likely gaps: the order of the rules, a duplicate counted against a rejected first row, a note quoted in a rejection detail.</p></aside>
 </section>
 
 <section class="slide" id="what-next" data-label="After the course">
   <div class="kicker">After the course</div>
   <h2>Keep going</h2>
   <ul class="bullets">
-    <li><b>The follow-up task:</b> one new validation rule for <code>readcheck</code>, with tests, reviewed by a peer. It is tracked: <code>labs/followup/</code></li>
-    <li><b>Your tool stays yours:</b> keep it reproducible, and add the next rule you named in "what the tool does not check"</li>
-    <li><b>Next Academy courses:</b> FN-102 for version control, FN-104 for SQL and Arabic text normalisation, then the AI Engineering or the Data Science track</li>
+    <li class="frag"><b>The follow-up task:</b> one new validation rule for <code>readcheck</code>, with tests, reviewed by a peer. It is tracked: <code>labs/followup/</code></li>
+    <li class="frag"><b>Your tool stays yours:</b> keep it reproducible, and add the next rule you named in "what the tool does not check"</li>
   </ul>
-  <aside class="notes"><p>Agree the pairs for the peer review of the follow-up task before people leave, and the date by which it is handed in.</p></aside>
+  <p class="small mt frag"><b>Next Academy courses:</b> FN-102 for version control, FN-104 for SQL, the language of databases, and Arabic text normalisation, then the AI Engineering or the Data Science track.</p>
+  <aside class="notes"><p>Press 1: the follow-up task. Press 2: the tool stays theirs. Press 3: the next courses. Agree the pairs for the peer review of the follow-up task before people leave, and the date by which it is handed in.</p></aside>
 </section>
 
 <section class="slide dark" id="thanks" data-label="Thank you">

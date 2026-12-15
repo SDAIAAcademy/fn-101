@@ -36,16 +36,16 @@
   <div class="kicker">Notebooks</div>
   <h2>A notebook is two things: a page that is saved and a memory that is not</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>The page</h4><p class="small mb0">Cells, and under each the output of its last run. The file <code>analysis.ipynb</code> that you send.</p></div>
-    <div class="card c-coral"><h4>The kernel</h4><p class="small mb0">A running Python holding every name bound since it started. It lives on your laptop only.</p></div>
+    <div class="card c-teal frag"><h4>The page</h4><p class="small mb0">Cells, and under each the output of its last run. The file <code>analysis.ipynb</code> that you send.</p></div>
+    <div class="card c-coral frag"><h4>The memory</h4><p class="small mb0">The <dfn>kernel</dfn>, a running Python, holds every name bound since it started. It lives on your laptop only.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> The page and the kernel can disagree, and nothing on screen says so.</div>
-  <aside class="notes"><p>The kernel ends when you close it. Every problem of this session is one form of the sentence on the slide. Day 1's model again: names bound to objects. In a script the names start empty on every run. In a notebook they persist between cells, in whatever order you ran them, and that is both the charm and the trap.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> The page and the kernel can disagree, and nothing on screen says so.</div>
+  <aside class="notes"><p>Press 1: the page, the file you send. Press 2: the kernel, the memory. The kernel ends when you close it. Press 3: what goes wrong. Every problem of this session is one form of that sentence. Day 1's model again: names bound to objects. In a script the names start empty on every run. In a notebook they persist between cells, in whatever order you ran them, and that is both the charm and the trap.</p></aside>
 </section>
 
 <section class="slide" id="execution-counts" data-lo="LO2" data-label="Counts">
   <div class="kicker">Reading a saved notebook</div>
-  <h2>The number in brackets is the order of running, not the order on the page</h2>
+  <h2>The number in brackets, the <dfn>execution count</dfn>, is the order of running, not the order on the page</h2>
   <div class="cols cols-2">
     <table class="t small">
       <tr><th>Cell, top to bottom</th><th class="num">Count</th></tr>
@@ -57,16 +57,16 @@
       <tr><td>What if: set the factor to 2.0</td><td class="num">[7]</td></tr>
     </table>
     <ul class="bullets">
-      <li>A <b>gap</b> (no 2, 5, 6): a cell was deleted or run again</li>
-      <li>A <b>step back</b> (9, then 7): a lower cell ran first</li>
-      <li><b>1, 2, 3 and on</b>: one run, top to bottom</li>
+      <li class="frag">A <b>gap</b> (no 2, 5, 6): a cell was deleted or run again</li>
+      <li class="frag">A <b>step back</b> (9, then 7): a lower cell ran first</li>
+      <li class="frag"><b>1, 2, 3 and on</b>: one run, top to bottom</li>
     </ul>
   </div>
-  <aside class="notes"><p>These are the counts of the metering analyst's notebook, which lab 4.1 opens. Ask the room to reconstruct the order of running before showing the next two slides: load, something deleted, clean, factor, find, table, what-if, find again, table again.</p></aside>
+  <aside class="notes"><p>These are the counts of the metering analyst's notebook, which lab 4.1 opens. Before press 1, ask what the missing numbers tell you. Press 1: a gap. Press 2: a step back. Press 3: what a clean page looks like. Then ask the room to reconstruct the order of running before showing the next two slides: load, something deleted, clean, factor, find, table, what-if, find again, table again.</p></aside>
 </section>
 
 <section class="slide" id="deleted-cell" data-lo="LO2" data-label="Deleted">
-  <div class="kicker">Hidden state, first form</div>
+  <div class="kicker">What the kernel keeps</div>
   <h2>A deleted cell leaves its names behind in the kernel</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="cell [2], run once, then deleted"><code class="language-python">known = set(district_of)</code></pre>
@@ -74,11 +74,11 @@
     continue</code></pre>
   </div>
   <ul class="bullets mt">
-    <li>For its author it works: the kernel still holds <code>known</code></li>
-    <li>For anyone else, or after a restart: <code>NameError: name 'known' is not defined</code></li>
-    <li>The file does not contain the code behind its own outputs</li>
+    <li class="frag">For its author it works: the kernel still holds <code>known</code></li>
+    <li class="frag">For anyone else, or after a restart: <code>NameError: name 'known' is not defined</code></li>
   </ul>
-  <aside class="notes"><p>The sentence "it works on my machine" has a precise meaning here: it works in my kernel. Deleting a cell removes text from the page; it does not undo what the cell did.</p></aside>
+  <div class="callout warn mt frag"><b>The file does not contain the code behind its own outputs.</b> What the kernel holds and the page does not show is <dfn>hidden state</dfn>.</div>
+  <aside class="notes"><p>Press 1: for its author it works. Press 2: for anyone else it stops. The sentence "it works on my machine" has a precise meaning here: it works in my kernel. Press 3: the name for it. Deleting a cell removes text from the page; it does not undo what the cell did.</p></aside>
 </section>
 
 <section class="slide" id="stale-output" data-lo="LO2" data-label="Stale">
@@ -93,11 +93,11 @@ print(len(anomalies), "anomalies")
     </div>
     <div class="stack">
       <div class="stat center"><div class="big">27</div><div class="lbl">on the page, under "factor = 3.0"</div></div>
-      <div class="stat center"><div class="big">18</div><div class="lbl">on a clean run from top to bottom</div></div>
+      <div class="stat center frag"><div class="big">18</div><div class="lbl">on a clean run from top to bottom</div></div>
     </div>
   </div>
-  <div class="callout warn mt"><b>What happened.</b> A lower cell set <code>factor = 2.0</code>, then the anomaly cell ran again.</div>
-  <aside class="notes"><p>The 27 is true of a factor nobody can see beside it. Both numbers are from the lab's notebook: 27 anomalies at factor 2.0, 18 at 3.0. Nine extra visits by a maintenance crew, from a number that looked reproducible. Nobody did anything unreasonable: trying a what-if and scrolling back up is how notebooks are used.</p></aside>
+  <div class="callout warn mt frag"><b>What happened.</b> A lower cell set <code>factor = 2.0</code>, then the anomaly cell ran again.</div>
+  <aside class="notes"><p>Press 1: a clean run gives 18. Ask before press 2: how can the page show 27 under 3.0? Press 2: what happened. The 27 is true of a factor nobody can see beside it. Both numbers are from the lab's notebook: 27 anomalies at factor 2.0, 18 at 3.0. Nine extra visits by a maintenance crew, from a number that looked reproducible. Nobody did anything unreasonable: trying a what-if and scrolling back up is how notebooks are used.</p></aside>
 </section>
 
 <section class="slide" id="restart-run-all" data-lo="LO2" data-label="Restart">
@@ -105,27 +105,27 @@ print(len(anomalies), "anomalies")
   <h2>Restart and run all, then read the numbers</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Restart</b> empties the kernel</li>
-      <li><b>Run all</b> runs the page in reading order</li>
-      <li>If it stops, the page needed something it does not hold</li>
-      <li>If a number changes, the old one was stale</li>
-      <li>Save: counts 1, 2, 3 show it was done</li>
+      <li class="frag" data-frag="a"><b>Restart</b> empties the kernel</li>
+      <li class="frag" data-frag="a"><b>Run all</b> runs the page in reading order</li>
+      <li class="frag" data-frag="b">If it stops, the page needed something it does not hold</li>
+      <li class="frag" data-frag="b">If a number changes, the old one was stale</li>
+      <li class="frag" data-frag="c">Save: counts 1, 2, 3 show it was done</li>
     </ul>
-    <div class="card c-teal"><h4>One rule of writing</h4><p class="small mb0">Set each name in one cell. A second question gets a new name: <code>strict_factor</code>.</p></div>
+    <div class="card c-teal frag" data-frag="d"><h4>One rule of writing</h4><p class="small mb0">Set each name in one cell. A second question gets a new name: <code>strict_factor</code>.</p></div>
   </div>
-  <aside class="notes"><p>With one name per cell, no cell can change what an earlier cell means. In JupyterLab: Kernel, Restart Kernel and Run All Cells. Before any number leaves a notebook for a report, a slide or a message, this is the check. It costs the running time of the notebook, which is also a useful thing to know.</p></aside>
+  <aside class="notes"><p>Press 1: restart and run all. In JupyterLab: Kernel, Restart Kernel and Run All Cells. Press 2: what a stop or a changed number means. Press 3: save, so the counts show it. Before any number leaves a notebook for a report, a slide or a message, this is the check. It costs the running time of the notebook, which is also a useful thing to know. Press 4: one rule of writing. With one name per cell, no cell can change what an earlier cell means.</p></aside>
 </section>
 
 <section class="slide" id="three-homes" data-lo="LO2" data-label="Three homes">
   <div class="kicker">Where code lives</div>
   <h2>Three homes for code, each good at one thing</h2>
   <div class="cols cols-3">
-    <div class="card c-purple"><h4>Notebook</h4><p class="small mb0">For looking: a question asked once, results and notes on one page.</p></div>
-    <div class="card c-cyan"><h4>Script</h4><p class="small mb0">For repeating: the same steps on new files, with one command.</p></div>
-    <div class="card c-teal"><h4>Module</h4><p class="small mb0">For sharing: functions other code imports, tested in one place.</p></div>
+    <div class="card c-purple frag"><h4>Notebook</h4><p class="small mb0">For looking: a question asked once, results and notes on one page.</p></div>
+    <div class="card c-cyan frag"><h4>Script</h4><p class="small mb0">For repeating: the same steps on new files, with one command.</p></div>
+    <div class="card c-teal frag"><h4>Module</h4><p class="small mb0">For sharing: a <dfn>module</dfn> is a file of functions other code imports, tested in one place.</p></div>
   </div>
-  <div class="callout tip mt"><b>They work together.</b> A notebook that imports a tested module is a good notebook.</div>
-  <aside class="notes"><p>A notebook keeps state between cells; a script starts empty every run; a module runs nothing by itself. The capstone is a script on top of modules. This is the second course outcome: say which home fits a task, with a reason. None of the three is the grown-up one. The mistake is using one for another's job: a monthly report run by hand from a notebook, or a one-off question wrapped in a package.</p></aside>
+  <div class="callout tip mt frag"><b>They work together.</b> A notebook that imports a tested module is a good notebook.</div>
+  <aside class="notes"><p>One press per home. A notebook keeps state between cells; a script starts empty every run; a module runs nothing by itself. Press 4: they work together. The capstone is a script on top of modules. This is the second course outcome: say which home fits a task, with a reason. None of the three is the grown-up one. The mistake is using one for another's job: a monthly report run by hand from a notebook, or a one-off question wrapped in a package.</p></aside>
 </section>
 
 <section class="slide" id="choose-a-home" data-lo="LO2" data-label="Choosing">
@@ -138,8 +138,8 @@ print(len(anomalies), "anomalies")
     <tr><td>Will it run again on new input, by others or a schedule?</td><td>Script</td></tr>
     <tr><td>Do several programs, or a test, need the same piece?</td><td>Module</td></tr>
   </table>
-  <div class="callout note mt"><b>The usual journey.</b> Explore in a notebook, move functions to a module, run them from a script.</div>
-  <aside class="notes"><p>The lab gives four tasks from the analysts of the regional water utility (the case organisation) and asks for one word and one reason each. Two honest answers can differ on a boundary case; the reason is what you discuss.</p></aside>
+  <div class="callout note mt frag"><b>The usual journey.</b> Explore in a notebook, move functions to a module, run them from a script.</div>
+  <aside class="notes"><p>A reference table, read row by row. Press 1: the usual journey. The lab gives four tasks from the analysts of the regional water utility (the case organisation) and asks for one word and one reason each. Two honest answers can differ on a boundary case; the reason is what you discuss.</p></aside>
 </section>
 
 <section class="slide" id="check-notebook-home" data-lo="LO2" data-label="Checkpoint">
@@ -170,16 +170,16 @@ print(len(anomalies), "anomalies")
   <div class="kicker">From notebook to tool</div>
   <h2>Each cell becomes a function. What is left is the order, and that is <code>main</code>.</h2>
   <table class="t small">
-    <tr><th>In the notebook</th><th>In the package</th></tr>
+    <tr><th>In the notebook</th><th>In the tool</th></tr>
     <tr><td>Read the registry</td><td><code>load_meters(path)</code></td></tr>
     <tr><td>Keep valid readings</td><td><code>load_readings(path, known)</code></td></tr>
     <tr><td>Find anomalies</td><td><code>find_anomalies(readings, factor)</code></td></tr>
     <tr><td>Print tables</td><td><code>render(...)</code>, which returns text</td></tr>
-    <tr><td>File names typed into cells</td><td>arguments of the command line</td></tr>
+    <tr><td>File names typed into cells</td><td>words typed after the command</td></tr>
     <tr><td>You, pressing run in order</td><td><code>main()</code></td></tr>
   </table>
-  <div class="callout tip mt"><b>What changed.</b> Kernel names became arguments and return values.</div>
-  <aside class="notes"><p>Nothing is remembered between runs. The functions on the right are the ones the participants wrote pieces of on Days 1 to 3, now in one package, readcheck. Hidden state is gone by construction: a function sees only what it is passed.</p></aside>
+  <div class="callout tip mt frag"><b>What changed.</b> Kernel names became parameters and return values.</div>
+  <aside class="notes"><p>Read the table as a reference, row by row. Press 1: what changed. Nothing is remembered between runs. The functions on the right are the ones the participants wrote pieces of on Days 1 to 3, now in one package, readcheck. Hidden state is gone by construction: a function sees only what it is passed.</p></aside>
 </section>
 
 <section class="slide" id="import-against-run" data-lo="LO6" data-label="Import or run">
@@ -195,17 +195,17 @@ def main():
 if __name__ == "__main__":
     main()</code></pre>
     <ul class="bullets">
-      <li><code>python report_tool.py</code>: <code>__name__</code> is <code>"__main__"</code>; <code>main()</code> runs</li>
-      <li><code>import report_tool</code>: <code>__name__</code> is <code>"report_tool"</code>; nothing is called</li>
-      <li>A test imports <code>build_report</code> without starting the tool</li>
+      <li class="frag"><code>python report_tool.py</code>: <code>__name__</code> is <code>"__main__"</code>; <code>main()</code> runs</li>
+      <li class="frag"><code>import report_tool</code>: <code>__name__</code> is <code>"report_tool"</code>; nothing is called</li>
+      <li class="frag">A test imports <code>build_report</code> without starting the tool</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.2 used this line without much comment; this is its explanation. Without the guard, importing the file for a test would read the month file and print a report.</p></aside>
+  <aside class="notes"><p>Lab 1.2 used this line without much comment; this is its explanation. Press 1: run as a program. Press 2: imported. Press 3: why it matters. Without the guard, importing the file for a test would read the month file and print a report.</p></aside>
 </section>
 
 <section class="slide" id="entry-point" data-lo="LO6" data-label="Entry point">
-  <div class="kicker">A package as a program</div>
-  <h2>An entry point is the one door through which the tool is started</h2>
+  <div class="kicker">Starting the tool</div>
+  <h2>An <dfn>entry point</dfn> is the one door through which the tool is started</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="the package"><code class="language-text">readcheck/
   __init__.py
@@ -219,32 +219,32 @@ if __name__ == "__main__":
 
 raise SystemExit(main())</code></pre>
       <ul class="bullets">
-        <li><code>python -m readcheck</code> runs <code>__main__.py</code></li>
-        <li><code>SystemExit</code> hands <code>main()</code>'s number to the system</li>
+        <li class="frag">A <dfn>package</dfn> is a folder of modules; <code>python -m readcheck</code> runs its <code>__main__.py</code></li>
+        <li class="frag"><code>SystemExit</code> hands <code>main()</code>'s number to the system</li>
       </ul>
     </div>
   </div>
-  <aside class="notes"><p>Two short files that look like ceremony. They are what makes "one command" true: the person on duty needs to know the name of the package and nothing about its inside.</p></aside>
+  <aside class="notes"><p>Two short files that look like ceremony. Press 1: the package, and the command that runs its door. Press 2: the number main returns goes to the system; the slide after next says why. They are what makes "one command" true: the person on duty needs to know the name of the package and nothing about its inside.</p></aside>
 </section>
 
 <section class="slide" id="arguments" data-lo="LO6" data-label="Arguments">
-  <div class="kicker">argparse</div>
-  <h2>Arguments replace the file names typed into cells</h2>
+  <div class="kicker">The command line</div>
+  <h2>Command-line <dfn data-term="argument|arguments">arguments</dfn>, the words after the command, replace the file names typed into cells</h2>
   <pre class="code" data-file="readcheck/cli.py"><code class="language-python">report.add_argument("--readings", type=Path, required=True,
                     help="the readings file (CSV)")
 report.add_argument("--factor", type=float, default=3.0,
                     help="anomaly threshold, times the median")</code></pre>
   <div class="cols cols-3 mt">
-    <div class="card flat c-teal"><h4>Converted</h4><p class="small mb0"><code>type=</code> makes a path or a float, or refuses.</p></div>
-    <div class="card flat c-cyan"><h4>Required or default</h4><p class="small mb0">An input is required; a setting has a default.</p></div>
-    <div class="card flat c-purple"><h4>Documented</h4><p class="small mb0"><code>--help</code> is built from these calls.</p></div>
+    <div class="card flat c-teal frag"><h4>Converted</h4><p class="small mb0"><code>type=</code> makes a path or a float, or refuses.</p></div>
+    <div class="card flat c-cyan frag"><h4>Required or default</h4><p class="small mb0">An input is required; a setting has a default.</p></div>
+    <div class="card flat c-purple frag"><h4>Documented</h4><p class="small mb0"><code>--help</code> is built from these calls.</p></div>
   </div>
-  <aside class="notes"><p>Because --help is built from the calls, the usage text cannot drift from the code. Show "python -m readcheck report --help" from the reference package if there is a terminal on screen. Type hints did for functions what type= does here for the command line: the conversion and the refusal happen at the edge.</p></aside>
+  <aside class="notes"><p>The code uses argparse, the standard library's reader of arguments. Press 1: converted. Type hints did for functions what type= does here for the command line: the conversion and the refusal happen at the edge. Press 2: required or default. Press 3: documented. Because --help is built from the calls, the usage text cannot drift from the code. Show "python -m readcheck report --help" from the reference package if there is a terminal on screen.</p></aside>
 </section>
 
 <section class="slide" id="exit-codes" data-lo="LO6" data-label="Exit codes">
   <div class="kicker">Speaking to other programs</div>
-  <h2>The exit code is how a tool tells a schedule whether it worked</h2>
+  <h2>A tool ends with a number, its <dfn>exit code</dfn>, that tells a schedule whether it worked</h2>
   <div class="cols cols-2">
     <table class="t">
       <tr><th class="num">Code</th><th>Meaning in readcheck</th></tr>
@@ -253,12 +253,12 @@ report.add_argument("--factor", type=float, default=3.0,
       <tr><td class="num">1</td><td>Unexpected: a traceback</td></tr>
     </table>
     <ul class="bullets">
-      <li>Not zero means "do not use the output"</li>
-      <li>A missing file: one clear line and code 2</li>
-      <li>Rejected rows are counted; the code is still 0</li>
+      <li class="frag">Not zero means "do not use the output"</li>
+      <li class="frag">A missing file: one clear line and code 2</li>
+      <li class="frag">Rejected rows are counted; the code is still 0</li>
     </ul>
   </div>
-  <aside class="notes"><p>The third bullet is Day 3 carried over: bad records are reported, not fatal. Argparse itself exits with 2 for wrong arguments, which is why the tool uses 2 for a missing input.</p></aside>
+  <aside class="notes"><p>Read the table first. Press 1: what a schedule does with it. Press 2: a missing file. Argparse itself exits with 2 for wrong arguments, which is why the tool uses 2 for a missing input. Ask before press 3: what code for a month with rejected rows? Press 3: still 0. That is Day 3 carried over: bad records are reported, not fatal.</p></aside>
 </section>
 
 <section class="slide" id="log-not-print" data-lo="LO6" data-label="Logging">
@@ -271,13 +271,13 @@ log.info("%d rows accepted, %d rejected",
          len(readings), len(rejections))
 log.error("no such file: %s", path)</code></pre>
     <ul class="bullets">
-      <li>Every message has a level: <code>-v</code> shows the steps</li>
-      <li>Logs go to the error stream; the output stays clean</li>
-      <li>Counts and file names belong in a log; phone numbers do not</li>
+      <li class="frag">Every message has a level: <code>-v</code> shows the steps</li>
+      <li class="frag">Logs go to the error stream; the output stays clean</li>
+      <li class="frag">Counts and file names belong in a log; phone numbers do not</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>Personal data.</b> A log is copied and kept for years. Mask before you log.</div>
-  <aside class="notes"><p>Print was the right tool for three days of learning. In a tool that runs unattended, print mixes the result with the commentary and cannot be turned down. The check of lab 4.2 looks for print calls in the package.</p></aside>
+  <div class="callout warn mt frag"><b>Personal data.</b> A log is copied and kept for years. Mask before you log.</div>
+  <aside class="notes"><p>Print was the right tool for three days of learning. In a tool that runs unattended, print mixes the result with the commentary and cannot be turned down. Press 1: levels. Press 2: a separate stream, so the output stays clean. Press 3: what belongs in a log. Press 4: why. The check of lab 4.2 looks for print calls in the package.</p></aside>
 </section>
 
 <section class="slide" id="same-bytes-twice" data-lo="LO6" data-label="Reproducible">
@@ -285,17 +285,17 @@ log.error("no such file: %s", path)</code></pre>
   <h2>Same files in, same bytes out: a property you can test</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>No run time in the report: it goes in the log</li>
-      <li>A fixed order everywhere</li>
-      <li>Encoding and line ends named when writing</li>
-      <li>Nothing remembered between runs</li>
+      <li class="frag" data-frag="a">No run time in the report: it goes in the log</li>
+      <li class="frag" data-frag="a">A fixed order everywhere</li>
+      <li class="frag" data-frag="a">Encoding and line ends named when writing</li>
+      <li class="frag" data-frag="a">Nothing remembered between runs</li>
     </ul>
-    <pre class="code" data-file="terminal"><code class="language-bash">python -m readcheck report ... --out a.md
+    <pre class="code frag" data-frag="b" data-file="terminal"><code class="language-bash">python -m readcheck report ... --out a.md
 python -m readcheck report ... --out b.md
 # then compare the bytes of a.md and b.md</code></pre>
   </div>
-  <div class="callout tip mt"><b>Why it matters.</b> When the report changes, the input or the code changed.</div>
-  <aside class="notes"><p>Fixed order: sorted districts, anomalies by meter and day. Nothing remembered: no kernel, no default that grows. Without this property a changed report tells you nothing. This is the evidence of the sixth course outcome: one command, two runs, the same report. Defect A of yesterday broke exactly this, through a default argument that remembered the first run.</p></aside>
+  <div class="callout tip mt frag" data-frag="c"><b>Why it matters.</b> When the report changes, the input or the code changed.</div>
+  <aside class="notes"><p>Press 1: the four conditions. Fixed order: sorted districts, anomalies by meter and day. Nothing remembered: no kernel, no default that grows. Press 2: the test of it, two runs compared. This is the evidence of the sixth course outcome: one command, two runs, the same report. Press 3: why it matters. Without this property a changed report tells you nothing. Defect A of yesterday broke exactly this, through a default argument that remembered the first run.</p></aside>
 </section>
 
 <section class="slide" id="check-entry-point" data-lo="LO6" data-label="Checkpoint">
@@ -328,15 +328,15 @@ python -m readcheck report ... --out b.md
   <div class="cols cols-2">
     <pre class="code" data-file="at a prompt: you are the verdict"><code class="language-python">>>> is_anomaly(5.0, [1.0, 1.0, 1.0])
 True</code></pre>
-    <pre class="code" data-file="in a test: the verdict is written down"><code class="language-python">def test_far_above_is_an_anomaly():
+    <pre class="code frag" data-file="in a test: the verdict is written down"><code class="language-python">def test_far_above_is_an_anomaly():
     assert is_anomaly(5.0, [1.0, 1.0, 1.0]) is True</code></pre>
   </div>
   <ul class="bullets mt">
     <li>All week you judged examples by eye</li>
-    <li>A test keeps the example and its answer, so a machine judges again</li>
-    <li><code>uv run pytest</code> runs every <code>test_</code> function and reports false asserts</li>
+    <li class="frag">A test keeps the example and its answer, so a machine judges again</li>
+    <li class="frag"><code>uv run pytest</code> runs every <code>test_</code> function and reports false asserts</li>
   </ul>
-  <aside class="notes"><p>The supplied tests of every lab since Day 1 were this. Today the participants write them. Nothing new in the language: a function and an assert.</p></aside>
+  <aside class="notes"><p>Start with the prompt on the left and the first bullet: all week you were the verdict. Press 1: the same example, written as a test. Press 2: what a test keeps. Press 3: how they run. The supplied tests of every lab since Day 1 were this. Today the participants write them. Nothing new in the language: a function and an assert.</p></aside>
 </section>
 
 <section class="slide" id="arrange-act-assert" data-lo="LO5" data-label="Three parts">
@@ -348,25 +348,25 @@ True</code></pre>
     result = is_anomaly(3.0, history)     # act
     assert result is False                # assert</code></pre>
     <ul class="bullets">
-      <li><b>Arrange</b> an input you can check in your head</li>
-      <li><b>Act</b> with one call</li>
-      <li><b>Assert</b> one fact about the result</li>
-      <li>The <b>name</b> is the sentence the test proves</li>
+      <li class="frag"><b>Arrange</b> an input you can check in your head</li>
+      <li class="frag"><b>Act</b> with one call</li>
+      <li class="frag"><b>Assert</b> one fact about the result</li>
+      <li class="frag">The <b>name</b> is the sentence the test proves</li>
     </ul>
   </div>
-  <aside class="notes"><p>The history of three ones is deliberate: its median is visible. Yesterday's shrink step and this arrange step are the same skill, which is why a shrunk failing case becomes a regression test almost unchanged.</p></aside>
+  <aside class="notes"><p>One press per part, pointing at its line. Press 1: arrange. The history of three ones is deliberate: its median is visible. Yesterday's shrink step and this arrange step are the same skill, which is why a shrunk failing case becomes a regression test almost unchanged. Press 2: act. Press 3: assert. Press 4: the name.</p></aside>
 </section>
 
 <section class="slide" id="choose-examples" data-lo="LO5" data-label="Which examples">
   <div class="kicker">Choosing examples</div>
   <h2>Mistakes live at the edges, so that is where the examples go</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>The boundary</h4><p class="small mb0">Exactly three times the median, and just above. <code>&gt;</code> and <code>&gt;=</code> differ at one point.</p></div>
-    <div class="card c-coral"><h4>Nothing</h4><p class="small mb0">An empty history: the docstring decides, a test holds it.</p></div>
-    <div class="card c-coral"><h4>Each argument</h4><p class="small mb0">If no test changes with <code>factor</code>, ignoring it goes unseen.</p></div>
+    <div class="card c-coral frag"><h4>The boundary</h4><p class="small mb0">Exactly three times the median, and just above. <code>&gt;</code> and <code>&gt;=</code> differ at one point.</p></div>
+    <div class="card c-coral frag"><h4>Nothing</h4><p class="small mb0">An empty history: the docstring decides, a test holds it.</p></div>
+    <div class="card c-coral frag"><h4>Each argument</h4><p class="small mb0">If no test changes with <code>factor</code>, ignoring it goes unseen.</p></div>
   </div>
-  <div class="callout tip mt"><b>To find them,</b> read the docstring and signature: each promise gets an example.</div>
-  <aside class="notes"><p>Ask the room where the validation of Day 1 had its edges: 0 and 200 cubic metres, the empty cell, the duplicate. The same three kinds. An ordinary case in the middle is worth one test, not five.</p></aside>
+  <div class="callout tip mt frag"><b>To find them,</b> read the docstring and signature: each promise gets an example.</div>
+  <aside class="notes"><p>Ask the room where the validation of Day 1 had its edges: 0 and 200 cubic metres, the empty cell, the duplicate. The same three kinds, one press each: the boundary, nothing, each argument. Press 4: where to find them. An ordinary case in the middle is worth one test, not five.</p></aside>
 </section>
 
 <section class="slide" id="median-not-mean" data-lo="LO5" data-label="Telling apart">
@@ -376,28 +376,28 @@ True</code></pre>
     <table class="t">
       <tr><th>History</th><th class="num">Median</th><th class="num">Mean</th></tr>
       <tr><td>1, 1, 1</td><td class="num">1.0</td><td class="num">1.0</td></tr>
-      <tr><td>1, 1, 1, 1, 10</td><td class="num">1.0</td><td class="num">2.8</td></tr>
+      <tr class="frag" data-frag="b"><td>1, 1, 1, 1, 10</td><td class="num">1.0</td><td class="num">2.8</td></tr>
     </table>
     <ul class="bullets">
-      <li>First history: a rule on the mean passes every test</li>
-      <li>Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)</li>
+      <li class="frag" data-frag="a">First history: a rule on the mean passes every test</li>
+      <li class="frag" data-frag="b">Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the idea the lab's check measures. It swaps the rule for four wrong versions and asks whether any test fails. A test file is judged by the mistakes it would catch, not by how many tests it has.</p></aside>
+  <aside class="notes"><p>Press 1: with the first history, median and mean agree, so a rule on the mean passes every test. Ask before press 2: what history would tell them apart? Press 2: one large value moves the mean and not the median. This is the idea the lab's check measures. It swaps the rule for four wrong versions and asks whether any test fails. A test file is judged by the mistakes it would catch, not by how many tests it has.</p></aside>
 </section>
 
 <section class="slide" id="what-passing-proves" data-lo="LO5" data-label="Limits">
   <div class="kicker">What a green run means</div>
   <h2>Passing tests prove the examples, not the program</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>What you know</h4><p class="small mb0">On these inputs, these answers, after every change.</p></div>
-    <div class="card c-coral"><h4>What you do not know</h4><p class="small mb0">Inputs nobody thought of. Defect B passed every test on a sorted list.</p></div>
+    <div class="card c-teal frag"><h4>What you know</h4><p class="small mb0">On these inputs, these answers, after every change.</p></div>
+    <div class="card c-coral frag"><h4>What you do not know</h4><p class="small mb0">Inputs nobody thought of. Defect B passed every test on a sorted list.</p></div>
   </div>
-  <ul class="bullets mt">
+  <ul class="bullets mt frag">
     <li>Tests and types catch different mistakes</li>
     <li>A test that cannot fail reports safety that is not there</li>
   </ul>
-  <aside class="notes"><p>A type checker never runs the code; a test never sees the lines it does not reach. Keep this sober. Tests are the cheapest evidence there is, and they are evidence about examples. The honest sentence in a README is "the tests cover these cases", which the capstone asks for under "what the tool does not check".</p></aside>
+  <aside class="notes"><p>Press 1: what you know. Press 2: what you do not. Press 3: two limits. A type checker never runs the code; a test never sees the lines it does not reach. Keep this sober. Tests are the cheapest evidence there is, and they are evidence about examples. The honest sentence in a README is "the tests cover these cases", which the capstone asks for under "what the tool does not check".</p></aside>
 </section>
 
 <section class="slide" id="read-a-failing-test" data-lo="LO5" data-label="A failure">
@@ -412,11 +412,11 @@ E       assert True is False
 test_anomalies.py:14: AssertionError
 1 failed, 6 passed in 0.03s</code></pre>
   <ul class="bullets mt">
-    <li>Read from the bottom: how many failed, where, then the <code>&gt;</code> line</li>
-    <li>The <code>E</code> line: expected False, got True</li>
-    <li>The test is already the small failing case</li>
+    <li class="frag">Read from the bottom: how many failed, where, then the <code>&gt;</code> line</li>
+    <li class="frag">The <code>E</code> line: expected False, got True</li>
+    <li class="frag">The test is already the small failing case</li>
   </ul>
-  <aside class="notes"><p>This output is what a participant sees if the boundary is treated as an anomaly. Connect it to the six steps: a failing test starts you at step three, the hypothesis.</p></aside>
+  <aside class="notes"><p>This output is what a participant sees if the boundary is treated as an anomaly. Before each press, ask the room to read that part aloud. Press 1: from the bottom. Press 2: the E line. Press 3: connect it to the six steps: a failing test starts you at step three, the hypothesis.</p></aside>
 </section>
 
 <section class="slide" id="tests-make-change-safe" data-lo="LO5" data-label="Safety net">
@@ -424,18 +424,18 @@ test_anomalies.py:14: AssertionError
   <h2>Tests are what lets you, or an assistant, change code without fear</h2>
   <div class="flow">
     <div class="step c-teal"><b>Tests pass</b>the rule is pinned down</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Change the code</b>by hand or with an assistant</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Run the tests</b>a second, every time</div>
-    <div class="arrow">→</div>
-    <div class="step c-teal"><b>Still pass?</b>keep the change, or undo it</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>Change the code</b>by hand or with an assistant</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>Run the tests</b>a second, every time</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-teal frag" data-frag="c"><b>Still pass?</b>keep the change, or undo it</div>
   </div>
-  <ul class="bullets mt">
+  <ul class="bullets mt frag" data-frag="d">
     <li>Each fixed defect adds a test: the net grows where code failed before</li>
     <li>Your tests hold an assistant's code to the rule</li>
   </ul>
-  <aside class="notes"><p>This is the bridge to the last session and to the capstone, where AI tools are fully allowed and hidden tests decide thirty per cent of the mark. Whoever writes the code, the tests state what it must do.</p></aside>
+  <aside class="notes"><p>One press per step of the loop: change, run, keep or undo. Press 4: the net grows, and it holds an assistant's code to the rule. This is the bridge to the last session and to the capstone, where AI tools are fully allowed and hidden tests decide thirty per cent of the mark. Whoever writes the code, the tests state what it must do.</p></aside>
 </section>
 
 <section class="slide" id="check-which-test" data-lo="LO5" data-label="Checkpoint">
@@ -467,31 +467,31 @@ test_anomalies.py:14: AssertionError
   <h2>An assistant can write this week's code in seconds. So what did you learn it for?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Someone has to say whether the code is right</li>
-      <li>Reading, tracing and debugging are what judging needs</li>
-      <li>The defects of labs 3.4 and 4.4 print plausible numbers</li>
+      <li class="frag" data-frag="a">Someone has to say whether the code is right</li>
+      <li class="frag" data-frag="a">Reading, tracing and debugging are what judging needs</li>
+      <li class="frag" data-frag="b">The defects of labs 3.4 and 4.4 print plausible numbers</li>
     </ul>
-    <div class="card c-purple"><h4>The claim of this session</h4><p class="small mb0">Whether an assistant changes what you learn depends on how you use it.</p></div>
+    <div class="card c-purple frag" data-frag="c"><h4>The claim of this session</h4><p class="small mb0">Whether an assistant changes what you learn depends on how you use it.</p></div>
   </div>
-  <aside class="notes"><p>This week the participants judged code sixteen times. An assistant changes how code is produced; there is evidence on what it does to learning. Take the question seriously and let the room answer first. Nobody here is asked to give up assistants: the capstone allows them fully. The session is about the weeks in which a skill is being formed.</p></aside>
+  <aside class="notes"><p>Take the question seriously and let the room answer first, before any press. Press 1: someone has to judge, and judging needs reading, tracing and debugging. This week the participants judged code sixteen times. Press 2: the defects they met printed plausible numbers. An assistant changes how code is produced; there is evidence on what it does to learning. Press 3: the claim of the session. Nobody here is asked to give up assistants: the capstone allows them fully. The session is about the weeks in which a skill is being formed.</p></aside>
 </section>
 
 <section class="slide" id="the-evidence" data-lo="LO5" data-label="Evidence">
-  <div class="kicker">A randomised experiment, 2026</div>
+  <div class="kicker">One study, 2026</div>
   <h2>Learning a new library with an assistant: the task got done, less of it stayed</h2>
   <div class="cols cols-2">
-    <div class="stack">
-      <div class="stat center"><div class="big">67%</div><div class="lbl">average quiz score, coding by hand</div></div>
-      <div class="stat center"><div class="big">50%</div><div class="lbl">average quiz score, coding with an AI assistant</div></div>
-    </div>
     <ul class="bullets">
       <li>Developers learnt a new Python library, half with an assistant</li>
       <li>Then all took the same quiz, without help</li>
-      <li>A company that builds assistants ran the study</li>
+      <li class="frag" data-frag="who">A company that builds assistants ran the study</li>
     </ul>
+    <div class="stack">
+      <div class="stat center frag" data-frag="hand"><div class="big">67%</div><div class="lbl">average quiz score, coding by hand</div></div>
+      <div class="stat center frag" data-frag="ai"><div class="big">50%</div><div class="lbl">average quiz score, coding with an AI assistant</div></div>
+    </div>
   </div>
   <p class="small">Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2026), arXiv 2601.20245.</p>
-  <aside class="notes"><p>The study reports a cost of using the product its authors build. The figures are the study's own summary: 50 per cent against 67 per cent on the quiz. One experiment, with developers and one library, so say "a study found", not "it is proven". Its design is what makes it worth showing: random assignment and the same test for both groups.</p></aside>
+  <aside class="notes"><p>Read the design first: random assignment and the same test for both groups. That design is what makes it worth showing. Press 1: who ran it. The study reports a cost of using the product its authors build. Press 2: coding by hand, 67 per cent. Press 3: with an assistant, 50 per cent. The figures are the study's own summary. One experiment, with developers and one library, so say "a study found", not "it is proven".</p></aside>
 </section>
 
 <section class="slide" id="where-the-gap-is" data-lo="LO5" data-label="The gap">
@@ -499,24 +499,24 @@ test_anomalies.py:14: AssertionError
   <h2>The largest gap was on debugging questions</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The quiz covered concepts, reading code and debugging</li>
-      <li>The assistant group fell behind most on finding what was wrong</li>
-      <li>That skill checks what an assistant hands you</li>
+      <li class="frag">The quiz covered concepts, reading code and debugging</li>
+      <li class="frag">The assistant group fell behind most on finding what was wrong</li>
+      <li class="frag">That skill checks what an assistant hands you</li>
     </ul>
-    <div class="card c-coral"><h4>Why this course works as it does</h4><p class="small mb0">Paper drills. First debugging attempts alone. A supervised check. A capstone you change live.</p></div>
+    <div class="card c-coral frag"><h4>Why this course works as it does</h4><p class="small mb0">Paper drills. First debugging attempts alone. A supervised check. A capstone you change live.</p></div>
   </div>
-  <aside class="notes"><p>This is the reason for the AI-off parts of the week, shown at the end and not as a rule at the start. The policy follows the catalog entry of the course; the study is why it is a reasonable one.</p></aside>
+  <aside class="notes"><p>Press 1: what the quiz covered. Press 2: where the gap was largest. Press 3: why that skill matters. Press 4: this is the reason for the AI-off parts of the week, shown at the end and not as a rule at the start. The policy follows the catalog entry of the course; the study is why it is a reasonable one.</p></aside>
 </section>
 
 <section class="slide" id="how-you-use-it" data-lo="LO5" data-label="How">
   <div class="kicker">The same study</div>
   <h2>How people used the assistant mattered, not only whether</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Handing the work over</h4><p class="small mb0">Ask for code, paste it, ask again. The reasoning was never yours.</p></div>
-    <div class="card c-teal"><h4>Keeping the thinking</h4><p class="small mb0">Ask why, ask about the idea, write the code yourself. These participants kept more.</p></div>
+    <div class="card c-coral frag"><h4>Handing the work over</h4><p class="small mb0">Ask for code, paste it, ask again. The reasoning was never yours.</p></div>
+    <div class="card c-teal frag"><h4>Keeping the thinking</h4><p class="small mb0">Ask why, ask about the idea, write the code yourself. These participants kept more.</p></div>
   </div>
-  <div class="callout tip mt"><b>The choice is yours each time:</b> an answer machine or a tutor.</div>
-  <aside class="notes"><p>The study describes patterns of interaction and reports that some of them preserved learning; it is the hopeful half of the result. Keep the two cards as descriptions of behaviour, not of people: everyone does both, depending on the deadline.</p></aside>
+  <div class="callout tip mt frag"><b>The choice is yours each time:</b> an answer machine or a tutor.</div>
+  <aside class="notes"><p>The study describes patterns of interaction and reports that some of them preserved learning; it is the hopeful half of the result. Press 1: handing over. Press 2: keeping the thinking. Keep the two cards as descriptions of behaviour, not of people: everyone does both, depending on the deadline. Press 3: the choice.</p></aside>
 </section>
 
 <section class="slide" id="attempt-hint-explain" data-lo="LO5" data-label="A way of working">
@@ -524,27 +524,27 @@ test_anomalies.py:14: AssertionError
   <h2>Attempt first, ask for a hint, explain it back</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Attempt</b>reproduce, shrink, a written hypothesis</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Hint</b>one at a time; act on it first</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Explain</b>assistant closed, in your words, no code</div>
+    <div class="arrow frag" data-frag="a">→</div>
+    <div class="step c-cyan frag" data-frag="a"><b>2 · Hint</b>one at a time; act on it first</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-coral frag" data-frag="b"><b>3 · Explain</b>assistant closed, in your words, no code</div>
   </div>
   <ul class="bullets mt">
-    <li>Without an attempt, a hint is an answer in slow motion</li>
-    <li>If you cannot explain it, you have a fix, not an understanding</li>
+    <li class="frag" data-frag="c">Without an attempt, a hint is an answer in slow motion</li>
+    <li class="frag" data-frag="c">If you cannot explain it, you have a fix, not an understanding</li>
   </ul>
-  <aside class="notes"><p>This is the structure of lab 4.4, step for step. The third step is the one people skip, and the one that the capstone's walkthrough will ask of them in front of an assessor.</p></aside>
+  <aside class="notes"><p>This is the structure of lab 4.4, step for step. Press 1: the hint, one at a time. Press 2: explain it back. The third step is the one people skip, and the one that the capstone's walkthrough will ask of them in front of an assessor. Press 3: why each step needs the one before.</p></aside>
 </section>
 
 <section class="slide" id="ask-for-a-hint" data-lo="LO5" data-label="Asking">
   <div class="kicker">Asking well</div>
   <h2>A question that gets a hint says what you expected, what you saw and what you tried</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>Gets an answer to paste</h4><p class="small mb0">"Here is report.py. The district counts are wrong. Fix it."</p></div>
-    <div class="card c-teal"><h4>Gets a hint to use</h4><p class="small mb0">"Every district shows 18; I expected different counts. Two meters, one anomaly: both districts show it. I think the lists are shared. No code: what should I check?"</p></div>
+    <div class="card c-coral frag"><h4>Gets an answer to paste</h4><p class="small mb0">"Here is report.py. The district counts are wrong. Fix it."</p></div>
+    <div class="card c-teal frag"><h4>Gets a hint to use</h4><p class="small mb0">"Every district shows 18; I expected different counts. Two meters, one anomaly: both districts show it. I think the lists are shared. No code: what should I check?"</p></div>
   </div>
-  <div class="callout note mt"><b>The course tutor</b> gives one hint at a time and no code.</div>
-  <aside class="notes"><p>The workspace's agent instructions ask the same of any assistant opened there. The second question is longer because it contains the first three steps of the method. Writing it often answers it. The tutor's instruction is in tutor.py and in AGENTS.md of the workspace; the stretch of the lab reads both.</p></aside>
+  <div class="callout note mt frag"><b>The course tutor</b> gives one hint at a time and no code.</div>
+  <aside class="notes"><p>Press 1: the question that gets an answer to paste. Press 2: the question that gets a hint. It is longer because it contains the first three steps of the method. Writing it often answers it. Press 3: the course tutor. The workspace's agent instructions ask the same of any assistant opened there. The tutor's instruction is in tutor.py and in AGENTS.md of the workspace; the stretch of the lab reads both.</p></aside>
 </section>
 
 <section class="slide" id="what-leaves-the-laptop" data-lo="LO5" data-label="Data">
@@ -552,25 +552,25 @@ test_anomalies.py:14: AssertionError
   <h2>What you send to a hosted assistant has left the organisation</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Lab code: fine. A traceback: read it first, it may quote a record</li>
-      <li>A ticket, phone number or meter history: personal data. Only to approved services</li>
-      <li>Shrink first: two invented meters show the defect, with nobody's data</li>
+      <li class="frag">Lab code: fine. A traceback: read it first, it may quote a record</li>
+      <li class="frag">A ticket, phone number or meter history: personal data. Only to approved services</li>
+      <li class="frag">Shrink first: two invented meters show the defect, with nobody's data</li>
     </ul>
-    <div class="card c-purple"><h4>In this lab</h4><p class="small mb0">The tutor sends your question and named files. It refuses <code>data/</code>.</p></div>
+    <div class="card c-purple frag"><h4>In this lab</h4><p class="small mb0">The tutor sends your question and named files. It refuses <code>data/</code>.</p></div>
   </div>
-  <aside class="notes"><p>The data here is synthetic; the habit is for the day it is not. The national references are on the course page: the Personal Data Protection Law and SDAIA's guidelines on generative AI. For a utility's analyst the practical rule is short: approved tools only, and no customer records in a prompt. Shrinking, a debugging step, is also the privacy step.</p></aside>
+  <aside class="notes"><p>The data here is synthetic; the habit is for the day it is not. Press 1: code and tracebacks. Press 2: personal data. The national references are on the course page: the Personal Data Protection Law and SDAIA's guidelines on generative AI. For a utility's analyst the practical rule is short: approved tools only, and no customer records in a prompt. Press 3: shrinking, a debugging step, is also the privacy step. Press 4: what the lab's tutor sends.</p></aside>
 </section>
 
 <section class="slide" id="three-modes" data-lo="LO5" data-label="Three modes">
   <div class="kicker">How this course uses assistants</div>
   <h2>Three modes, each with a reason</h2>
   <div class="cols cols-3">
-    <div class="card c-coral"><h4>Off</h4><p class="small mb0">Drills, first attempts at labs 3.4 and 4.4, the supervised check.</p></div>
-    <div class="card c-cyan"><h4>Tutor</h4><p class="small mb0">The other labs: hints and explanations, no code.</p></div>
-    <div class="card c-teal"><h4>Full</h4><p class="small mb0">The capstone: any tool. Then you run it and change it live.</p></div>
+    <div class="card c-coral frag"><h4>Off</h4><p class="small mb0">Drills, first attempts at labs 3.4 and 4.4, the supervised check.</p></div>
+    <div class="card c-cyan frag"><h4>Tutor</h4><p class="small mb0">The other labs: hints and explanations, no code.</p></div>
+    <div class="card c-teal frag"><h4>Full</h4><p class="small mb0">The capstone: any tool. Then you run it and change it live.</p></div>
   </div>
-  <div class="callout tip mt"><b>What all three protect.</b> That the person who signs the work can explain it.</div>
-  <aside class="notes"><p>Thirty per cent of the assessment is the supervised check without an assistant, fifty the capstone, twenty the walkthrough. Say now what the walkthrough is, so that nobody plans a capstone they cannot explain.</p></aside>
+  <div class="callout tip mt frag"><b>What all three protect.</b> That the person who signs the work can explain it.</div>
+  <aside class="notes"><p>One press per mode, then what all three protect. Thirty per cent of the assessment is the supervised check without an assistant, fifty the capstone, twenty the walkthrough. Say now what the walkthrough is, so that nobody plans a capstone they cannot explain.</p></aside>
 </section>
 
 <section class="slide" id="check-hint-or-answer" data-lo="LO5" data-label="Checkpoint">
@@ -597,11 +597,11 @@ test_anomalies.py:14: AssertionError
   <div class="kicker">Day 4 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Restart and run all</h4><p class="small mb0">Read numbers only after a clean run; repeat work in a script.</p></div>
-    <div class="card c-coral"><h4>One command, same bytes</h4><p class="small mb0">Arguments, an exit code, a log, tests at the edges.</p></div>
-    <div class="card c-purple"><h4>Attempt, hint, explain</h4><p class="small mb0">What you can explain without an assistant is what you learnt.</p></div>
+    <div class="card c-teal frag"><h4>Restart and run all</h4><p class="small mb0">Read numbers only after a clean run; repeat work in a script.</p></div>
+    <div class="card c-coral frag"><h4>One command, same bytes</h4><p class="small mb0">Arguments, an exit code, a log, tests at the edges.</p></div>
+    <div class="card c-purple frag"><h4>Attempt, hint, explain</h4><p class="small mb0">What you can explain without an assistant is what you learnt.</p></div>
   </div>
-  <aside class="notes"><p>Ask each person for the one habit they will take to their desk on the first day back. Collect them on the board.</p></aside>
+  <aside class="notes"><p>Before each press, ask the room for the idea of that part of the day; the card confirms it. Then ask each person for the one habit they will take to their desk on the first day back. Collect them on the board.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
