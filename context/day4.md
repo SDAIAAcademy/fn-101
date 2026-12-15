@@ -177,7 +177,7 @@ Lab 4.1 · 25 min
 
 Run a notebook out of order, find the hidden-state bug, then restart and run all; then choose a home for four tasks.
 
-[D4_1_run_notebook_out.html](https://sdaiaacademy.github.io/fn-101/labs/D4_1_run_notebook_out.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_1_run_notebook_out.html)
 
 - [ ] Read the saved notebook and its execution counts (4 min)
 - [ ] Restart and run all; find the missing name (7 min)
@@ -339,7 +339,7 @@ Lab 4.2 · 25 min
 
 Move the supplied notebook logic into a module with a command-line entry point.
 
-[D4_2_move_supplied_notebook.html](https://sdaiaacademy.github.io/fn-101/labs/D4_2_move_supplied_notebook.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_2_move_supplied_notebook.html)
 
 - [ ] Match the notebook's cells to the package's functions (4 min)
 - [ ] Add the three arguments and the entry point (6 min)
@@ -475,7 +475,7 @@ Lab 4.3 · 25 min
 
 Write five tests for the anomaly rule, including empty and boundary inputs.
 
-[D4_3_write_five_tests.html](https://sdaiaacademy.github.io/fn-101/labs/D4_3_write_five_tests.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_3_write_five_tests.html)
 
 - [ ] Read the rule's docstring and the one supplied test (3 min)
 - [ ] Write a test for the boundary and one for no history (8 min)
@@ -592,7 +592,7 @@ Lab 4.4 · 25 min
 
 Get hints from the course tutor on a new defect, then explain the fix in your own words.
 
-[D4_4_get_hints_from.html](https://sdaiaacademy.github.io/fn-101/labs/D4_4_get_hints_from.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_4_get_hints_from.html)
 
 - [ ] Reproduce and shrink on your own, in the log (6 min)
 - [ ] Ask the tutor for one hint at a time (6 min)

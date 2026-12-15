@@ -246,7 +246,7 @@ Lab 1.1 · 25 min
 
 Trace eight snippets on paper, then check each answer in a step visualiser.
 
-[D1_1_trace_eight_snippets.html](https://sdaiaacademy.github.io/fn-101/labs/D1_1_trace_eight_snippets.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_1_trace_eight_snippets.html)
 
 - [ ] Build the workspace and open the lab folder (4 min)
 - [ ] Predict the output of all eight on paper (10 min)
@@ -424,7 +424,7 @@ Lab 1.2 · 25 min
 
 Split a 40-line script into four functions with stated inputs and outputs.
 
-[D1_2_split_40_line.html](https://sdaiaacademy.github.io/fn-101/labs/D1_2_split_40_line.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_2_split_40_line.html)
 
 - [ ] Run the script and mark its four jobs (5 min)
 - [ ] Move each job into a function with a docstring (12 min)
@@ -557,7 +557,7 @@ Lab 1.3 · 25 min
 
 Annotate the supplied reading parser and fix every error the type checker reports.
 
-[D1_3_annotate_supplied_reading.html](https://sdaiaacademy.github.io/fn-101/labs/D1_3_annotate_supplied_reading.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_3_annotate_supplied_reading.html)
 
 - [ ] Run the tests and the checker on the supplied parser (4 min)
 - [ ] Annotate every function (7 min)
@@ -702,7 +702,7 @@ Lab 1.4 · 25 min
 
 Reorder scrambled lines, with distractors, into a working validation function.
 
-[D1_4_reorder_scrambled_lines.html](https://sdaiaacademy.github.io/fn-101/labs/D1_4_reorder_scrambled_lines.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_4_reorder_scrambled_lines.html)
 
 - [ ] Order the warm-up on paper, then in the editor (6 min)
 - [ ] Order and indent the validation function (11 min)

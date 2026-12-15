@@ -192,7 +192,7 @@ Lab 3.1 · 25 min
 
 Load readings and tickets and write a JSON summary per district, masking phone numbers before anything is written.
 
-[D3_1_load_readings_tickets.html](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
 
 - [ ] Load the two CSV files and the JSON Lines file (7 min)
 - [ ] Mask the phone field and the phone numbers in text (8 min)
@@ -329,7 +329,7 @@ Lab 3.2 · 25 min
 
 Open a ticket file that fails to decode, read it with the declared encoding and list the lines that still fail.
 
-[D3_2_open_ticket_file.html](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
 
 - [ ] Run the loader and read the error it raises (5 min)
 - [ ] Open the file with its declared encoding (5 min)
@@ -495,7 +495,7 @@ Lab 3.3 · 25 min
 
 Reject malformed lines with a reason code so every input line is accounted for.
 
-[D3_3_reject_malformed_lines.html](https://sdaiaacademy.github.io/fn-101/labs/D3_3_reject_malformed_lines.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_3_reject_malformed_lines.html)
 
 - [ ] Run the intake and read the first crash (4 min)
 - [ ] Add the six checks, each raising a reason (10 min)
@@ -625,7 +625,7 @@ Lab 3.4 · 25 min
 
 With AI off, find and fix two seeded defects and write a regression test for each.
 
-[D3_4_ai_off_find.html](https://sdaiaacademy.github.io/fn-101/labs/D3_4_ai_off_find.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_4_ai_off_find.html)
 
 - [ ] Reproduce both reports and write what you see (5 min)
 - [ ] Defect A: shrink, hypothesis, test, fix (8 min)

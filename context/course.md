@@ -262,7 +262,7 @@ Lab 1.1 · 25 min
 
 Trace eight snippets on paper, then check each answer in a step visualiser.
 
-[D1_1_trace_eight_snippets.html](https://sdaiaacademy.github.io/fn-101/labs/D1_1_trace_eight_snippets.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_1_trace_eight_snippets.html)
 
 - [ ] Build the workspace and open the lab folder (4 min)
 - [ ] Predict the output of all eight on paper (10 min)
@@ -440,7 +440,7 @@ Lab 1.2 · 25 min
 
 Split a 40-line script into four functions with stated inputs and outputs.
 
-[D1_2_split_40_line.html](https://sdaiaacademy.github.io/fn-101/labs/D1_2_split_40_line.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_2_split_40_line.html)
 
 - [ ] Run the script and mark its four jobs (5 min)
 - [ ] Move each job into a function with a docstring (12 min)
@@ -573,7 +573,7 @@ Lab 1.3 · 25 min
 
 Annotate the supplied reading parser and fix every error the type checker reports.
 
-[D1_3_annotate_supplied_reading.html](https://sdaiaacademy.github.io/fn-101/labs/D1_3_annotate_supplied_reading.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_3_annotate_supplied_reading.html)
 
 - [ ] Run the tests and the checker on the supplied parser (4 min)
 - [ ] Annotate every function (7 min)
@@ -718,7 +718,7 @@ Lab 1.4 · 25 min
 
 Reorder scrambled lines, with distractors, into a working validation function.
 
-[D1_4_reorder_scrambled_lines.html](https://sdaiaacademy.github.io/fn-101/labs/D1_4_reorder_scrambled_lines.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D1_4_reorder_scrambled_lines.html)
 
 - [ ] Order the warm-up on paper, then in the editor (6 min)
 - [ ] Order and indent the validation function (11 min)
@@ -915,7 +915,7 @@ Lab 2.1 · 25 min
 
 Count readings per meter and district, then time a nested-loop version on 100,000 rows.
 
-[D2_1_count_readings_per.html](https://sdaiaacademy.github.io/fn-101/labs/D2_1_count_readings_per.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D2_1_count_readings_per.html)
 
 - [ ] Count the readings of each meter in one pass (7 min)
 - [ ] Build an index of meters; count per district (8 min)
@@ -1043,7 +1043,7 @@ Lab 2.2 · 25 min
 
 Find meters with no reading and readings with no known meter.
 
-[D2_2_find_meters_no.html](https://sdaiaacademy.github.io/fn-101/labs/D2_2_find_meters_no.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D2_2_find_meters_no.html)
 
 - [ ] Build the two sets of meter ids (5 min)
 - [ ] Find the meters with no reading (5 min)
@@ -1189,7 +1189,7 @@ Lab 2.3 · 25 min
 
 Stream a large readings file with a generator and compare peak memory with a list.
 
-[D2_3_stream_large_readings.html](https://sdaiaacademy.github.io/fn-101/labs/D2_3_stream_large_readings.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D2_3_stream_large_readings.html)
 
 - [ ] Run the list version and read how it works (4 min)
 - [ ] Write the generator that yields one value per row (8 min)
@@ -1346,7 +1346,7 @@ Lab 2.4 · 25 min
 
 Model a ticket as a data class and sort tickets by priority and age.
 
-[D2_4_model_ticket_as.html](https://sdaiaacademy.github.io/fn-101/labs/D2_4_model_ticket_as.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D2_4_model_ticket_as.html)
 
 - [ ] Define the frozen data class and its age method (8 min)
 - [ ] Build tickets from the lines of the file (6 min)
@@ -1549,7 +1549,7 @@ Lab 3.1 · 25 min
 
 Load readings and tickets and write a JSON summary per district, masking phone numbers before anything is written.
 
-[D3_1_load_readings_tickets.html](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
 
 - [ ] Load the two CSV files and the JSON Lines file (7 min)
 - [ ] Mask the phone field and the phone numbers in text (8 min)
@@ -1686,7 +1686,7 @@ Lab 3.2 · 25 min
 
 Open a ticket file that fails to decode, read it with the declared encoding and list the lines that still fail.
 
-[D3_2_open_ticket_file.html](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
 
 - [ ] Run the loader and read the error it raises (5 min)
 - [ ] Open the file with its declared encoding (5 min)
@@ -1852,7 +1852,7 @@ Lab 3.3 · 25 min
 
 Reject malformed lines with a reason code so every input line is accounted for.
 
-[D3_3_reject_malformed_lines.html](https://sdaiaacademy.github.io/fn-101/labs/D3_3_reject_malformed_lines.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_3_reject_malformed_lines.html)
 
 - [ ] Run the intake and read the first crash (4 min)
 - [ ] Add the six checks, each raising a reason (10 min)
@@ -1982,7 +1982,7 @@ Lab 3.4 · 25 min
 
 With AI off, find and fix two seeded defects and write a regression test for each.
 
-[D3_4_ai_off_find.html](https://sdaiaacademy.github.io/fn-101/labs/D3_4_ai_off_find.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D3_4_ai_off_find.html)
 
 - [ ] Reproduce both reports and write what you see (5 min)
 - [ ] Defect A: shrink, hypothesis, test, fix (8 min)
@@ -2170,7 +2170,7 @@ Lab 4.1 · 25 min
 
 Run a notebook out of order, find the hidden-state bug, then restart and run all; then choose a home for four tasks.
 
-[D4_1_run_notebook_out.html](https://sdaiaacademy.github.io/fn-101/labs/D4_1_run_notebook_out.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_1_run_notebook_out.html)
 
 - [ ] Read the saved notebook and its execution counts (4 min)
 - [ ] Restart and run all; find the missing name (7 min)
@@ -2332,7 +2332,7 @@ Lab 4.2 · 25 min
 
 Move the supplied notebook logic into a module with a command-line entry point.
 
-[D4_2_move_supplied_notebook.html](https://sdaiaacademy.github.io/fn-101/labs/D4_2_move_supplied_notebook.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_2_move_supplied_notebook.html)
 
 - [ ] Match the notebook's cells to the package's functions (4 min)
 - [ ] Add the three arguments and the entry point (6 min)
@@ -2468,7 +2468,7 @@ Lab 4.3 · 25 min
 
 Write five tests for the anomaly rule, including empty and boundary inputs.
 
-[D4_3_write_five_tests.html](https://sdaiaacademy.github.io/fn-101/labs/D4_3_write_five_tests.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_3_write_five_tests.html)
 
 - [ ] Read the rule's docstring and the one supplied test (3 min)
 - [ ] Write a test for the boundary and one for no history (8 min)
@@ -2585,7 +2585,7 @@ Lab 4.4 · 25 min
 
 Get hints from the course tutor on a new defect, then explain the fix in your own words.
 
-[D4_4_get_hints_from.html](https://sdaiaacademy.github.io/fn-101/labs/D4_4_get_hints_from.html)
+[Open the lab](https://sdaiaacademy.github.io/fn-101/labs/D4_4_get_hints_from.html)
 
 - [ ] Reproduce and shrink on your own, in the log (6 min)
 - [ ] Ask the tutor for one hint at a time (6 min)

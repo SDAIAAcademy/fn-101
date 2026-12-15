@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/fn-101/slides/day1.md
   - Trace a short program line by line with a table of names and objects
   - Predict when two names share one mutable object and when they do not
   - Distinguish rebinding a name from mutating an object
-  - [Lab 1.1: Trace eight snippets (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D1_1_trace_eight_snippets.html)
+  - [Lab 1.1: Trace eight snippets](https://sdaiaacademy.github.io/fn-101/labs/D1_1_trace_eight_snippets.html)
 - **Session 2: Functions with clear contracts**
   - Split a script into functions that each do one job
   - State a function's inputs and output in its signature and docstring
   - Explain what a function can see and change, using scope and the call stack
-  - [Lab 1.2: Split a script into four functions (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D1_2_split_40_line.html)
+  - [Lab 1.2: Split a script into four functions](https://sdaiaacademy.github.io/fn-101/labs/D1_2_split_40_line.html)
 - **Session 3: Type hints and a checker**
   - Annotate parameters and return values with built-in types
   - Read a type checker's report and find the line it points at
   - Handle a value that may be None before using it
-  - [Lab 1.3: Annotate the reading parser (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D1_3_annotate_supplied_reading.html)
+  - [Lab 1.3: Annotate the reading parser](https://sdaiaacademy.github.io/fn-101/labs/D1_3_annotate_supplied_reading.html)
 - **Session 4: Parsons problems**
   - Order the lines of a function so that each name is bound before it is used
   - Use indentation to say which lines belong to a branch, a loop or a try
   - Reject a distractor by saying what it would do
-  - [Lab 1.4: Rebuild a validation function (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D1_4_reorder_scrambled_lines.html)
+  - [Lab 1.4: Rebuild a validation function](https://sdaiaacademy.github.io/fn-101/labs/D1_4_reorder_scrambled_lines.html)
 
 ### Day 2: Collections for data work
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/fn-101/slides/day2.md
   - Count and group records with a dictionary in one pass
   - Build an index from a key to a record and use it in place of a search
   - Explain why a loop inside a loop is slow on 100,000 rows, and measure it
-  - [Lab 2.1: Count readings per meter and district (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D2_1_count_readings_per.html)
+  - [Lab 2.1: Count readings per meter and district](https://sdaiaacademy.github.io/fn-101/labs/D2_1_count_readings_per.html)
 - **Session 2: Sets and membership**
   - Answer a membership question with a set in place of a search through a list
   - Compare two collections with difference and intersection
   - Use a tuple as a key to find repeated records
-  - [Lab 2.2: Find silent meters and unknown ids (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D2_2_find_meters_no.html)
+  - [Lab 2.2: Find silent meters and unknown ids](https://sdaiaacademy.github.io/fn-101/labs/D2_2_find_meters_no.html)
 - **Session 3: Comprehensions and generators**
   - Write list, dictionary and set comprehensions with a filter
   - Write a generator function that yields records while a file is read
   - Compare the peak memory of a list and of a stream, and say when each fits
-  - [Lab 2.3: Stream a large readings file (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D2_3_stream_large_readings.html)
+  - [Lab 2.3: Stream a large readings file](https://sdaiaacademy.github.io/fn-101/labs/D2_3_stream_large_readings.html)
 - **Session 4: Records as data classes**
   - Model a record as a frozen data class with typed fields and a method
   - Sort records by several fields with a key function that returns a tuple
   - Leave out of a record the personal data the task does not need
-  - [Lab 2.4: Model and sort the ticket queue (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D2_4_model_ticket_as.html)
+  - [Lab 2.4: Model and sort the ticket queue](https://sdaiaacademy.github.io/fn-101/labs/D2_4_model_ticket_as.html)
 
 ### Day 3: Files, text and failure
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/fn-101/slides/day3.md
   - Read a CSV file and a JSON Lines file with the encoding and newline handling named
   - Write JSON output that is the same on every run and keeps Arabic readable
   - Mask personal data before anything is written, printed or logged
-  - [Lab 3.1: Write a district summary with phones masked (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
+  - [Lab 3.1: Write a district summary with phones masked](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
 - **Session 2: Text, bytes and encodings**
   - Explain the difference between bytes and text, what an encoding does, and how to undo text decoded with the wrong table
   - Read a UnicodeDecodeError: the codec, the byte and the position
   - Decode a file line by line and report the lines that fail instead of ignoring them
-  - [Lab 3.2: Decode a ticket file that fails (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
+  - [Lab 3.2: Decode a ticket file that fails](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
 - **Session 3: Exceptions that explain**
   - Raise and catch specific exceptions, around the one call that can fail
   - Define an exception that carries a reason code and a detail
   - Write a loader in which accepted plus rejected equals the lines of the input
-  - [Lab 3.3: Reject malformed lines with a reason (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D3_3_reject_malformed_lines.html)
+  - [Lab 3.3: Reject malformed lines with a reason](https://sdaiaacademy.github.io/fn-101/labs/D3_3_reject_malformed_lines.html)
 - **Session 4: A debugging method**
   - Read a traceback from its last line upward
   - Shrink a failing input to the smallest one that still fails
   - Write a regression test that fails on the defect and passes on the fix
-  - [Lab 3.4: Find and fix two seeded defects (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D3_4_ai_off_find.html)
+  - [Lab 3.4: Find and fix two seeded defects](https://sdaiaacademy.github.io/fn-101/labs/D3_4_ai_off_find.html)
 
 ### Day 4: From notebook to tool
 
@@ -110,22 +110,22 @@ Slides: https://sdaiaacademy.github.io/fn-101/slides/day4.md
   - Read the execution counts of a saved notebook and say in which order it was run
   - Find a name that only the kernel remembers and an output that the code on screen does not produce
   - Choose a notebook, a script or a module for a task, with a one-line reason
-  - [Lab 4.1: Find the notebook's hidden state (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D4_1_run_notebook_out.html)
+  - [Lab 4.1: Find the notebook's hidden state](https://sdaiaacademy.github.io/fn-101/labs/D4_1_run_notebook_out.html)
 - **Session 2: Scripts, modules and an entry point**
   - Explain what runs when a file is imported and when it is run, and what an entry point is for
   - Write a command line with required arguments, a default and a useful exit code
   - Produce a report that is byte for byte the same on two runs over the same files
-  - [Lab 4.2: Give the notebook a command line (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D4_2_move_supplied_notebook.html)
+  - [Lab 4.2: Give the notebook a command line](https://sdaiaacademy.github.io/fn-101/labs/D4_2_move_supplied_notebook.html)
 - **Session 3: Tests as a safety net**
   - Write a test as an arranged input, one call and an asserted result
   - Choose examples at the boundary, for empty input and for each argument of a rule
   - Judge a set of tests by the wrong versions of the code it would catch
-  - [Lab 4.3: Pin the anomaly rule down with tests (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D4_3_write_five_tests.html)
+  - [Lab 4.3: Pin the anomaly rule down with tests](https://sdaiaacademy.github.io/fn-101/labs/D4_3_write_five_tests.html)
 - **Session 4: Learning with an assistant without losing the skill**
   - State what the evidence shows about delegating to an assistant while learning
   - Ask an assistant for a hint that leaves the reasoning with you
   - Explain a fix in your own words, without the code and without the assistant
-  - [Lab 4.4: Debug a third defect with the tutor (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D4_4_get_hints_from.html)
+  - [Lab 4.4: Debug a third defect with the tutor](https://sdaiaacademy.github.io/fn-101/labs/D4_4_get_hints_from.html)
 
 ### Capstone: Capstone project presentations
 
@@ -216,4 +216,4 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 SDAIA Academy · Data & AI Foundations Track · Python for Data and AI Work
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 4635179
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 4635179
