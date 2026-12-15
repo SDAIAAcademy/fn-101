@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.3.0 (2026-12-15)
+
+Source: editorial pacing pass of the learning paths (15 Dec 2026): the course stands alone, no term before its introduction, ideas revealed at an even pace. What the course teaches is unchanged: no topic, lab, data, solution, checkpoint key or bank item changed.
+
+- Day 1 opens with a refresher of what the course assumes (`course-assumes`, new slide, before drill 1): types, lists, dictionaries, functions and parameters, one line each.
+- Every term is introduced where it is first needed, with a one-line definition (50 terms, from `notebook` on Day 1 to `exit code` on Day 4). Headings and kickers that used a term before its definition, or named a lab step instead of an idea, were reworded; `check-index-outside-loop` option 3 no longer says "comprehension" before session 3 introduces it (key unchanged).
+- Fragments on every slide with three or more points, revealed in speaking order; the speaker notes follow the presses and ask the room to predict only where nothing on screen gives the answer.
+- On-slide words per day stay in the band: 2,586, 2,399, 2,487 and 2,472.
+
 ## 2027.2.0 (2026-12-14)
 
 Source: alignment of the learning paths (14 Dec 2026): pace, the start course, one owner per topic, exam-style practice.
