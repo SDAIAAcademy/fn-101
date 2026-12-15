@@ -27,7 +27,7 @@
       ],
       "day": "day1",
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -85,7 +85,7 @@
       ],
       "day": "day1",
       "session": 2,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -143,7 +143,7 @@
       ],
       "day": "day1",
       "session": 3,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -201,7 +201,7 @@
       ],
       "day": "day1",
       "session": 4,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -230,7 +230,7 @@
       ],
       "day": "day2",
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -259,7 +259,7 @@
       ],
       "day": "day2",
       "session": 1,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -288,7 +288,7 @@
       ],
       "day": "day2",
       "session": 2,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -346,7 +346,7 @@
       ],
       "day": "day2",
       "session": 3,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -375,7 +375,7 @@
       ],
       "day": "day2",
       "session": 3,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -433,7 +433,7 @@
       ],
       "day": "day3",
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -471,9 +471,9 @@
       "type": "single",
       "prompt": "A load stops with: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 2113: invalid continuation byte. What does this tell you about the file?",
       "options": [
-        "The file ends after 2,184 bytes",
-        "Byte 2,184 is not valid UTF-8",
-        "The file has 2,184 lines of text",
+        "The file ends after 2,113 bytes",
+        "Byte 2,113 is not valid UTF-8",
+        "The file has 2,113 lines of text",
         "The whole file is not UTF-8 at all"
       ],
       "correct": [
@@ -520,7 +520,7 @@
       ],
       "day": "day3",
       "session": 2,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -549,7 +549,7 @@
       ],
       "day": "day3",
       "session": 3,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -607,7 +607,7 @@
       ],
       "day": "day3",
       "session": 4,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -636,7 +636,7 @@
       ],
       "day": "day3",
       "session": 4,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -665,7 +665,7 @@
       ],
       "day": "day4",
       "session": 1,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -694,7 +694,7 @@
       ],
       "day": "day4",
       "session": 1,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -723,7 +723,7 @@
       ],
       "day": "day4",
       "session": 1,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -752,7 +752,7 @@
       ],
       "day": "day4",
       "session": 2,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -810,7 +810,7 @@
       ],
       "day": "day4",
       "session": 2,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -839,7 +839,7 @@
       ],
       "day": "day4",
       "session": 3,
-      "level": "apply",
+      "level": "analyse",
       "pool": "practice",
       "weight": 1
     },
@@ -868,7 +868,7 @@
       ],
       "day": "day4",
       "session": 3,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -897,7 +897,7 @@
       ],
       "day": "day4",
       "session": 4,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
@@ -1013,7 +1013,7 @@
       ],
       "day": "day4",
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1
     },
@@ -1042,7 +1042,7 @@
       ],
       "day": "day4",
       "session": 1,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1
     },
