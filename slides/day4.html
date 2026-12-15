@@ -97,7 +97,7 @@ print(len(anomalies), "anomalies")
     </div>
   </div>
   <div class="callout warn mt frag"><b>What happened.</b> A lower cell set <code>factor = 2.0</code>, then the anomaly cell ran again.</div>
-  <aside class="notes"><p>Press 1: a clean run gives 18. Ask before press 2: how can the page show 27 under 3.0? Press 2: what happened. The 27 is true of a factor nobody can see beside it. Both numbers are from the lab's notebook: 27 anomalies at factor 2.0, 18 at 3.0. Nine extra visits by a maintenance crew, from a number that looked reproducible. Nobody did anything unreasonable: trying a what-if and scrolling back up is how notebooks are used.</p></aside>
+  <aside class="notes"><p>Press 1: a clean run gives 18. Press 2: what happened. The 27 is true of a factor nobody can see beside it. Both numbers are from the lab's notebook: 27 anomalies at factor 2.0, 18 at 3.0. Nine extra visits by a maintenance crew, from a number that looked reproducible. Nobody did anything unreasonable: trying a what-if and scrolling back up is how notebooks are used.</p></aside>
 </section>
 
 <section class="slide" id="restart-run-all" data-lo="LO2" data-label="Restart">
@@ -363,10 +363,10 @@ True</code></pre>
   <div class="cols cols-3">
     <div class="card c-coral frag"><h4>The boundary</h4><p class="small mb0">Exactly three times the median, and just above. <code>&gt;</code> and <code>&gt;=</code> differ at one point.</p></div>
     <div class="card c-coral frag"><h4>Nothing</h4><p class="small mb0">An empty history: the docstring decides, a test holds it.</p></div>
-    <div class="card c-coral frag"><h4>Each argument</h4><p class="small mb0">If no test changes with <code>factor</code>, ignoring it goes unseen.</p></div>
+    <div class="card c-coral frag"><h4>Each parameter</h4><p class="small mb0">If no test changes with <code>factor</code>, ignoring it goes unseen.</p></div>
   </div>
   <div class="callout tip mt frag"><b>To find them,</b> read the docstring and signature: each promise gets an example.</div>
-  <aside class="notes"><p>Ask the room where the validation of Day 1 had its edges: 0 and 200 cubic metres, the empty cell, the duplicate. The same three kinds, one press each: the boundary, nothing, each argument. Press 4: where to find them. An ordinary case in the middle is worth one test, not five.</p></aside>
+  <aside class="notes"><p>Ask the room where the validation of Day 1 had its edges: 0 and 200 cubic metres, the empty cell, the duplicate. The same three kinds, one press each: the boundary, nothing, each parameter. Press 4: where to find them. An ordinary case in the middle is worth one test, not five.</p></aside>
 </section>
 
 <section class="slide" id="median-not-mean" data-lo="LO5" data-label="Telling apart">
