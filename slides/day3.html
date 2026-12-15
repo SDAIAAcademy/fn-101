@@ -60,6 +60,7 @@
 >>> row["consumption_m3"] * 2
 '5.3995.399'</code></pre>
     <ul class="bullets">
+      <li>A table as text: one row per line, commas between cells, a header row of names</li>
       <li class="frag"><code>csv.DictReader</code>: one <code>dict[str, str]</code> per row, keyed by the header</li>
       <li class="frag">CSV has no types: <code>'5.399'</code> is text until <code>float</code></li>
       <li class="frag">Convert at the door; reject there what will not convert</li>
@@ -89,7 +90,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
 </section>
 
 <section class="slide" id="json-lines" data-lo="LO3" data-label="JSON Lines">
-  <div class="kicker">Tickets, one per line</div>
+  <div class="kicker">Records as text</div>
   <h2>One ticket per line: a file you can read one record at a time</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="load.py"><code class="language-python">with open(path, encoding="utf-8") as file:
@@ -119,7 +120,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
       <li class="frag" data-frag="read"><code>ensure_ascii=False</code>: Arabic stays Arabic, not escapes</li>
       <li class="frag" data-frag="read"><code>indent=2</code>: one field per line, easy to compare</li>
       <li class="frag" data-frag="same">Keys in a fixed order, from <code>sorted</code> names</li>
-      <li class="frag" data-frag="same">No clock time in the file: put it in the log</li>
+      <li class="frag" data-frag="same">No clock time in the file: put it in the run's log</li>
     </ul>
   </div>
   <div class="callout tip mt frag"><b>Same input, same file.</b> Then two files answer "did anything change?".</div>
@@ -244,7 +245,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
   <aside class="notes"><p>The message of the first step of lab 3.2, copied from the run. Before each press ask the room to find that part in the message. Press 1: the codec. Nobody chose the charmap codec; it was the default. Press 2: the byte: 0x81 has no character in that table. Press 3: the position. The second step produces the other classic: 'utf-8' codec can't decode byte 0xc7 in position 2113: invalid continuation byte. There the codec is right for most of the file and the byte is an Arabic letter in Windows-1256.</p></aside>
 </section>
 
-<section class="slide" id="mojibake" data-lo="LO4" data-label="Mojibake">
+<section class="slide" id="mojibake" data-lo="LO4" data-label="The quiet failure">
   <div class="kicker">The quiet failure</div>
   <h2>The wrong one-byte table raises nothing and gives you the wrong text</h2>
   <table class="t">
@@ -334,9 +335,9 @@ for line_no, raw in enumerate(
     <div class="flow v">
       <div class="step c-coral"><b>parse_value("N/A")</b>raises ValueError</div>
       <div class="arrow frag" data-frag="b">↓</div>
-      <div class="step c-cyan frag" data-frag="b"><b>parse_row(row)</b>no handler: passes it on</div>
+      <div class="step c-cyan frag" data-frag="b"><b>parse_row(row)</b>no <code>try</code> and <code>except</code>: passes it on</div>
       <div class="arrow frag" data-frag="c">↓</div>
-      <div class="step c-teal frag" data-frag="c"><b>load_readings(path)</b>has try and except: handles it, goes on</div>
+      <div class="step c-teal frag" data-frag="c"><b>load_readings(path)</b>its <code>try</code> and <code>except</code>, the <b>handler</b>: handles it, goes on</div>
     </div>
     <ul class="bullets">
       <li class="frag" data-frag="d"><code>raise</code> stops the function at once</li>
@@ -405,7 +406,7 @@ except ValueError:
 return ticket</code></pre>
     <ul class="bullets">
       <li class="frag">It returns <b>only</b> good tickets</li>
-      <li class="frag" data-frag="lib">Let the library judge: <code>fromisoformat</code> knows September has 30 days</li>
+      <li class="frag" data-frag="lib">Let Python's own date code judge: <code>fromisoformat</code> knows September has 30 days</li>
       <li class="frag" data-frag="lib">Translate its <code>ValueError</code> into your own exception</li>
       <li class="frag">The first guard that fires wins: one reason per line</li>
     </ul>
@@ -483,8 +484,8 @@ return ticket</code></pre>
 
 <section class="slide section" id="s4" data-auto="section" data-session="4"></section>
 
-<section class="slide" id="six-steps" data-lo="LO5" data-label="The method">
-  <div class="kicker">A method, not a talent</div>
+<section class="slide" id="six-steps" data-lo="LO5" data-label="Six steps">
+  <div class="kicker">A routine, not a talent</div>
   <h2>Six steps turn "it gives wrong numbers" into a fix that stays fixed</h2>
   <div class="cols cols-3">
     <div class="card c-teal frag" data-frag="a"><h4>1 · Reproduce</h4><p class="small mb0">One command that shows the wrong result, every time.</p></div>

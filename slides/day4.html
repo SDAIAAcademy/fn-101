@@ -207,10 +207,10 @@ if __name__ == "__main__":
   <div class="kicker">Starting the tool</div>
   <h2>An <dfn>entry point</dfn> is the one door through which the tool is started</h2>
   <div class="cols cols-2">
-    <pre class="code" data-file="the package"><code class="language-text">readcheck/
+    <pre class="code" data-file="the tool's folder"><code class="language-text">readcheck/
   __init__.py
   __main__.py     the door
-  cli.py          arguments and main()
+  cli.py          the command line and main()
   readings.py     load and validate
   anomalies.py    the rule
   report.py       aggregate and render</code></pre>
@@ -229,7 +229,7 @@ raise SystemExit(main())</code></pre>
 
 <section class="slide" id="arguments" data-lo="LO6" data-label="Arguments">
   <div class="kicker">The command line</div>
-  <h2>Command-line <dfn data-term="argument|arguments">arguments</dfn>, the words after the command, replace the file names typed into cells</h2>
+  <h2><dfn data-term="command-line argument|command-line arguments">Command-line arguments</dfn>, the words after the command, replace the file names typed into cells</h2>
   <pre class="code" data-file="readcheck/cli.py"><code class="language-python">report.add_argument("--readings", type=Path, required=True,
                     help="the readings file (CSV)")
 report.add_argument("--factor", type=float, default=3.0,
@@ -272,7 +272,7 @@ log.info("%d rows accepted, %d rejected",
 log.error("no such file: %s", path)</code></pre>
     <ul class="bullets">
       <li class="frag">Every message has a level: <code>-v</code> shows the steps</li>
-      <li class="frag">Logs go to the error stream; the output stays clean</li>
+      <li class="frag">Logs go to a second channel, the error stream; the output stays clean</li>
       <li class="frag">Counts and file names belong in a log; phone numbers do not</li>
     </ul>
   </div>
@@ -373,21 +373,21 @@ True</code></pre>
   <div class="kicker">An example that discriminates</div>
   <h2>A good example gives different answers for the right rule and a wrong one</h2>
   <div class="cols cols-2">
+    <ul class="bullets">
+      <li class="frag" data-frag="a">First history: a rule on the mean passes every test</li>
+      <li class="frag" data-frag="b">Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)</li>
+    </ul>
     <table class="t">
       <tr><th>History</th><th class="num">Median</th><th class="num">Mean</th></tr>
       <tr><td>1, 1, 1</td><td class="num">1.0</td><td class="num">1.0</td></tr>
       <tr class="frag" data-frag="b"><td>1, 1, 1, 1, 10</td><td class="num">1.0</td><td class="num">2.8</td></tr>
     </table>
-    <ul class="bullets">
-      <li class="frag" data-frag="a">First history: a rule on the mean passes every test</li>
-      <li class="frag" data-frag="b">Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)</li>
-    </ul>
   </div>
   <aside class="notes"><p>Press 1: with the first history, median and mean agree, so a rule on the mean passes every test. Ask before press 2: what history would tell them apart? Press 2: one large value moves the mean and not the median. This is the idea the lab's check measures. It swaps the rule for four wrong versions and asks whether any test fails. A test file is judged by the mistakes it would catch, not by how many tests it has.</p></aside>
 </section>
 
 <section class="slide" id="what-passing-proves" data-lo="LO5" data-label="Limits">
-  <div class="kicker">What a green run means</div>
+  <div class="kicker">What passing means</div>
   <h2>Passing tests prove the examples, not the program</h2>
   <div class="cols cols-2">
     <div class="card c-teal frag"><h4>What you know</h4><p class="small mb0">On these inputs, these answers, after every change.</p></div>

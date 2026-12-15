@@ -107,7 +107,7 @@ print(latest)</code></pre>
   <aside class="notes"><p>Ask first: what does line 4 print? Take a show of hands before any press. Press 1: lines 1 and 2. The right side of = is worked out first; then the name on the left is tied to the result. Draw it: two labels, one object. Press 2: line 3 moves one label; latest is not asked. Press 3: it prints 0.742, and the way to read every = from now on. Everything else in this session is this drawing with a list in place of the number.</p></aside>
 </section>
 
-<section class="slide" id="assignment-never-copies" data-lo="LO1" data-label="No copy">
+<section class="slide" id="assignment-never-copies" data-lo="LO1" data-label="Assignment">
   <div class="kicker">Assignment</div>
   <h2>Does <code>b = a</code> copy the list?</h2>
   <div class="cols cols-2">
@@ -188,7 +188,7 @@ print(a == b, a is b)    # True True</code></pre>
   <aside class="notes"><p>When a trace surprises you, a is b tells you whether you have one object or two. Keep it short. The one rule to leave: compare with None using <code>is</code>; the type checker session returns to it.</p></aside>
 </section>
 
-<section class="slide" id="functions-share-arguments" data-lo="LO1" data-label="Arguments">
+<section class="slide" id="functions-share-arguments" data-lo="LO1" data-label="Calls">
   <div class="kicker">Calling a function</div>
   <h2>A call ties the parameter name to the caller's object: no copy there either</h2>
   <div class="cols cols-2">
@@ -251,7 +251,7 @@ print(day)</code></pre>
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="one-job-per-function" data-lo="LO3" data-label="One job">
-  <div class="kicker">Decomposition</div>
+  <div class="kicker">One job each</div>
   <h2>A forty-line script does four jobs, and you can test none of them</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Load</b>read the file into rows</div>
@@ -315,7 +315,7 @@ add(5)
 print(total, add(7))     # 0 7</code></pre>
     <ul class="bullets">
       <li class="frag" data-frag="local">Assigning <code>total</code> inside <code>add</code> makes a <b>local</b> name</li>
-      <li class="frag" data-frag="local">A name's <dfn>scope</dfn> is where it can be seen; line 1's <code>total</code> is in another</li>
+      <li class="frag" data-frag="local">A name's <dfn>scope</dfn> is where it can be seen; line 1's <code>total</code> is in the file's global scope</li>
       <li class="frag">A function may <b>read</b> an outer name; assigning never reaches it</li>
     </ul>
   </div>
@@ -378,7 +378,7 @@ if __name__ == "__main__":
     main()</code></pre>
     <ul class="bullets">
       <li class="frag">Run the file: <code>__name__</code> is <code>"__main__"</code>, so <code>main()</code> runs</li>
-      <li class="frag" data-frag="imp">Import it: <code>__name__</code> is <code>"monthly_bill"</code>, nothing runs</li>
+      <li class="frag" data-frag="imp">Import it from another file: <code>__name__</code> is <code>"monthly_bill"</code>, nothing runs</li>
       <li class="frag" data-frag="imp">Tests import it, so they print no bill</li>
     </ul>
   </div>
@@ -493,7 +493,7 @@ return meter_id, day, round(value, 3)</code></pre>
     <div class="stat center frag"><div class="big">9</div><div class="lbl">strict errors, all "missing a type annotation"</div></div>
     <div class="stat center frag"><div class="big">9</div><div class="lbl">new errors after five signatures: real bugs</div></div>
   </div>
-  <div class="callout tip mt frag"><b>Strict mode</b> refuses unannotated functions. The labs use <code>mypy --strict</code>.</div>
+  <div class="callout tip mt frag"><b>Strict mode</b> refuses functions without hints. The labs use <code>mypy --strict</code>.</div>
   <aside class="notes"><p>Numbers from the reference run of lab 1.3 with mypy. Press 1: plain run "Success: no issues found in 1 source file", while four tests fail. Press 2: strict run on the unannotated file, 9 errors, all about missing hints. Press 3: after adding only the five signatures, 9 errors again, none of them about annotations: real bugs. Press 4: strict mode, which the labs use. By default mypy checks only functions that carry annotations. Sources: mypy documentation.</p></aside>
 </section>
 
@@ -504,7 +504,7 @@ return meter_id, day, round(value, 3)</code></pre>
 parser.py:43: error: Unsupported operand types for > ("float" and "str")  [operator]
 parser.py:45: error: Incompatible return value type (got "str", expected "float | None")  [return-value]</code></pre>
   <div class="cols cols-3 mt">
-    <div class="card flat c-teal frag"><h4>Line 26</h4><p class="small mb0">Unpacks something that may be <code>None</code>.</p></div>
+    <div class="card flat c-teal frag"><h4>Line 26</h4><p class="small mb0">Takes apart a value that may be <code>None</code>.</p></div>
     <div class="card flat c-coral frag"><h4>Line 43</h4><p class="small mb0">Compares a number with text: a TypeError.</p></div>
     <div class="card flat c-purple frag"><h4>Line 45</h4><p class="small mb0">Returns text where a number was promised.</p></div>
   </div>

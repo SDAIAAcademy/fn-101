@@ -16,7 +16,7 @@
   <div class="quiz" data-type="single" data-lo="LO1">
     <p class="lead">A function <code>clean(rows)</code> runs <code>rows.sort()</code> and returns <code>rows[:10]</code>. A caller writes <code>top = clean(month)</code>. Afterwards, what is true of <code>month</code>?</p>
     <div class="opts">
-      <div class="opt" data-why="Believes a call copies its argument: the parameter and month name one list">It is unchanged: the function worked on its own copy</div>
+      <div class="opt" data-why="Believes a call copies the list it is given: the parameter and month name one list">It is unchanged: the function worked on its own copy</div>
       <div class="opt" data-ok>It is sorted, and still has all its rows</div>
       <div class="opt" data-why="Treats the slice as a change in place: a slice builds a new list and leaves the original whole">It is sorted and cut to ten rows</div>
       <div class="opt" data-why="Treats the returned slice as the same object as the argument: top is a new list">It is the same object as <code>top</code></div>
@@ -89,7 +89,7 @@ for reading in readings:
   <aside class="notes"><p>Press 1: setdefault, the one new call. Press 2: what the dictionary holds after the loop. Grouping is how readcheck finds each meter's median before it looks for anomalies. Press 3: the trap. The fromkeys trap is yesterday's aliasing, in a dictionary. The warning is a seeded defect of a later lab; plant the idea and move on. Counting and grouping are the two halves of every "per something" question a manager asks.</p></aside>
 </section>
 
-<section class="slide" id="index-then-lookup" data-lo="LO3" data-label="Join">
+<section class="slide" id="index-then-lookup" data-lo="LO3" data-label="Two files">
   <div class="kicker">Pattern 3</div>
   <h2>To combine two files, index one of them and look up from the other</h2>
   <div class="flow">
@@ -155,7 +155,7 @@ TypeError: unhashable type: 'list'
     <div class="opts">
       <div class="opt" data-ok>The index is rebuilt for every reading, walking all the meters</div>
       <div class="opt" data-why="Blames the fast part: a lookup costs the same whatever the size of the dictionary">Dictionary lookups are slow when the dictionary has 600 keys</div>
-      <div class="opt" data-why="Blames the syntax: the one-line form does the same work as the loop it replaces">Building a dictionary in one line is slower than a loop</div>
+      <div class="opt" data-why="Blames the syntax: the one-line form does the same work as the loop it replaces">A one-line dictionary is slower to build than the same loop written out</div>
       <div class="opt" data-why="Blames the data: the readings are walked once in both versions, and that part is cheap">100,000 rows are too many for a Python loop</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Building the index walks 600 meters, and that now happens 100,000 times. The nested loop is back, hidden in one line. Build the index once, before the loop.</div>
