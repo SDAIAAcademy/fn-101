@@ -63,6 +63,7 @@
       "evidence": "a script that rebuilds the same report from raw files with one command on two runs"
     }
   ],
+  "terms": ["notebook", "type", "list", "dictionary", "function", "parameter", "alias", "mutation", "rebinding", "immutable", "mutable", "contract", "scope", "call stack", "traceback", "type hint", "type checker", "tuple", "narrowing", "Parsons problem", "distractor", "guard clause", "exception", "index", "hash", "set", "comprehension", "generator", "lazy", "data class", "method", "key function", "personal data", "encoding", "CSV", "JSON", "JSON Lines", "byte", "UTF-8", "codec", "reason code", "regression test", "kernel", "execution count", "hidden state", "module", "entry point", "package", "command-line argument", "exit code"],
   "case_study": {
     "name": "A regional water utility",
     "summary": "A fictional utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into readcheck, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine."

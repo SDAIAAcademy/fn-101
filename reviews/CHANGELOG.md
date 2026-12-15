@@ -7,7 +7,8 @@ Source: editorial pacing pass of the learning paths (15 Dec 2026): the course st
 - Day 1 opens with a refresher of what the course assumes (`course-assumes`, new slide, before drill 1): types, lists, dictionaries, functions and parameters, one line each.
 - Every term is introduced where it is first needed, with a one-line definition (50 terms, from `notebook` on Day 1 to `exit code` on Day 4). Headings and kickers that used a term before its definition, or named a lab step instead of an idea, were reworded. Two checkpoint options were reworded, keys unchanged: `check-index-outside-loop` option 3 no longer says "comprehension" before Day 2's session 3 introduces it, and `check-debug-next-step` option 2 says "all the tool's code" where it said "the whole package" (introduced on Day 4).
 - Fragments on every slide with three or more points, revealed in speaking order; the speaker notes follow the presses and ask the room to predict only where nothing on screen gives the answer.
-- On-slide words per day stay in the band: 2,586, 2,399, 2,487 and 2,472.
+- Course map (engine 1.1.0) after the Day 1 agenda, and on every session slide; `course.json` lists the 50 terms the course defines, so the engine checks each is introduced before it is used.
+- On-slide words per day stay in the band: 2,597, 2,401, 2,509 and 2,475.
 
 ## 2027.2.0 (2026-12-14)
 
