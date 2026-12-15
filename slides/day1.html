@@ -97,7 +97,7 @@ latest = reading
 reading = 0.810
 print(latest)</code></pre>
     <ul class="bullets">
-      <li class="frag" data-frag="tie">Line 1 ties <code>reading</code> to the object <code>0.742</code></li>
+      <li class="frag" data-frag="tie">Line 1 ties, or <b>binds</b>, <code>reading</code> to the object <code>0.742</code></li>
       <li class="frag" data-frag="tie">Line 2 ties a <b>second name</b> to the same object</li>
       <li class="frag" data-frag="move">Line 3 ties <code>reading</code> to a new object</li>
       <li class="frag" data-frag="out">It prints <code>0.742</code></li>
@@ -208,7 +208,7 @@ print(day)</code></pre>
       <div class="ev final frag" data-frag="c"><b>prints</b><code>[1.2, 0.8]</code></div>
     </div>
   </div>
-  <aside class="notes"><p>Ask first: what does the last line print? Press 1: the call ties log and day to one list, and line 2 changes that list. Press 2: line 3 moves log to a new list, which line 4 changes; nobody else sees it. Press 3: it prints [1.2, 0.8]. Demonstration: in the workspace, <code>uv run trace.py 1.1/snippets/s4.py</code> prints exactly these steps, with "one object, 2 names" where it applies. Show it after the lab's prediction step, not before. The lesson for tomorrow: a function that mutates its argument changes the caller's data.</p></aside>
+  <aside class="notes"><p>Press 1: the call ties log and day to one list, and line 2 changes that list. Press 2: line 3 moves log to a new list, which line 4 changes; nobody else sees it. Press 3: it prints [1.2, 0.8]. Demonstration: in the workspace, <code>uv run trace.py 1.1/snippets/s4.py</code> prints exactly these steps, with "one object, 2 names" where it applies. Show it after the lab's prediction step, not before. The lesson for tomorrow: a function that mutates its argument changes the caller's data.</p></aside>
 </section>
 
 <section class="slide" id="trace-table" data-lo="LO1" data-label="Trace table">
@@ -319,7 +319,7 @@ print(total, add(7))     # 0 7</code></pre>
       <li class="frag">A function may <b>read</b> an outer name; assigning never reaches it</li>
     </ul>
   </div>
-  <aside class="notes"><p>Snippet 5, which the room traced in the lab. Ask someone who got it right to say why before the first press. Press 1: the local name and its scope. Press 2: reading an outer name is allowed, assigning never reaches it. The habit: do not rely on outer names; pass what the function needs and return what it produces. There is a <code>global</code> statement; mention it only to say the course never needs it. The useful consequence: a function cannot quietly change your variables by assignment. It can change your lists by mutation, as snippet 4 showed.</p></aside>
+  <aside class="notes"><p>Snippet 5, which the room traced in the lab. Press 1: the local name and its scope. Press 2: reading an outer name is allowed, assigning never reaches it. The habit: do not rely on outer names; pass what the function needs and return what it produces. There is a <code>global</code> statement; mention it only to say the course never needs it. The useful consequence: a function cannot quietly change your variables by assignment. It can change your lists by mutation, as snippet 4 showed.</p></aside>
 </section>
 
 <section class="slide" id="call-stack" data-lo="LO1" data-label="Call stack">
@@ -382,7 +382,7 @@ if __name__ == "__main__":
       <li class="frag" data-frag="imp">Tests import it, so they print no bill</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask first: a test imports this file; what should it print? (Nothing.) Press 1: what happens when the file is run. Press 2: what happens when it is imported, which is how the tests use it. The lab's check imports the file and expects no output. This two-line idiom is the seed of Day 4, session 2, where the script becomes a command with arguments.</p></aside>
+  <aside class="notes"><p>Press 1: what happens when the file is run. Press 2: what happens when it is imported, which is how the tests use it. The lab's check imports the file and expects no output. This two-line idiom is the seed of Day 4, session 2, where the script becomes a command with arguments.</p></aside>
 </section>
 
 <section class="slide" id="default-argument-trap" data-lo="LO1" data-label="Defaults">
@@ -404,7 +404,7 @@ print(first, second, first is second)</code></pre>
     </div>
   </div>
   <div class="callout warn mt frag" data-frag="fix"><b>One list for every call.</b> A mutable default remembers earlier calls.</div>
-  <aside class="notes"><p>Snippet 8 of the lab: ask the room what it prints before press 1; some will remember. Press 1: the output. It is aliasing again: the default object is shared by all calls that do not pass their own. Press 2: the fix, and the rule. One of the seeded defects of the Day 3 debugging lab is exactly this, in a function that loads readings; do not say which.</p></aside>
+  <aside class="notes"><p>Snippet 8 of the lab. Press 1: the output. It is aliasing again: the default object is shared by all calls that do not pass their own. Press 2: the fix, and the rule. One of the seeded defects of the Day 3 debugging lab is exactly this, in a function that loads readings; do not say which.</p></aside>
 </section>
 
 <section class="slide" id="check-function-contract" data-lo="LO3" data-label="Checkpoint">
@@ -482,7 +482,7 @@ return meter_id, day, round(value, 3)</code></pre>
     </div>
   </div>
   <div class="callout warn mt frag"><b>Not <code>if not value</code>.</b> A reading of <code>0.0</code> is real, and "not value" too.</div>
-  <aside class="notes"><p>Ask first: what happens on the left when the cell is empty? Press 1: the crash. Press 2: the repair, and its name: after the test the checker treats value as a float. Press 3: the warning, a real bug in utility data: empty houses read zero. <code>is None</code> asks the question you mean. Most of the nine errors of the lab are this one pattern in different places.</p></aside>
+  <aside class="notes"><p>Press 1: on the left, an empty cell crashes. Press 2: the repair, and its name: after the test the checker treats value as a float. Press 3: the warning, a real bug in utility data: empty houses read zero. <code>is None</code> asks the question you mean. Most of the nine errors of the lab are this one pattern in different places.</p></aside>
 </section>
 
 <section class="slide" id="checker-reads-annotated-only" data-lo="LO3" data-label="No hints">
@@ -519,7 +519,7 @@ parser.py:45: error: Incompatible return value type (got "str", expected "float 
     <div class="card c-coral frag"><h4>The checker cannot see</h4><p class="small mb0">A cell holding <code>N/A</code>, 9,000 cubic metres, an unknown meter: mistakes in the <b>data</b>.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Both are needed.</b> Hints check code; validation checks data (Day 3).</div>
-  <aside class="notes"><p>Prevent the false comfort: "it type-checks" says nothing about whether row 12,440 holds a number. Press 1: what the checker catches. Ask before press 2: would it catch a cell holding N/A? Press 2: what it cannot see. Press 3: both are needed. The lab of session 4 builds the first validation function; Day 3 makes it report reasons.</p></aside>
+  <aside class="notes"><p>Prevent the false comfort: "it type-checks" says nothing about whether row 12,440 holds a number. Press 1: what the checker catches. Press 2: what it cannot see. Press 3: both are needed. The lab of session 4 builds the first validation function; Day 3 makes it report reasons.</p></aside>
 </section>
 
 <section class="slide" id="checker-and-linter" data-lo="LO3" data-label="Tools">

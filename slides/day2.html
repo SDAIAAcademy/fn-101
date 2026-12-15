@@ -43,13 +43,13 @@
 print(district_of["M-0002"])
 print("M-9001" in district_of)</code></pre>
     <ul class="bullets">
-      <li>Each <b>key</b> appears once and leads to one <b>value</b></li>
-      <li>A lookup does not search: it goes straight there</li>
-      <li><code>in</code> asks whether a key exists</li>
+      <li class="frag">Each <b>key</b> appears once and leads to one <b>value</b></li>
+      <li class="frag" data-frag="look">A lookup does not search: it goes straight there</li>
+      <li class="frag" data-frag="look"><code>in</code> asks whether a key exists</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>Think "index", like the back of a book.</b> You do not read the book to find a word; you look it up.</div>
-  <aside class="notes"><p>Keys keep the order in which they were added. The two prints: D-06 and False. Everything in this session is one of three uses of this structure: an index (key to record), a counter (key to number), a grouping (key to list).</p></aside>
+  <div class="callout tip mt frag"><b>That is an <dfn>index</dfn>, like the back of a book.</b> You do not read the book to find a word; you look it up.</div>
+  <aside class="notes"><p>Ask first: what do the two prints show? (D-06 and False.) Press 1: one key, one value. Keys keep the order in which they were added. Press 2: a lookup goes straight there, and <code>in</code> asks about a key. Press 3: the name for a structure used this way, an index. Everything in this session is one of three uses of this structure: an index (key to record), a counter (key to number), a grouping (key to list).</p></aside>
 </section>
 
 <section class="slide" id="counting-pattern" data-lo="LO3" data-label="Counting">
@@ -61,13 +61,13 @@ for reading in readings:
     meter_id = reading["meter_id"]
     counts[meter_id] = counts.get(meter_id, 0) + 1</code></pre>
     <ul class="bullets">
-      <li><code>counts.get(key, 0)</code>: the count so far, or 0</li>
-      <li><code>counts[key] += 1</code> alone raises <code>KeyError</code> on a new key</li>
-      <li><code>collections.Counter(…)</code> is this loop, ready made</li>
+      <li class="frag"><code>counts.get(key, 0)</code>: the count so far, or 0</li>
+      <li class="frag"><code>counts[key] += 1</code> alone raises <code>KeyError</code> on a new key</li>
+      <li class="frag"><code>collections.Counter(…)</code> is this loop, ready made</li>
     </ul>
   </div>
-  <div class="card c-teal mt"><h4>On the month</h4><p class="small mb0">588 meters; M-0001 has 30 readings, one per day (lab 2.1).</p></div>
-  <aside class="notes"><p>Write the loop by hand first; show Counter second, as a name for something they now understand. The hint <code>dict[str, int]</code> is yesterday's: text keys, whole-number values.</p></aside>
+  <div class="card c-teal mt frag"><h4>On the month</h4><p class="small mb0">588 meters; M-0001 has 30 readings, one per day.</p></div>
+  <aside class="notes"><p>Write the loop by hand first. Press 1: the first time a meter id appears, get with a default gives 0. Press 2: what happens without it. Press 3: Counter, shown second, as a name for something they now understand. Press 4: the counts on the month, from lab 2.1. The hint <code>dict[str, int]</code> is yesterday's: text keys, whole-number values.</p></aside>
 </section>
 
 <section class="slide" id="grouping-pattern" data-lo="LO3" data-label="Grouping">
@@ -80,13 +80,13 @@ for reading in readings:
     meter_id = reading["meter_id"]
     by_meter.setdefault(meter_id, []).append(value)</code></pre>
     <ul class="bullets">
-      <li><code>setdefault(key, [])</code> gives the key's list, made empty the first time</li>
-      <li>After the loop, <code>by_meter["M-0042"]</code> is that meter's month</li>
-      <li><code>readcheck</code> groups like this to find each meter's median</li>
+      <li class="frag"><code>setdefault(key, [])</code> gives the key's list, made empty the first time</li>
+      <li class="frag" data-frag="after">After the loop, <code>by_meter["M-0042"]</code> is that meter's month</li>
+      <li class="frag" data-frag="after"><code>readcheck</code> groups like this to find each meter's median, its middle value</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> <code>dict.fromkeys(ids, [])</code> gives every key the <b>same</b> list.</div>
-  <aside class="notes"><p>Grouping is how readcheck finds each meter's median before it looks for anomalies. The fromkeys trap is yesterday's aliasing, in a dictionary. The warning is a seeded defect of a later lab; plant the idea and move on. Counting and grouping are the two halves of every "per something" question a manager asks.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> <code>dict.fromkeys(ids, [])</code> gives every key the <b>same</b> list.</div>
+  <aside class="notes"><p>Press 1: setdefault, the one new call. Press 2: what the dictionary holds after the loop. Grouping is how readcheck finds each meter's median before it looks for anomalies. Press 3: the trap. The fromkeys trap is yesterday's aliasing, in a dictionary. The warning is a seeded defect of a later lab; plant the idea and move on. Counting and grouping are the two halves of every "per something" question a manager asks.</p></aside>
 </section>
 
 <section class="slide" id="index-then-lookup" data-lo="LO3" data-label="Join">
@@ -94,27 +94,27 @@ for reading in readings:
   <h2>To combine two files, index one of them and look up from the other</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Index</b>meter id → district, once</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Walk</b>each reading, one after another</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Look up</b>its district, in one step</div>
+    <div class="arrow frag" data-frag="walk">→</div>
+    <div class="step c-cyan frag" data-frag="walk"><b>2 · Walk</b>each reading, one after another</div>
+    <div class="arrow frag" data-frag="look">→</div>
+    <div class="step c-coral frag" data-frag="look"><b>3 · Look up</b>its district, in one step</div>
   </div>
-  <pre class="code mt" data-file="count.py"><code class="language-python">district_of = {m["meter_id"]: m["district"] for m in meters}
+  <pre class="code mt frag" data-file="count.py"><code class="language-python">district_of = {m["meter_id"]: m["district"] for m in meters}
 for reading in readings:
     district = district_of[reading["meter_id"]]</code></pre>
-  <aside class="notes"><p>The readings file has no district column; the registry has. This is a join, done by hand. The first line is a dictionary comprehension; session 3 explains the form, here it is enough to read it as "for each meter, id leads to district".</p></aside>
+  <aside class="notes"><p>The readings file has no district column; the registry has. The first step is on screen: index the registry once. Press 1: walk the readings. Press 2: look each one up. Press 3: the code. This is a join, done by hand. The first line builds a dictionary in one expression; session 3 explains the form, here it is enough to read it as "for each meter, id leads to district".</p></aside>
 </section>
 
 <section class="slide" id="nested-loop-cost" data-lo="LO3" data-label="The cost">
-  <div class="kicker">From the lab's run</div>
+  <div class="kicker">The cost of searching</div>
   <h2>The same counts, a hundred times slower: a loop inside a loop</h2>
   <div class="cols cols-3">
-    <div class="stat center"><div class="big">2.3 s</div><div class="lbl">nested loop: search 600 meters per reading</div></div>
-    <div class="stat center"><div class="big">0.024 s</div><div class="lbl">dictionary: index once, one lookup per reading</div></div>
-    <div class="stat center"><div class="big">300</div><div class="lbl">comparisons per reading in the nested loop</div></div>
+    <div class="stat center frag"><div class="big">2.3 s</div><div class="lbl">nested loop: search 600 meters per reading</div></div>
+    <div class="stat center frag"><div class="big">0.024 s</div><div class="lbl">dictionary: index once, one lookup per reading</div></div>
+    <div class="stat center frag"><div class="big">300</div><div class="lbl">comparisons per reading in the nested loop</div></div>
   </div>
-  <div class="callout warn mt"><b>It gets worse with size.</b> Ten times the meters: the nested loop is ten times slower.</div>
-  <aside class="notes"><p>100,000 readings in both versions. The dictionary version hardly notices more meters. Timings from the reference run of lab 2.1 on the build laptop; every machine differs, the ratio stays near 100 because the search stops on average halfway through 600 meters. Ask for the arithmetic: 100,000 times 300 is 30 million comparisons against 100,000 lookups.</p></aside>
+  <div class="callout warn mt frag"><b>It gets worse with size.</b> Ten times the meters: the nested loop is ten times slower.</div>
+  <aside class="notes"><p>100,000 readings in both versions, from the reference run of lab 2.1 on the build laptop. Press 1: the loop inside a loop. Press 2: the dictionary. Ask before press 3: why a hundred times? Press 3: the search stops on average halfway through 600 meters. Ask for the arithmetic: 100,000 times 300 is 30 million comparisons against 100,000 lookups. Press 4: size makes it worse; the dictionary version hardly notices more meters. Every machine differs; the ratio stays near 100.</p></aside>
 </section>
 
 <section class="slide" id="why-lookup-is-fast" data-lo="LO3" data-label="Hashing">
@@ -122,16 +122,16 @@ for reading in readings:
   <h2>The key itself says where its value is stored</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Python turns the key into a number, its <b>hash</b>: an address</li>
-      <li>Finding a key costs the same in 600 entries or 600,000</li>
-      <li>The price: a key must never change. Lists cannot be keys</li>
+      <li class="frag">Python turns the key into a number, its <dfn>hash</dfn>: an address</li>
+      <li class="frag">Finding a key costs the same in 600 entries or 600,000</li>
+      <li class="frag" data-frag="price">The price: a key must never change. Lists cannot be keys</li>
     </ul>
-    <pre class="code" data-file="at a prompt"><code class="language-python">>>> {["M-0001", "2026-09-01"]: 0.7}
+    <pre class="code frag" data-frag="price" data-file="at a prompt"><code class="language-python">>>> {["M-0001", "2026-09-01"]: 0.7}
 TypeError: unhashable type: 'list'
 >>> {("M-0001", "2026-09-01"): 0.7}
 {('M-0001', '2026-09-01'): 0.7}</code></pre>
   </div>
-  <aside class="notes"><p>Text, numbers and tuples can be keys; lists and dictionaries cannot. One idea only: the address comes from the key, so the key must be immutable. No hash tables on the board. The tuple key returns in session 2 for repeated readings and in the stretch of lab 2.4.</p></aside>
+  <aside class="notes"><p>One idea only: the address comes from the key, so the key must be immutable. Press 1: the hash. Press 2: the cost does not grow with the size. Press 3: the price, and the error a list key gives. Text, numbers and tuples can be keys; lists and dictionaries cannot. No hash tables on the board. The tuple key returns in session 2 for repeated readings and in the stretch of lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="missing-keys" data-lo="LO3" data-label="Missing keys">
@@ -139,12 +139,12 @@ TypeError: unhashable type: 'list'
   <h2>Three ways to ask for a key, and they fail differently on purpose</h2>
   <table class="t">
     <tr><th>You write</th><th>Key missing</th><th>Use it when</th></tr>
-    <tr><td><code>district_of[meter_id]</code></td><td>raises <code>KeyError</code></td><td>missing is a fault to hear about</td></tr>
-    <tr><td><code>district_of.get(meter_id)</code></td><td>gives <code>None</code></td><td>missing is normal; handle <code>None</code></td></tr>
-    <tr><td><code>meter_id in district_of</code></td><td>gives <code>False</code></td><td>you only need to know</td></tr>
+    <tr class="frag"><td><code>district_of[meter_id]</code></td><td>raises <code>KeyError</code></td><td>missing is a fault to hear about</td></tr>
+    <tr class="frag"><td><code>district_of.get(meter_id)</code></td><td>gives <code>None</code></td><td>missing is normal; handle <code>None</code></td></tr>
+    <tr class="frag" data-frag="in"><td><code>meter_id in district_of</code></td><td>gives <code>False</code></td><td>you only need to know</td></tr>
   </table>
-  <div class="callout tip mt"><b>At the regional water utility (the case organisation),</b> 20 rows name an unknown meter. A loud <code>KeyError</code> finds them; a quiet <code>get</code> hides them.</div>
-  <aside class="notes"><p>The twenty rows are four rows each of M-9001 to M-9005; lab 2.2 finds them with sets. Lab 2.1 uses the clean file, where every meter is known, so the plain lookup is right there.</p></aside>
+  <div class="callout tip mt frag" data-frag="in"><b>At the water utility,</b> 20 rows name an unknown meter. A loud <code>KeyError</code> finds them; a quiet <code>get</code> hides them.</div>
+  <aside class="notes"><p>Before each press, ask what that line does when the key is missing. Press 1: square brackets raise. Press 2: get gives None. Press 3: in gives False, and which one the case needs. The twenty rows are four rows each of M-9001 to M-9005; lab 2.2 finds them with sets. Lab 2.1 uses the clean file, where every meter is known, so the plain lookup is right there.</p></aside>
 </section>
 
 <section class="slide" id="check-index-outside-loop" data-lo="LO3" data-label="Checkpoint">
@@ -155,7 +155,7 @@ TypeError: unhashable type: 'list'
     <div class="opts">
       <div class="opt" data-ok>The index is rebuilt for every reading, walking all the meters</div>
       <div class="opt" data-why="Blames the fast part: a lookup costs the same whatever the size of the dictionary">Dictionary lookups are slow when the dictionary has 600 keys</div>
-      <div class="opt" data-why="Blames the syntax: a comprehension does the same work as the loop it replaces">Comprehensions are slower than loops</div>
+      <div class="opt" data-why="Blames the syntax: the one-line form does the same work as the loop it replaces">Building a dictionary in one line is slower than a loop</div>
       <div class="opt" data-why="Blames the data: the readings are walked once in both versions, and that part is cheap">100,000 rows are too many for a Python loop</div>
     </div>
     <div class="callout tip why"><b>Why.</b> Building the index walks 600 meters, and that now happens 100,000 times. The nested loop is back, hidden in one line. Build the index once, before the loop.</div>
@@ -172,21 +172,21 @@ TypeError: unhashable type: 'list'
 <section class="slide section" id="s2" data-auto="section" data-session="2"></section>
 
 <section class="slide" id="set-is-membership" data-lo="LO3" data-label="Membership">
-  <div class="kicker">Sets</div>
-  <h2>A set holds each value once and answers "is it in there?" in one step</h2>
+  <div class="kicker">Membership</div>
+  <h2>A <dfn>set</dfn> holds each value once and answers "is it in there?" in one step</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="known.py"><code class="language-python">known = {m["meter_id"] for m in meters}
 print(len(known))             # 600
 print("M-0042" in known)      # True
 print("M-9001" in known)      # False</code></pre>
     <ul class="bullets">
-      <li>A set is a dictionary with keys and no values</li>
-      <li><code>x in a_list</code> walks the list; <code>x in a_set</code> goes straight there</li>
-      <li>No order, no repeats: only membership</li>
+      <li class="frag">A set is a dictionary with keys and no values</li>
+      <li class="frag"><code>x in a_list</code> walks the list; <code>x in a_set</code> goes straight there</li>
+      <li class="frag" data-frag="only">No order, no repeats: only membership</li>
     </ul>
   </div>
-  <div class="callout tip mt"><b>You used one yesterday:</b> <code>known</code> in <code>validate_reading</code>.</div>
-  <aside class="notes"><p>Tie back to lab 1.4: <code>if row["meter_id"] not in known</code>. With a list of 600 ids that line would be the nested loop of session 1 in disguise.</p></aside>
+  <div class="callout tip mt frag" data-frag="only"><b>You used one yesterday:</b> <code>known</code> in <code>validate_reading</code>.</div>
+  <aside class="notes"><p>Press 1: a set is yesterday's dictionary without values. Press 2: why that matters: a list is walked, a set is not. Press 3: what a set does not keep, and where they met one. Tie back to lab 1.4: <code>if row["meter_id"] not in known</code>. With a list of 600 ids that line would be the nested loop of session 1 in disguise.</p></aside>
 </section>
 
 <section class="slide" id="set-algebra" data-lo="LO3" data-label="Operators">
@@ -196,23 +196,23 @@ print("M-9001" in known)      # False</code></pre>
     <tr><th>Expression</th><th>Reads as</th><th class="num">At the water utility</th></tr>
     <tr><td><code>registered</code></td><td>ids in the registry</td><td class="num">600</td></tr>
     <tr><td><code>reporting</code></td><td>ids in the month's readings</td><td class="num">593</td></tr>
-    <tr><td><code>registered - reporting</code></td><td>registered and silent</td><td class="num">12</td></tr>
-    <tr><td><code>reporting - registered</code></td><td>reporting and unknown</td><td class="num">5</td></tr>
-    <tr><td><code>registered &amp; reporting</code></td><td>in both</td><td class="num">588</td></tr>
-    <tr><td><code>registered | reporting</code></td><td>in either</td><td class="num">605</td></tr>
+    <tr class="frag"><td><code>registered - reporting</code></td><td>registered and silent</td><td class="num">12</td></tr>
+    <tr class="frag"><td><code>reporting - registered</code></td><td>reporting and unknown</td><td class="num">5</td></tr>
+    <tr class="frag" data-frag="both"><td><code>registered &amp; reporting</code></td><td>in both</td><td class="num">588</td></tr>
+    <tr class="frag" data-frag="both"><td><code>registered | reporting</code></td><td>in either</td><td class="num">605</td></tr>
   </table>
-  <aside class="notes"><p>Numbers from the reference run of lab 2.2. Check the arithmetic with the room: 588 plus 12 is 600; 588 plus 5 is 593; 600 plus 5 is 605. Each line would be a loop with a search if written with lists.</p></aside>
+  <aside class="notes"><p>Numbers from the reference run of lab 2.2. The two sets are on screen. Before each press ask what the next expression means for the utility. Press 1: registered and silent, 12. Press 2: the other way round, 5 unknown. Press 3: in both, in either. Check the arithmetic with the room: 588 plus 12 is 600; 588 plus 5 is 593; 600 plus 5 is 605. Each line would be a loop with a search if written with lists.</p></aside>
 </section>
 
 <section class="slide" id="two-findings-two-owners" data-lo="LO3" data-label="Meaning">
   <div class="kicker">What the two differences mean</div>
   <h2>The same operator, two different problems, two different owners</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>12 meters sent nothing</h4><p class="small mb0">Registered, no row in September. Perhaps a dead meter or an empty house. A question for <b>the field team</b>.</p></div>
-    <div class="card c-purple"><h4>5 ids are unknown</h4><p class="small mb0">M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in <b>the data</b>: no one to bill.</p></div>
+    <div class="card c-coral frag"><h4>12 meters sent nothing</h4><p class="small mb0">Registered, no row in September. Perhaps a dead meter or an empty house. A question for <b>the field team</b>.</p></div>
+    <div class="card c-purple frag"><h4>5 ids are unknown</h4><p class="small mb0">M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in <b>the data</b>: no one to bill.</p></div>
   </div>
-  <div class="callout tip mt"><b>A check that finds something says who acts on it.</b> <code>readcheck</code> rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.</div>
-  <aside class="notes"><p>Silent meters: a dead meter, an empty house, a reader that never synchronised. Unknown ids: a registry that is behind, or a mistyped id. The tool rejects the 20 rows with the reason UNKNOWN_METER; the silent meters go into a list for the field team. Keep the analyst's question in front of the code: what do I tell the metering analyst? The silent meters are not bad rows, there are no rows; no row-by-row validation can find them. Only comparing the two sets does.</p></aside>
+  <div class="callout tip mt frag"><b>A check that finds something says who acts on it.</b> <code>readcheck</code> rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.</div>
+  <aside class="notes"><p>Keep the analyst's question in front of the code: what do I tell the metering analyst? Before each press ask who should act on the finding. Press 1: silent meters: a dead meter, an empty house, a reader that never synchronised. Press 2: unknown ids: a registry that is behind, or a mistyped id. Press 3: what the tool does with each. The silent meters are not bad rows, there are no rows; no row-by-row validation can find them. Only comparing the two sets does.</p></aside>
 </section>
 
 <section class="slide" id="dedup-and-order" data-lo="LO3" data-label="No order">
@@ -225,17 +225,17 @@ print("M-9001" in known)      # False</code></pre>
 >>> sorted(set(ids))
 ['M-0001', 'M-0002']</code></pre>
     <ul class="bullets">
-      <li><code>set(a_list)</code> drops repeats</li>
-      <li>The printed order is not promised; it can change between runs</li>
-      <li><code>sorted(…)</code> gives a list in a fixed order</li>
+      <li class="frag"><code>set(a_list)</code> drops repeats</li>
+      <li class="frag" data-frag="order">The printed order is not promised; it can change between runs</li>
+      <li class="frag" data-frag="order"><code>sorted(…)</code> gives a list in a fixed order</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>A report is the same on two runs.</b> Sort anything that goes to a file or a screen.</div>
-  <aside class="notes"><p>The order of text in a set changes between runs of Python on purpose. This is the first appearance of the week's reproducibility rule: same input, same bytes out. Lab 2.2's functions return sorted lists for this reason.</p></aside>
+  <div class="callout warn mt frag"><b>A report is the same on two runs.</b> Sort anything that goes to a file or a screen.</div>
+  <aside class="notes"><p>Press 1: repeats are dropped. Press 2: order is not promised, and the fix. The order of text in a set changes between runs of Python on purpose. Press 3: the first appearance of the week's reproducibility rule: same input, same bytes out. Lab 2.2's functions return sorted lists for this reason.</p></aside>
 </section>
 
 <section class="slide" id="seen-set-pattern" data-lo="LO3" data-label="Repeats">
-  <div class="kicker">Pattern</div>
+  <div class="kicker">A pattern with sets</div>
   <h2>Finding repeats: remember what you have seen, as a set of tuples</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="coverage_report.py"><code class="language-python">seen: set[tuple[str, str]] = set()
@@ -246,13 +246,13 @@ for reading in readings:
         repeated.add(key)
     seen.add(key)</code></pre>
     <ul class="bullets">
-      <li>A reading is identified by the <b>pair</b>: meter and date</li>
-      <li>A tuple cannot change, so a set can hold it</li>
-      <li><code>set()</code> is an empty set; <code>{}</code> an empty dictionary</li>
+      <li class="frag">A reading is identified by the <b>pair</b>: meter and date</li>
+      <li class="frag" data-frag="tup">A tuple cannot change, so a set can hold it</li>
+      <li class="frag" data-frag="tup"><code>set()</code> is an empty set; <code>{}</code> an empty dictionary</li>
     </ul>
   </div>
-  <div class="card c-teal mt"><h4>On the month</h4><p class="small mb0">30 pairs repeat. <code>readcheck</code> keeps the first and rejects the repeat as DUPLICATE.</p></div>
-  <aside class="notes"><p>One pass, no nested loop, and the first occurrence is kept: the order of the file decides which row is "the" reading. Ask what would be wrong with comparing every row with every other row: 17,690 squared is 313 million comparisons.</p></aside>
+  <div class="card c-teal mt frag"><h4>On the month</h4><p class="small mb0">30 pairs repeat. <code>readcheck</code> keeps the first and rejects the repeat as DUPLICATE.</p></div>
+  <aside class="notes"><p>Press 1: what makes two readings "the same reading": the pair, meter and date. Press 2: why a tuple can go in a set, and the one trap of the empty set. Press 3: the count on the month. One pass, no nested loop, and the first occurrence is kept: the order of the file decides which row is "the" reading. Ask what would be wrong with comparing every row with every other row: 17,690 squared is 313 million comparisons.</p></aside>
 </section>
 
 <section class="slide" id="choosing-a-collection" data-lo="LO3" data-label="Choosing">
@@ -266,7 +266,7 @@ for reading in readings:
     <tr><td>a few values that travel together</td><td><code>tuple</code></td><td>(meter id, date)</td></tr>
   </table>
   <div class="callout note mt"><b>Changing your mind is cheap:</b> <code>set(a_list)</code>, <code>sorted(a_set)</code>.</div>
-  <aside class="notes"><p>Other one-call conversions: list(a_dict), dict(pairs). The summary table of sessions 1 and 2. The supervised check asks for exactly this choice in words, so have each table say one more example of their own per row.</p></aside>
+  <aside class="notes"><p>The summary table of sessions 1 and 2, read as a reference: no presses. Other one-call conversions: list(a_dict), dict(pairs). The supervised check asks for exactly this choice in words, so have each table say one more example of their own per row.</p></aside>
 </section>
 
 <section class="slide" id="check-set-difference" data-lo="LO3" data-label="Checkpoint">
@@ -294,35 +294,35 @@ for reading in readings:
 <section class="slide section" id="s3" data-auto="section" data-session="3"></section>
 
 <section class="slide" id="comprehension-forms" data-lo="LO3" data-label="Comprehensions">
-  <div class="kicker">Comprehensions</div>
-  <h2>A comprehension builds a collection in one expression: what, from where, which</h2>
+  <div class="kicker">One expression</div>
+  <h2>A <dfn>comprehension</dfn> builds a collection in one expression: what, from where, which</h2>
   <pre class="code" data-file="forms.py"><code class="language-python">values = [float(r["consumption_m3"]) for r in rows]                 # a list
 high = [v for v in values if v > 5.0]                               # with a filter
 known = {m["meter_id"] for m in meters}                             # a set
 district_of = {m["meter_id"]: m["district"] for m in meters}        # a dictionary</code></pre>
   <div class="cols cols-3 mt">
-    <div class="card flat c-teal"><h4>What</h4><p class="small mb0">The expression at the front.</p></div>
-    <div class="card flat c-cyan"><h4>From where</h4><p class="small mb0"><code>for … in …</code>, as in a loop.</p></div>
-    <div class="card flat c-coral"><h4>Which</h4><p class="small mb0">An optional <code>if</code> at the end.</p></div>
+    <div class="card flat c-teal frag"><h4>What</h4><p class="small mb0">The expression at the front.</p></div>
+    <div class="card flat c-cyan frag"><h4>From where</h4><p class="small mb0"><code>for … in …</code>, as in a loop.</p></div>
+    <div class="card flat c-coral frag"><h4>Which</h4><p class="small mb0">An optional <code>if</code> at the end.</p></div>
   </div>
-  <aside class="notes"><p>They have read three of these already today. Read each aloud in the order "for each r in rows, give me float of…". The brackets decide the type of the result.</p></aside>
+  <aside class="notes"><p>They have read three of these already today. Read each aloud in the order "for each r in rows, give me float of…". Then one press per part: the expression at the front, the for, the optional if. The brackets decide the type of the result.</p></aside>
 </section>
 
 <section class="slide" id="when-a-loop-reads-better" data-lo="LO3" data-label="Or a loop">
   <div class="kicker">Judgement</div>
   <h2>One expression and one condition fit a comprehension; anything more wants a loop</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Comprehension</h4><p class="small mb0">Transform each item, or keep some.</p></div>
-    <div class="card c-coral"><h4>Loop</h4><p class="small mb0">Counting, grouping, a <code>try</code> per item, two results, an early exit.</p></div>
+    <div class="card c-teal frag"><h4>Comprehension</h4><p class="small mb0">Transform each item, or keep some.</p></div>
+    <div class="card c-coral frag"><h4>Loop</h4><p class="small mb0">Counting, grouping, a <code>try</code> per item, two results, an early exit.</p></div>
   </div>
-  <pre class="code mt" data-file="too much"><code class="language-python">ok = [float(r["consumption_m3"]) for r in rows if r["consumption_m3"].strip() != ""
+  <pre class="code mt frag" data-file="too much"><code class="language-python">ok = [float(r["consumption_m3"]) for r in rows if r["consumption_m3"].strip() != ""
       and r["meter_id"] in known and 0 &lt;= float(r["consumption_m3"]) &lt;= 200]</code></pre>
-  <div class="callout warn mt"><b>What goes wrong.</b> It converts twice, crashes on <code>N/A</code>, and gives no reason.</div>
-  <aside class="notes"><p>The rule of thumb is not about style: validation needs a reason per rejected row, and a comprehension has no place to put one. That is why yesterday's validation function was a function.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> It converts twice, crashes on <code>N/A</code>, and gives no reason.</div>
+  <aside class="notes"><p>Press 1: what a comprehension is for. Press 2: what wants a loop. Press 3: a validation squeezed into one comprehension; ask what is wrong with it before the last press. Press 4: three faults. The rule of thumb is not about style: validation needs a reason per rejected row, and a comprehension has no place to put one. That is why yesterday's validation function was a function.</p></aside>
 </section>
 
 <section class="slide" id="generator-function" data-lo="LO3" data-label="yield">
-  <div class="kicker">Generators</div>
+  <div class="kicker">Pausing a function</div>
   <h2>A function with <code>yield</code> hands over one value, then waits to be asked again</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="stream.py"><code class="language-python">def read_values(path):
@@ -331,40 +331,40 @@ district_of = {m["meter_id"]: m["district"] for m in meters}        # a dictiona
         for row in csv.DictReader(file):
             yield float(row["consumption_m3"])</code></pre>
     <ul class="bullets">
-      <li><code>return</code> ends a function; <code>yield</code> <b>pauses</b> it</li>
-      <li>The next request resumes it after the <code>yield</code></li>
-      <li>One row exists at a time</li>
+      <li class="frag"><code>return</code> ends a function; <code>yield</code> <b>pauses</b> it</li>
+      <li class="frag">The next request resumes it after the <code>yield</code></li>
+      <li class="frag">Such a function is a <dfn>generator</dfn>: one row exists at a time</li>
     </ul>
   </div>
-  <aside class="notes"><p>At yield, all the function's names are kept. The file stays open until the loop is done. Yesterday's call-stack picture helps: the frame of read_values is not thrown away at yield, it is set aside and brought back. This is the reference solution of lab 2.3; do not leave it on screen during the lab.</p></aside>
+  <aside class="notes"><p>Press 1: yield pauses. At yield, all the function's names are kept. Press 2: the next request resumes it. Yesterday's call-stack picture helps: the frame of read_values is not thrown away at yield, it is set aside and brought back. Press 3: the name, and the point: one row at a time. The file stays open until the loop is done. This is the reference solution of lab 2.3; do not leave it on screen during the lab.</p></aside>
 </section>
 
 <section class="slide" id="lazy-nothing-runs" data-lo="LO3" data-label="Lazy">
-  <div class="kicker">Laziness</div>
+  <div class="kicker">Nothing runs yet</div>
   <h2>Calling a generator function runs nothing: the work happens when values are asked for</h2>
   <div class="trace">
     <div class="ev call"><b>call</b><code>values = read_values("data/readings_large.csv")</code> no file opened yet</div>
-    <div class="ev result"><b>next(values)</b>opens the file, gives <code>0.606</code>, pauses</div>
-    <div class="ev result"><b>next(values)</b>gives <code>0.544</code>, pauses</div>
-    <div class="ev final"><b>sum(values)</b>asks until the file ends: the total of what is <b>left</b></div>
+    <div class="ev result frag"><b>next(values)</b>opens the file, gives <code>0.606</code>, pauses</div>
+    <div class="ev result frag"><b>next(values)</b>gives <code>0.544</code>, pauses</div>
+    <div class="ev final frag"><b>sum(values)</b>asks until the file ends: the total of what is <b>left</b></div>
   </div>
-  <div class="callout tip mt"><b><code>for</code> and <code>sum</code> ask for you.</b> You rarely write <code>next</code>.</div>
-  <aside class="notes"><p>Demonstration at a prompt in the folder of lab 2.3 after the lab, or with a three-line generator before it: call it, show that nothing printed, then call next twice. The two values are the first two rows of the large file.</p></aside>
+  <div class="callout tip mt frag">Work done only when asked for is <dfn data-term="lazy|laziness">lazy</dfn>. <b><code>for</code> and <code>sum</code> ask for you.</b></div>
+  <aside class="notes"><p>Press 1: the first next opens the file. Press 2: the second gives the second value. Ask before press 3: what does sum give now? Press 3: the total of what is left, not of the whole file. Press 4: the name for this, and why you rarely write next. Demonstration at a prompt in the folder of lab 2.3 after the lab, or with a three-line generator before it: call it, show that nothing printed, then call next twice. The two values are the first two rows of the large file.</p></aside>
 </section>
 
 <section class="slide" id="memory-list-vs-stream" data-lo="LO3" data-label="Memory">
-  <div class="kicker">From the lab's run</div>
-  <h2>The same total of 100,000 rows, with two hundred times less memory</h2>
+  <div class="kicker">Memory</div>
+  <h2>The same total of 100,000 rows: how much memory does each way need?</h2>
   <div class="bars">
     <div class="row"><span>List of all rows</span><div class="bar c-coral" style="--w:100%"></div><span class="val">35,900 KiB</span></div>
-    <div class="row"><span>Stream, one row at a time</span><div class="bar c-teal" style="--w:1%"></div><span class="val">160 KiB</span></div>
+    <div class="row frag"><span>Stream, one row at a time</span><div class="bar c-teal" style="--w:1%"></div><span class="val">160 KiB</span></div>
   </div>
   <ul class="bullets mt">
-    <li>Both give <b>137,769.165</b> cubic metres</li>
-    <li>Ten times the file: ten times the list's memory; the stream stays at 160 KiB</li>
-    <li>A year of hourly readings does not fit in a list on a laptop. It fits in a stream</li>
+    <li class="frag">Both give <b>137,769.165</b> cubic metres</li>
+    <li class="frag" data-frag="size">Ten times the file: ten times the list's memory; the stream stays at 160 KiB</li>
+    <li class="frag" data-frag="size">A year of hourly readings does not fit in a list on a laptop. It fits in a stream</li>
   </ul>
-  <aside class="notes"><p>A year of every meter's hourly readings does not fit in a list on a laptop; it does fit in a stream. Peaks measured with tracemalloc in the reference run of lab 2.3 (Python 3.14, Windows): about 35,900 KiB against about 160 KiB, a ratio above 200. Numbers vary a little by version; the shape does not.</p></aside>
+  <aside class="notes"><p>Peaks measured with tracemalloc in the reference run of lab 2.3 (Python 3.14, Windows): about 35,900 KiB against about 160 KiB, a ratio above 200. Ask the room to guess the stream's peak before press 1. Press 1: about 160 KiB, more than two hundred times less. Press 2: the same total. Ask before press 3: what happens to each with a file ten times larger? Press 3: the list grows, the stream does not; a year of every meter's hourly readings fits only in a stream. Numbers vary a little by version; the shape does not.</p></aside>
 </section>
 
 <section class="slide" id="one-pass-only" data-lo="LO3" data-label="One pass">
@@ -379,13 +379,13 @@ district_of = {m["meter_id"]: m["district"] for m in meters}        # a dictiona
 >>> len(values)
 TypeError: object of type 'generator' has no len()</code></pre>
     <ul class="bullets">
-      <li>No length, no positions, no second pass</li>
-      <li>Two results? Both in <b>one</b> loop, or a fresh generator</li>
-      <li>Need to sort, or a median? You need all values: use a list</li>
+      <li class="frag">No length, no positions, no second pass</li>
+      <li class="frag" data-frag="then">Two results? Both in <b>one</b> loop, or a fresh generator</li>
+      <li class="frag" data-frag="then">Need to sort, or a median? You need all values: use a list</li>
     </ul>
   </div>
-  <div class="callout warn mt"><b>The silent zero.</b> A second pass raises nothing: it gives the result for no data.</div>
-  <aside class="notes"><p>The stretch of the lab. The silent zero is a real source of wrong reports: a total of 0 looks like a quiet month. Anomaly detection needs each meter's median, hence all its values: readcheck loads the month into a list, on purpose.</p></aside>
+  <div class="callout warn mt frag"><b>The silent zero.</b> A second pass raises nothing: it gives the result for no data.</div>
+  <aside class="notes"><p>The stretch of the lab. Press 1: what a generator cannot do. Press 2: what to do instead. Anomaly detection needs each meter's median, hence all its values: readcheck loads the month into a list, on purpose. Press 3: the silent zero, a real source of wrong reports: a total of 0 looks like a quiet month.</p></aside>
 </section>
 
 <section class="slide" id="generator-expression" data-lo="LO3" data-label="In one line">
@@ -398,12 +398,12 @@ TypeError: object of type 'generator' has no len()</code></pre>
 total = sum(float(r["consumption_m3"])
             for r in rows)</code></pre>
     <ul class="bullets">
-      <li>First: a list of 100,000 numbers, added, then thrown away</li>
-      <li>Second: each number goes to <code>sum</code> as it is made</li>
-      <li>Works with <code>sum</code>, <code>max</code>, <code>min</code>, <code>any</code>, <code>all</code></li>
+      <li class="frag">First: a list of 100,000 numbers, added, then thrown away</li>
+      <li class="frag">Second: each number goes to <code>sum</code> as it is made</li>
+      <li class="frag">Works with <code>sum</code>, <code>max</code>, <code>min</code>, <code>any</code>, <code>all</code></li>
     </ul>
   </div>
-  <aside class="notes"><p>The only difference is the square brackets. Good default: when the collection is consumed at once by a function, leave the square brackets out.</p></aside>
+  <aside class="notes"><p>The only difference is the square brackets. Press 1: the first builds a whole list. Press 2: the second hands each number over as it is made. Press 3: where it works. Good default: when the collection is consumed at once by a function, leave the square brackets out.</p></aside>
 </section>
 
 <section class="slide" id="check-generator-twice" data-lo="LO3" data-label="Checkpoint">
@@ -439,17 +439,17 @@ ticket["priorty"] = "urgent"
 if ticket["opened"] &lt; "2026-09-01":
     ...</code></pre>
     <ul class="bullets">
-      <li>Line 2 misspells the field and <b>adds a key</b>. No error, ever</li>
-      <li>Line 3 compares dates as text: right only while every file writes year-month-day</li>
-      <li>The checker sees <code>dict[str, str]</code> and cannot help</li>
+      <li class="frag">Line 2 misspells the field and <b>adds a key</b>. No error, ever</li>
+      <li class="frag">Line 3 compares dates as text: right only while every file writes year-month-day</li>
+      <li class="frag">The checker sees <code>dict[str, str]</code> and cannot help</li>
     </ul>
   </div>
-  <aside class="notes"><p>Nothing says which fields a ticket has, or what type each is. Dictionaries are right for "key to value" questions, which was this morning. A ticket is something else: a fixed set of named fields. That is a record, and Python has a tool for it.</p></aside>
+  <aside class="notes"><p>Press 1: line 2 raises nothing; it adds a key. Press 2: dates compared as text. Press 3: the checker cannot help, because nothing says which fields a ticket has, or what type each is. Dictionaries are right for "key to value" questions, which was this morning. A ticket is something else: a fixed set of named fields. That is a record, and Python has a tool for it.</p></aside>
 </section>
 
 <section class="slide" id="dataclass-basics" data-lo="LO3" data-label="Data class">
-  <div class="kicker">Data classes</div>
-  <h2>A data class is a record with named, typed fields, written in six lines</h2>
+  <div class="kicker">Records with names</div>
+  <h2>A <dfn>data class</dfn> is a record with named, typed fields, written in six lines</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="tickets.py"><code class="language-python">@dataclass(frozen=True)
 class Ticket:
@@ -460,12 +460,12 @@ class Ticket:
     status: str
     text: str</code></pre>
     <ul class="bullets">
-      <li>The decorator writes the constructor, a printout and <code>==</code></li>
-      <li><code>Ticket(ticket_id="T-20001", opened=…)</code> builds one; <code>t.priority</code> reads a field</li>
-      <li>A misspelt field: the checker reports it before the run</li>
+      <li class="frag">The <code>@dataclass</code> line writes the code that builds one, a printout and <code>==</code></li>
+      <li class="frag"><code>Ticket(ticket_id="T-20001", opened=…)</code> builds one; <code>t.priority</code> reads a field</li>
+      <li class="frag">A misspelt field: the checker reports it before the run</li>
     </ul>
   </div>
-  <aside class="notes"><p>The fields are the hints of Day 1, now attached to a name. Show at a prompt how a Ticket prints: all fields, by name. The class has no phone field on purpose; the slide after next says why.</p></aside>
+  <aside class="notes"><p>The fields are the hints of Day 1, now attached to a name. Press 1: what the @dataclass line (a decorator) writes for you. Show at a prompt how a Ticket prints: all fields, by name. Press 2: building one and reading a field. Press 3: the answer to the last slide's misspelt key. The class has no phone field on purpose; the slide after next says why.</p></aside>
 </section>
 
 <section class="slide" id="frozen-records" data-lo="LO1 LO3" data-label="Frozen">
@@ -477,36 +477,36 @@ dataclasses.FrozenInstanceError:
     cannot assign to field 'priority'
 >>> urgent = replace(t, priority="urgent")</code></pre>
     <ul class="bullets">
-      <li>Yesterday: a shared mutable object changes for every name</li>
-      <li>A frozen record can be shared freely: nothing to mutate</li>
-      <li>A "change" makes a new record with <code>dataclasses.replace</code></li>
-      <li>Frozen records can be dictionary keys and set members</li>
+      <li class="frag" data-frag="share">Yesterday: a shared mutable object changes for every name</li>
+      <li class="frag" data-frag="share">A frozen record can be shared freely: nothing to mutate</li>
+      <li class="frag">A "change" makes a new record with <code>dataclasses.replace</code></li>
+      <li class="frag">Frozen records can be dictionary keys and set members</li>
     </ul>
   </div>
-  <aside class="notes"><p>Yesterday: a shared mutable object changes for every name that holds it. replace works like upper() on a string. The whole of Day 1's aliasing problem disappears for records that cannot change. The Reading, Meter, Rejection and Anomaly of readcheck are all frozen data classes.</p></aside>
+  <aside class="notes"><p>Press 1: Day 1's problem and why it disappears: a frozen record has nothing to mutate. Press 2: a "change" makes a new record; replace works like upper() on a string. Press 3: frozen records can be keys, because they cannot change. The Reading, Meter, Rejection and Anomaly of readcheck are all frozen data classes.</p></aside>
 </section>
 
 <section class="slide" id="methods-on-records" data-lo="LO3" data-label="Methods">
   <div class="kicker">Behaviour that belongs to the record</div>
-  <h2>A method is a function that lives with the data it needs</h2>
+  <h2>A <dfn>method</dfn> is a function that lives with the data it needs</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="tickets.py"><code class="language-python">    def age_days(self, today: date) -> int:
         """Whole days from the day the
         ticket was opened to today."""
         return (today - self.opened).days</code></pre>
     <ul class="bullets">
-      <li><code>self</code> is the record: <code>t.age_days(today)</code></li>
-      <li><code>today</code> is a parameter. A method that asked the clock would give another answer tomorrow</li>
-      <li><code>opened</code> is a <code>date</code>, so subtraction gives days</li>
+      <li class="frag"><code>self</code> is the record: <code>t.age_days(today)</code></li>
+      <li class="frag"><code>today</code> is a parameter. A method that asked the clock would give another answer tomorrow</li>
+      <li class="frag"><code>opened</code> is a <code>date</code>, so subtraction gives days</li>
     </ul>
   </div>
-  <div class="card c-teal mt"><h4>On the queue</h4><p class="small mb0">T-20087, the oldest urgent ticket, is 41 days old on 1 October 2026 (lab 2.4).</p></div>
-  <aside class="notes"><p>A method that asked the clock would give a different answer tomorrow. As text, opened minus today would raise an error. Passing "today" in is the contract idea of Day 1 again: everything in through parameters. It is also why the labs' numbers are the same in every cohort.</p></aside>
+  <div class="card c-teal mt frag"><h4>On the queue</h4><p class="small mb0">T-20087, the oldest urgent ticket, is 41 days old on 1 October 2026.</p></div>
+  <aside class="notes"><p>Press 1: self is the record the method is called on. Ask before press 2: why is today a parameter and not read from the clock? Press 2: a method that asked the clock would give a different answer tomorrow. Passing "today" in is the contract idea of Day 1 again: everything in through parameters. It is also why the labs' numbers are the same in every cohort. Press 3: opened is a date; as text, opened minus today would raise an error. Press 4: the oldest urgent ticket, from lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="sort-with-key" data-lo="LO3" data-label="Sorting">
   <div class="kicker">Sorting</div>
-  <h2><code>sorted</code> needs to know what to compare: give it a key function</h2>
+  <h2><code>sorted</code> needs to be told what to compare</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="sorting.py"><code class="language-python">RANK = {"urgent": 0, "high": 1,
         "normal": 2, "low": 3}
@@ -516,43 +516,43 @@ by_text = sorted(tickets,
 by_rank = sorted(tickets,
                  key=lambda t: RANK[t.priority])</code></pre>
     <ul class="bullets">
-      <li>The key is called once per item; items sort by what it returns</li>
-      <li>By text: high, low, normal, urgent. Useless</li>
-      <li>By rank: urgent first, because 0 is smallest</li>
-      <li><code>lambda t: …</code> is a small function written in place</li>
+      <li class="frag" data-frag="key">A <dfn>key function</dfn> is called once per item; items sort by what it returns</li>
+      <li class="frag" data-frag="key"><code>lambda t: …</code> is a small function written in place</li>
+      <li class="frag">By text: high, low, normal, urgent. Useless</li>
+      <li class="frag">By rank: urgent first, because 0 is smallest</li>
     </ul>
   </div>
-  <aside class="notes"><p>The rank dictionary is this morning's index pattern. sorted returns a new list and leaves tickets alone; drill 2 had the difference between sorted and sort.</p></aside>
+  <aside class="notes"><p>Press 1: the key function, and lambda, a function written in place. Ask before press 2: in what order does by_text put the four priorities? Press 2: alphabetical, useless. Press 3: by rank, urgent first. The rank dictionary is this morning's index pattern. sorted returns a new list and leaves tickets alone; drill 2 had the difference between sorted and sort.</p></aside>
 </section>
 
 <section class="slide" id="tuple-keys-multi-sort" data-lo="LO3" data-label="Several fields">
   <div class="kicker">Sorting by several fields</div>
   <h2>A key that returns a tuple sorts by the first item, then the second, then the third</h2>
   <pre class="code" data-file="tickets.py"><code class="language-python">sorted(waiting, key=lambda t: (PRIORITY_RANK[t.priority], t.opened, t.ticket_id))</code></pre>
-  <table class="t small mt">
+  <table class="t small mt frag">
     <tr><th>Ticket</th><th>Rank</th><th>Opened</th><th class="num">Age in days</th><th>District</th></tr>
     <tr><td>T-20087</td><td>0 urgent</td><td>2026-08-21</td><td class="num">41</td><td>D-06</td></tr>
     <tr><td>T-20274</td><td>0 urgent</td><td>2026-08-24</td><td class="num">38</td><td>D-04</td></tr>
     <tr><td>T-20066</td><td>0 urgent</td><td>2026-08-25</td><td class="num">37</td><td>D-02</td></tr>
     <tr><td>T-20196</td><td>0 urgent</td><td>2026-08-26</td><td class="num">36</td><td>D-04</td></tr>
   </table>
-  <div class="callout tip mt"><b>The last item breaks ties.</b> Without it, two urgent tickets of one day come out in file order. With it, the queue is the same on every run.</div>
-  <aside class="notes"><p>Without the ticket id, two urgent tickets of the same day would come out in file order. The first four of the 246 open tickets, from the reference run of lab 2.4. Tuples compare item by item, like words in a dictionary. reverse=True would flip all three fields at once, newest first too: a common wrong turn in the lab.</p></aside>
+  <div class="callout tip mt frag"><b>The last item breaks ties.</b> Without it, two urgent tickets of one day come out in file order. With it, the queue is the same on every run.</div>
+  <aside class="notes"><p>Tuples compare item by item, like words in a dictionary. Ask: which ticket comes first? Press 1: the first four of the 246 open tickets, from the reference run of lab 2.4. Press 2: why the ticket id is there: without it, two urgent tickets of the same day would come out in file order. reverse=True would flip all three fields at once, newest first too: a common wrong turn in the lab.</p></aside>
 </section>
 
 <section class="slide" id="carry-only-what-you-need" data-lo="LO3 LO4" data-label="Personal data">
   <div class="kicker">Responsible use</div>
   <h2>A record carries only the fields the task needs</h2>
   <div class="cols cols-2">
-    <div class="card c-coral"><h4>In the file</h4><p class="small mb0">Ten fields, with a phone number and an identity number: personal data.</p></div>
-    <div class="card c-teal"><h4>In <code>Ticket</code></h4><p class="small mb0">Six fields. The queue needs to call nobody and identify nobody.</p></div>
+    <div class="card c-coral frag"><h4>In the file</h4><p class="small mb0">Ten fields, with a phone number and an identity number: <dfn>personal data</dfn>, which can identify a person.</p></div>
+    <div class="card c-teal frag"><h4>In <code>Ticket</code></h4><p class="small mb0">Six fields. The queue needs to call nobody and identify nobody.</p></div>
   </div>
-  <ul class="bullets mt">
+  <ul class="bullets mt frag">
     <li>A field never copied cannot be printed, logged or written by mistake</li>
     <li>Free <b>text</b> can hold a phone number too: tomorrow's first lab masks it</li>
   </ul>
-  <div class="callout note mt"><b>The data is synthetic; the habit is real.</b> The data protection officer reads your output files.</div>
-  <aside class="notes"><p>The tickets are treated as personal data throughout the course. Keep the claim practical: leaving a field out is the cheapest protection there is. The national reference is the Personal Data Protection Law and its implementing regulation, listed with the course's sources; the slide does not restate them.</p></aside>
+  <div class="callout note mt frag"><b>The data is synthetic; the habit is real.</b> The data protection officer reads your output files.</div>
+  <aside class="notes"><p>The tickets are treated as personal data throughout the course. Press 1: what the file holds. Press 2: what the record keeps. Press 3: why leaving a field out protects, and the place it does not reach: free text. Keep the claim practical: leaving a field out is the cheapest protection there is. Press 4: the habit. The national reference is the Personal Data Protection Law and its implementing regulation, listed with the course's sources; the slide does not restate them.</p></aside>
 </section>
 
 <section class="slide" id="check-sort-key" data-lo="LO3" data-label="Checkpoint">
@@ -579,16 +579,16 @@ by_rank = sorted(tickets,
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Choose by the question</h4><p class="small mb0">Dictionary for keys, set for membership, list for order. One lookup replaces a loop.</p></div>
-    <div class="card c-coral"><h4>Stream what you use once</h4><p class="small mb0">A generator keeps memory flat, for one pass only. A median needs a list.</p></div>
-    <div class="card c-purple"><h4>Records have names and types</h4><p class="small mb0">Frozen data classes with only the fields the task needs; a tuple key orders them.</p></div>
+    <div class="card c-teal frag"><h4>Choose by the question</h4><p class="small mb0">Dictionary for keys, set for membership, list for order. One lookup replaces a loop.</p></div>
+    <div class="card c-coral frag"><h4>Stream what you use once</h4><p class="small mb0">A generator keeps memory flat, for one pass only. A median needs a list.</p></div>
+    <div class="card c-purple frag"><h4>Records have names and types</h4><p class="small mb0">Frozen data classes with only the fields the task needs; a tuple key orders them.</p></div>
   </div>
-  <aside class="notes"><p>Ask which of today's four labs would break first if the file were a hundred times larger, and why (2.1 with the nested loop; then anything that loads all rows).</p></aside>
+  <aside class="notes"><p>Before each press, ask the room for the idea of that part of the day; the card confirms it. Then ask which of today's four labs would break first if the file were a hundred times larger, and why (2.1 with the nested loop; then anything that loads all rows).</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Files, text and failure</h2>
-  <p class="lead">Tomorrow: wrong encodings, broken lines and two planted defects. Drill 3 is a traceback on paper.</p>
+  <p class="lead">Tomorrow: text that will not read, broken lines and two planted defects. Drill 3 is a traceback on paper.</p>
   <aside class="notes"><p>Nothing to prepare. Tell the room that tomorrow's last lab is AI-off for the first attempt, and that it is the closest thing in the course to the supervised debugging task.</p></aside>
 </section>
