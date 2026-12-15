@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "4.4"
 language: "en"
 view: "trainee"
@@ -16,11 +16,11 @@ Day 4 · Session 4: Learning with an assistant without losing the skill
 
 ### Goal
 
-The maintenance planner reports a third defect in Miqyas. Use the six steps again, and this time ask the course tutor, Dalil, for hints when you are stuck. The lab ends with the tutor closed: you explain the fix in your own words, without code.
+The maintenance planner reports a third defect in `readcheck`. Use the six steps again, and this time ask the course tutor for hints when you are stuck. The lab ends with the tutor closed: you explain the fix in your own words, without code.
 
 ## What you need
 
-- The folder `4.4` of the workspace: the package `miqyas/`, `symptom.md`, `debug_log.md`, `test_regression.py`, `explanation.md` and the data
+- The folder `4.4` of the workspace: the package `readcheck/`, `symptom.md`, `debug_log.md`, `test_regression.py`, `explanation.md` and the data
 - The tutor, `tutor.py`, one level up. With `--recorded` it needs no key and no network. With a question in quotes it asks a free hosted model, and needs a key in `TUTOR_API_KEY` or `OPENROUTER_API_KEY`
 - AI policy: off for the first step, tutor for the next two, off again for the last
 
@@ -29,7 +29,7 @@ The maintenance planner reports a third defect in Miqyas. Use the six steps agai
 ```bash
 # file: terminal
 cd ../4.4
-uv run python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
+uv run python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
 ```
 
 Read `symptom.md` and the Districts table of `out/report.md`. Write **Reproduce** in `debug_log.md`. Then shrink: which function hands the report its anomalies per district, and what is the smallest input you could give it by hand? Write **Shrink** and a first **Hypothesis**, even a vague one, before you ask anyone.
@@ -48,12 +48,12 @@ Stop asking as soon as your hypothesis names a line. If you have a key, compare 
 
 ### Fix the line and write the regression test 6 min
 
-Write the test first, from your shrunk case, in `test_regression.py`: two meters in two districts, one anomaly, and an assertion about what each district holds. Run it and watch it fail. Then change the one line in `miqyas/report.py` and watch it pass. Fill **Fix** and **Regression** in the log.
+Write the test first, from your shrunk case, in `test_regression.py`: two meters in two districts, one anomaly, and an assertion about what each district holds. Run it and watch it fail. Then change the one line in `readcheck/report.py` and watch it pass. Fill **Fix** and **Regression** in the log.
 
 ```bash
 # file: terminal
 uv run pytest test_regression.py
-uv run python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
+uv run python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
 ```
 
 ### Close the tutor; explain the fix in words 7 min

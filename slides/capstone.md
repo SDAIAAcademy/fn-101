@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -114,7 +114,7 @@ Clone your own repository into a new folder and run the command there. Run the p
 
 *After the course*
 
-- **The follow-up task:** one new validation rule for Miqyas, with tests, reviewed by a peer. It is tracked: `labs/followup/`
+- **The follow-up task:** one new validation rule for `readcheck`, with tests, reviewed by a peer. It is tracked: `labs/followup/`
 - **Your tool stays yours:** keep it reproducible, and add the next rule you named in "what the tool does not check"
 - **Next Academy courses:** FN-102 for version control, FN-104 for SQL and Arabic text normalisation, then the AI Engineering or the Data Science track
 

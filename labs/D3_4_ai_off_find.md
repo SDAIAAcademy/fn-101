@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "3.4"
 language: "en"
 view: "trainee"
@@ -16,11 +16,11 @@ Day 3 · Session 4: A debugging method
 
 ### Goal
 
-Two colleagues report that Miqyas gives wrong results. With no assistant, find each defect by the six-step method, fix it, and leave behind a test that would catch it if it ever came back.
+Two colleagues report that the readings tool, `readcheck`, gives wrong results. With no assistant, find each defect by the six-step method, fix it, and leave behind a test that would catch it if it ever came back.
 
 ## What you need
 
-- The folder `3.4` of the workspace: the package `miqyas/` (four modules and a command line, about 320 lines), `symptoms.md`, `two_runs.py`, `debug_log.md`, `test_regression.py`, and the data
+- The folder `3.4` of the workspace: the package `readcheck/` (four modules and a command line, about 320 lines), `symptoms.md`, `two_runs.py`, `debug_log.md`, `test_regression.py`, and the data
 - AI policy: off for the whole first attempt. If you are still stuck on a defect after the lab, ask the tutor for a hint tomorrow, in lab 4.4's way
 
 ### Reproduce both reports and write what you see 5 min
@@ -29,7 +29,7 @@ Two colleagues report that Miqyas gives wrong results. With no assistant, find e
 # file: terminal
 cd ../3.4
 uv run python two_runs.py
-uv run python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
+uv run python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
 ```
 
 Read `symptoms.md`, run both commands, and write under **Reproduce** in `debug_log.md`, for each defect, the command and the wrong output. Neither command crashes: both give a wrong answer quietly. Do not open the package yet.
@@ -38,7 +38,7 @@ Read `symptoms.md`, run both commands, and write under **Reproduce** in `debug_l
 
 **Shrink.** Does it need 17,690 rows? Try `data/tiny.csv`, two rows. Does it need two calls? Write down the smallest case that still fails.
 
-**Hypothesis.** Read `load_readings` in `miqyas/readings.py` with the small case in mind and write one sentence: "I think … because …", with the line.
+**Hypothesis.** Read `load_readings` in `readcheck/readings.py` with the small case in mind and write one sentence: "I think … because …", with the line.
 
 **Test.** Prove it before you change anything: a `print` on the first line of the function, or `breakpoint()` there and `p` to print a name. What does the function start with on the second call?
 
@@ -50,7 +50,7 @@ The report's number for M-0012 is wrong, and the metering analyst has given you 
 
 ```python
 # file: at a prompt
->>> from miqyas.anomalies import median
+>>> from readcheck.anomalies import median
 >>> median([1.0, 2.0, 3.0])
 ```
 

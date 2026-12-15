@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from miqyas.anomalies import Anomaly
-from miqyas.readings import Meter, Reading, Rejection
+from readcheck.anomalies import Anomaly
+from readcheck.readings import Meter, Reading, Rejection
 
 
 @dataclass(frozen=True)
@@ -63,7 +63,7 @@ def render(
 ) -> str:
     """The whole report as text. It holds no clock time, so two runs give the same bytes."""
     lines = [
-        f"# Miqyas report: {source}",
+        f"# readcheck report: {source}",
         "",
         f"Rows read: {len(readings) + len(rejections)}. Accepted: {len(readings)}. Rejected: {len(rejections)}.",
         "",

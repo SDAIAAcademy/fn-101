@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "4.3"
 language: "en"
 view: "trainee"
@@ -20,13 +20,13 @@ The whole report rests on one rule of three lines. Write five tests that pin tha
 
 ## What you need
 
-- The folder `4.3` of the workspace: the package `miqyas/` with `is_anomaly` in `anomalies.py`, and `test_anomalies.py` with one test written
+- The folder `4.3` of the workspace: the package `readcheck/` with `is_anomaly` in `anomalies.py`, and `test_anomalies.py` with one test written
 - AI policy: tutor. Ask what a boundary case is, if you need to; choosing the examples is the lab
 
 ### Read the rule's docstring and the one supplied test 3 min
 
 ```python
-# file: miqyas/anomalies.py
+# file: readcheck/anomalies.py
 def is_anomaly(value: float, history: list[float], factor: float = 3.0) -> bool:
     """True when value is more than factor times the median of history.
 

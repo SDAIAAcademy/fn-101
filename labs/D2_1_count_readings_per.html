@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 2.1 · Count readings per meter and district · Python for Data and AI Work</title>
-<meta name="generator" content="SDAIA Academy engine 1.0.2">
+<meta name="generator" content="SDAIA Academy engine 1.0.3">
 <link rel="icon" href="../_engine/icon.svg">
 <link rel="alternate" type="text/markdown" href="D2_1_count_readings_per.md">
 <link rel="describedby" href="../llms.txt">
@@ -78,14 +78,14 @@ uv run ../lab.py check 2.1</code></pre>
 
   <details class="instructor">
     <summary>For the trainer</summary>
-    <p>Reference run: 588 meters have readings and M-0001 has 30; per district Al-Faisaliyah 2,871, Al-Khuzama 2,769, Al-Murooj 2,836, Al-Naseem 3,015, Al-Rabwa 3,290, Al-Yasmin 2,780, in total 17,561. On the build laptop the nested loop took 2.3 seconds and the dictionary version 0.024 seconds on 100,000 rows, a ratio near 100; the numbers vary by machine, the ratio stays in the hundreds because the slow version makes about 300 comparisons per reading.</p>
+    <p>Reference run: 588 meters have readings and M-0001 has 30; per district D-01 2,871, D-02 2,769, D-03 2,836, D-04 3,015, D-05 3,290, D-06 2,780, in total 17,561. On the build laptop the nested loop took 2.3 seconds and the dictionary version 0.024 seconds on 100,000 rows, a ratio near 100; the numbers vary by machine, the ratio stays in the hundreds because the slow version makes about 300 comparisons per reading.</p>
     <p>The check accepts any correct function that handles 100,000 rows in under two seconds. Common errors: building the index inside the loop (correct and still slow); <code>counts[meter_id] += 1</code> on a missing key (KeyError); returning a <code>Counter</code> or <code>defaultdict</code>, which is fine. Answers: the search for the meter, now done once as a dictionary; the slow one grows a hundredfold, the index version barely changes; a KeyError. Reference: <code>labs/solutions/2.1/count.py</code>.</p>
   </details>
 </article>
 <nav class="pager"><a href="D1_4_reorder_scrambled_lines.html" rel="prev">← Previous lab</a><a href="D2_2_find_meters_no.html" rel="next">Next lab →</a></nav>
 </main>
-<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Python for Data and AI Work<br><span class="muted">Course version 2027.1.0 · engine 1.0.2 · built 2026-12-10 · commit 1e826c1</span></div></footer>
-<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.2","build":{"at":"2026-12-10T09:38:20Z","version":"2027.1.0","commit":"1e826c1"},"course":{"id":"fn-101","code":"FN-101","title":"Python for Data and AI Work","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-101/","repo":"SDAIAAcademy/fn-101","home":"../index.html"},"lab":{"id":"2.1","title":"Count readings per meter and district","summary":"Count readings per meter and district, then time a nested-loop version on 100,000 rows.","minutes":25,"day":2,"unit":"Day 2","session":1,"deck":"../slides/day2.html#lab-2-1","prev":"D1_4_reorder_scrambled_lines.html","next":"D2_2_find_meters_no.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Python for Data and AI Work<br><span class="muted">Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 4635179</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.3","build":{"at":"2026-12-15T05:37:56Z","version":"2027.2.0","commit":"4635179"},"course":{"id":"fn-101","code":"FN-101","title":"Python for Data and AI Work","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-101/","repo":"SDAIAAcademy/fn-101","home":"../index.html"},"lab":{"id":"2.1","title":"Count readings per meter and district","summary":"Count readings per meter and district, then time a nested-loop version on 100,000 rows.","minutes":25,"day":2,"unit":"Day 2","session":1,"deck":"../slides/day2.html#lab-2-1","prev":"D1_4_reorder_scrambled_lines.html","next":"D2_2_find_meters_no.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
 <script src="../_engine/academy.js"></script>
 </body>
 </html>

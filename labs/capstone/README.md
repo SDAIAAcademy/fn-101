@@ -1,6 +1,7 @@
 # Capstone: a tool for the maintenance work orders
 
-The maintenance planner plans the maintenance crews of Manahil Water Services. Every month he gets an
+The maintenance planner plans the maintenance crews of a regional water utility (the case organisation).
+Every month he gets an
 export of work orders and a list of crews, and every month he cleans it by hand in a
 spreadsheet. You build him a command-line tool that loads the export, rejects each bad row
 with a reason, and writes the same report on every run.
@@ -65,7 +66,7 @@ words of your choice, without the note.
   "rejected": 0,
   "rejected_by_reason": {"BAD_DATE": 0, "DUPLICATE": 0},
   "districts": {
-    "Al-Rabwa": {"orders": 0, "open": 0, "closed": 0, "hours": 0.0, "median_days_to_close": 0.0}
+    "D-05": {"orders": 0, "open": 0, "closed": 0, "hours": 0.0, "median_days_to_close": 0.0}
   },
   "overdue": ["WO-10002"]
 }
@@ -124,5 +125,5 @@ Ten minutes, questions included, with no assistant:
 - Start from the rules table and write one test per reason before the code that passes it.
 - The reasons are checked in order for a purpose: a row with an empty date is a missing
   value, not a bad date.
-- Build the package the way Miqyas is built. You have read all of it.
+- Build the package the way `readcheck` is built. You have read all of it.
 - If an assistant wrote a function, trace it with one row by hand before you keep it.

@@ -7,7 +7,7 @@ Each run is independent and reads the same file, so both must report the same nu
 
 from pathlib import Path
 
-from miqyas.readings import load_meters, load_readings
+from readcheck.readings import load_meters, load_readings
 
 meters = load_meters(Path("data/meters.csv"))
 for run in (1, 2):

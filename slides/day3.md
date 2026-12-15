@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,13 +27,13 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *Drill 3 · AI off*
 
-One program, the traceback it ended with, five questions: `labs/drills/day3.md`. On paper, no computer, no assistant.
+A program, its traceback, five questions: `labs/drills/day3.md`. On paper, no assistant.
 
 #### [day3#review-day2] Which collection answers the question?
 
 *Review of Day 2*
 
-**Question:** For each of 17,690 rows you must decide whether its meter id is one of the 600 registered ids. Which choice keeps the whole job to one pass with one step per row?
+**Question:** For each of 17,690 rows, is its meter id one of the 600 registered ids? Which choice needs one step per row?
 
 - A. A list of the registered ids, tested with `in`
 - B. A sorted list of the registered ids, tested with `in`
@@ -70,11 +70,11 @@ with open(path, encoding="utf-8",
     rows = list(csv.DictReader(file))
 ```
 
-- `with`: the file is closed when the block ends, also when an error happens inside it
-- `encoding="utf-8"`: you decide how bytes become text, not the machine you happen to be on
-- `newline=""`: for CSV, let the csv module handle line ends, so that a line break inside a quoted cell survives
+- `with`: the file is closed when the block ends, even after an error
+- `encoding="utf-8"`: you decide how bytes become text, not the machine
+- `newline=""`: for CSV, the csv module handles line ends
 
-> **What goes wrong.** Leave the encoding out and the same script reads Arabic on one laptop and crashes on the next. Session 2 shows it.
+> **What goes wrong.** No encoding: Arabic reads on one laptop and crashes on the next.
 
 #### [day3#csv-everything-is-text] A CSV reader hands you text for every cell. Numbers and dates are your job.
 
@@ -90,9 +90,9 @@ with open(path, encoding="utf-8",
 '5.3995.399'
 ```
 
-- `csv.DictReader` uses the header line as keys: one `dict[str, str]` per row
-- CSV has no types. `'5.399'` is five characters until you call `float`
-- Convert in one place, at the door, and reject there what will not convert
+- `csv.DictReader`: one `dict[str, str]` per row, keyed by the header
+- CSV has no types: `'5.399'` is text until `float`
+- Convert at the door; reject there what will not convert
 
 #### [day3#csv-is-not-split] A comma inside a cell is why line.split(",") is not a CSV reader
 
@@ -110,8 +110,8 @@ M-0580,2026-09-01,"0,361"
 | `line.split(",")` | four pieces: `"0` and `361"` apart |
 | `csv.DictReader` | three cells; the value is `0,361` |
 
-- A spreadsheet set to a comma as the decimal mark writes numbers this way, in quotes
-- The month file has 7 such cells. The reader gets them whole; `float` then refuses them, and they are rejected as NOT_A_NUMBER with the text in the detail
+- A spreadsheet with a decimal comma writes numbers this way, in quotes
+- 7 such cells: the reader keeps them whole; `float` refuses them (NOT_A_NUMBER)
 
 #### [day3#json-lines] JSON Lines is one JSON value per line: a file you can read one record at a time
 
@@ -124,11 +124,11 @@ with open(path, encoding="utf-8") as file:
         ticket = json.loads(line)
 ```
 
-- Each line stands alone: a broken line spoils one record, not the file
-- Records can be appended, and streamed with a generator
-- Unlike CSV, a value has a type: text, number, true or false, null, list, object
+- A broken line spoils one record, not the file
+- Records can be appended and streamed
+- Unlike CSV, values have types: text, number, true, false, null
 
-- **At Manahil.** Each of the 400 tickets is one line with ten fields. The free text is Arabic, English or both in one sentence.
+- **At the water utility (the case organisation).** 400 tickets, one line each. Text in Arabic, English or both.
 
 #### [day3#write-reproducible] Write output that is the same bytes on every run, and that a person can read
 
@@ -143,22 +143,22 @@ with open(path, "w", encoding="utf-8",
     file.write("\n")
 ```
 
-- `ensure_ascii=False`: Arabic is written as Arabic, not as escapes such as `ا`
-- `indent=2`: one field per line, so that two versions can be compared
-- Keys in a fixed order: build the dictionary from `sorted` names
-- No clock time inside the file: put that in the log
+- `ensure_ascii=False`: Arabic stays Arabic, not escapes
+- `indent=2`: one field per line, easy to compare
+- Keys in a fixed order, from `sorted` names
+- No clock time in the file: put it in the log
 
-> **Same input, same bytes.** Then "did anything change?" is answered by comparing two files, and Day 4's tool can prove it reruns.
+> **Same input, same bytes.** Then two files answer "did anything change?".
 
 #### [day3#tickets-are-personal-data] A ticket is personal data in three places, and the third is easy to miss
 
 *Responsible use*
 
-- **The phone field.** Every ticket has one. Callbacks need to recognise it, not to show it: the last two digits are enough.
-- **The identity field.** No report needs it. It is never copied out of the input.
-- **The free text.** "Call me on 05…": 14 of the 400 texts hold a phone number the customer typed in.
+- **The phone field.** Callbacks need the last two digits, not the number.
+- **The identity field.** No report needs it. Never copied out.
+- **The free text.** "Call me on 05…": 14 of 400 texts hold a phone number.
 
-> **Mask before anything is written, printed or logged.** A debug print of one ticket is a leak with a shorter name.
+> **Mask before anything is written, printed or logged.** A debug print is a leak too.
 
 #### [day3#mask-before-write] A pattern that looks right finds 9 of the 14 phone numbers
 
@@ -169,21 +169,21 @@ with open(path, "w", encoding="utf-8",
 | `\+?[0-9]{9,}` | 9 of 14 |
 | `\+?\d{9,}` | 14 of 14 |
 
-- Five customers typed their number in Arabic-Indic digits: ٠٥٥…
-- In Python, `\d` matches a digit of any script; `[0-9]` matches ten characters only
-- You find this by counting what the mask caught, not by reading the pattern
+- Five numbers are in Arabic-Indic digits: ٠٥٥…
+- `\d` matches a digit of any script; `[0-9]` only ten characters
+- Count what the mask caught; do not trust the pattern's look
 
-> **Test a mask on the data it must protect.** Then have someone else search the output for what should not be there.
+> **Test a mask on the data it must protect.**
 
 #### [day3#check-mask-where] Where does the masking go?
 
 *Checkpoint*
 
-**Question:** A script loads tickets, logs each ticket it processes "for debugging", builds a summary and writes it to a file. The phone numbers must not leave the program. Where is masking applied?
+**Question:** A script loads tickets, logs each one "for debugging" and writes a summary file. Phone numbers must not leave the program. Where does masking go?
 
 - A. In the function that writes the summary file
 - B. Where each ticket line is first turned into a record
-- C. In a second script that cleans the summary file afterwards
+- C. In a second script that cleans the file afterwards
 - D. Nowhere, if the file is only sent to colleagues
 
 #### [day3#lab-3-1] Write a district summary with phones masked
@@ -206,7 +206,7 @@ Load readings and tickets and write a JSON summary per district, masking phone n
 
 *Session 2*
 
-- Explain the difference between bytes and text, and what an encoding does
+- Explain the difference between bytes and text, what an encoding does, and how to undo text decoded with the wrong table
 - Read a UnicodeDecodeError: the codec, the byte and the position
 - Decode a file line by line and report the lines that fail instead of ignoring them
 
@@ -219,22 +219,22 @@ Load readings and tickets and write a JSON summary per district, masking phone n
 | in UTF-8 | `d8 b9 d8 af d8 a7 d8 af` |
 | in Windows-1256 | `da cf c7 cf` |
 
-- **Text** (`str`) is a sequence of characters: 4 here
-- **Bytes** are numbers from 0 to 255: 8 here, or 4
-- An **encoding** is the table between the two. `encode` goes to bytes, `decode` comes back
+- **Text** (`str`): 4 characters here
+- **Bytes**: numbers from 0 to 255; 8 here, or 4
+- An **encoding** is the table between them: `encode`, `decode`
 
-> **The bytes do not say which table wrote them.** Someone has to tell you, or you have to find out.
+> **The bytes do not say which table wrote them.**
 
 #### [day3#utf8-in-one-slide] UTF-8 covers every script and is the encoding to write, always
 
 *UTF-8*
 
-- **One byte.** English letters, digits, punctuation: the same bytes as ASCII. `M-0042` is six bytes.
-- **Two bytes.** Each Arabic letter. The letter ف is `d9 81`.
-- **Not every byte order is valid.** A decoder can tell when bytes are **not** UTF-8. That is a feature: wrong input fails loudly.
+- **One byte.** English letters and digits, as in ASCII. `M-0042` is six bytes.
+- **Two bytes.** Each Arabic letter: ف is `d9 81`.
+- **Not every byte order is valid.** Bytes that are **not** UTF-8 fail loudly.
 
-- Older systems wrote one byte per Arabic letter (Windows-1256). Their files are still arriving
-- Read what you are given, with the encoding it was written in. Write UTF-8
+- Older systems wrote one byte per Arabic letter (Windows-1256)
+- Read with the encoding the file was written in. Write UTF-8
 
 #### [day3#default-encoding-trap] open(path) without an encoding uses whatever the machine prefers
 
@@ -246,11 +246,11 @@ with open(path) as file:        # which encoding?
     return [json.loads(line) for line in file]
 ```
 
-- On many Windows laptops the default is a one-byte Western table (cp1252)
-- On most servers and in notebooks in the cloud it is UTF-8
-- So the same script works in one place and fails in the other, on the same file
+- Many Windows laptops: a one-byte Western table (cp1252)
+- Most servers and cloud notebooks: UTF-8
+- The same script and file work in one place, fail in the other
 
-> **This is changing.** PEP 686 makes UTF-8 the default from Python 3.15. Until every machine you meet runs it, and for every file that is not UTF-8, name the encoding.
+> **This is changing.** PEP 686 makes UTF-8 the default from Python 3.15. Until then, name the encoding.
 
 #### [day3#read-a-decode-error] A decode error names the codec, the byte and the position. Use all three.
 
@@ -258,13 +258,13 @@ with open(path) as file:        # which encoding?
 
 ```text
 # file: uv run python decode.py
-UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 125:
     character maps to <undefined>
 ```
 
-- **The codec.** "charmap": a one-byte table was decoding. Nobody chose it; it was the default.
-- **The byte.** `0x81` has no character in that table. In UTF-8 it is the second half of ف.
-- **The position.** Byte 131 of what was being decoded: where to look in the file.
+- **The codec.** "charmap": a one-byte table, the default.
+- **The byte.** `0x81`: in UTF-8, half of ف.
+- **The position.** Byte 125: where to look in the file.
 
 #### [day3#mojibake] The wrong one-byte table raises nothing and gives you the wrong text
 
@@ -276,7 +276,9 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
 | Windows-1256 | ط¹ط¯ط§ط¯ | no |
 | cp1252, errors replaced | Ø¹Ø¯Ø§Ø¯ | no |
 
-> **"It opened without an error" is not "it was decoded correctly".** Text like the second and third rows, in a report or a database, means a file was read with the wrong table somewhere upstream.
+> **"No error" is not "decoded correctly".** Text like rows 2 and 3 means a wrong table upstream.
+
+**Undo it:** `s.encode("cp1256").decode("utf-8")`: encode back with the wrong table, decode with the right one.
 
 #### [day3#never-ignore] errors="ignore" makes the error go away by deleting the customer's words
 
@@ -285,11 +287,11 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 131:
 | Line 12 of the branch file, decoded as UTF-8 with | The text of the ticket becomes |
 | --- | --- |
 | `errors="strict"` (the default) | a `UnicodeDecodeError`: you are told |
-| `errors="ignore"` | a few spaces, one stray letter and M-0365 |
+| `errors="ignore"` | spaces, a stray letter, M-0365 |
 | `errors="replace"` | rows of � marks and M-0365 |
 | the encoding it was written in (Windows-1256) | الفاتورة مرتفعة جدا هذا الشهر، أرجو مراجعة قراءة العداد M-0365 |
 
-> **Fail loudly, then report.** Decode strictly, catch the error per line, and list the lines that fail with the byte that stopped you. Then someone can decide.
+> **Fail loudly, then report.** Decode strictly and list each failing line with its byte.
 
 #### [day3#line-by-line-report] Decode each line by itself, so that one bad line cannot hide the rest
 
@@ -306,18 +308,18 @@ for line_no, raw in enumerate(
         failed.append(...)
 ```
 
-**113 + 7** lines decoded and lines reported: all 120 accounted for
+**113 + 7** decoded and reported: all 120 lines
 
-Lines 12, 22, 37, 55, 82, 84 and 94 fail, each at an Arabic letter written in Windows-1256.
+The 7 fail at Arabic letters written in Windows-1256.
 
 #### [day3#check-decode-choice] The export fails on a few lines. What do you do?
 
 *Checkpoint*
 
-**Question:** A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a `UnicodeDecodeError` at one byte. The customer care lead needs the queue in the morning.
+**Question:** A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a `UnicodeDecodeError`. The queue is needed by morning.
 
-- A. Add `errors="ignore"` so that the load finishes
-- B. Switch the whole file to Windows-1256, which never raises
+- A. Add `errors="ignore"` so the load finishes
+- B. Read the whole file as Windows-1256, which never raises
 - C. Refuse the file until the sender fixes it
 - D. Load the lines that decode; report the rest by line and byte
 
@@ -349,11 +351,11 @@ Open a ticket file that fails to decode, read it with the declared encoding and 
 
 *Bad input*
 
-- **Crash.** Line 37 is broken, so nobody gets the other 434. And tomorrow, line 52.
-- **Pass silently.** Skip it, or fill in a default. The report looks complete and is wrong by an unknown amount.
-- **Reject with a reason.** The run finishes, the good records are used, and each bad one is listed with where and why.
+- **Crash.** Line 37 is broken, so nobody gets the other 434.
+- **Pass silently.** Skip it or fill a default. The report is wrong by an unknown amount.
+- **Reject with a reason.** The good records are used; each bad one is listed with where and why.
 
-> **The rule of the house.** Accepted plus rejected equals the lines of the input. Always, and checked by the program itself.
+> **The rule of the house.** Accepted plus rejected equals the lines of the input, checked by the program.
 
 #### [day3#exceptions-travel] An exception travels up the call stack until some caller catches it
 
@@ -363,10 +365,10 @@ Open a ticket file that fails to decode, read it with the declared encoding and 
 2. **parse_row(row)** no handler: passes it on
 3. **load_readings(path)** has try and except: handles it, goes on
 
-- `raise` stops the function at once; nothing is returned
-- Each caller in turn either handles it or is stopped too
-- If nobody handles it, the program ends and prints the stack: the traceback
-- So the place that **detects** a problem need not be the place that **decides** what to do
+- `raise` stops the function at once
+- Each caller handles it or is stopped too
+- If nobody handles it, the program prints the traceback
+- The place that **detects** need not be the place that **decides**
 
 #### [day3#catch-specific] Catch the exception you expect, by name. A wide net catches your own mistakes too.
 
@@ -388,10 +390,10 @@ except ValueError:
     skipped += 1
 ```
 
-- Left: the misspelt `flaot` raises a `NameError` on every row. The net catches it, and the script reports that all 17,690 rows were "skipped"
-- Right: only "this text is not a number" is handled. Anything else still stops the run and shows you where
+- Left: `flaot` raises `NameError` on every row; all 17,690 are "skipped"
+- Right: only "not a number" is handled. Anything else stops the run
 
-> **A bare `except:` is the widest net of all.** The labs' checks refuse it.
+> **A bare `except:` is the widest net.** The labs refuse it.
 
 #### [day3#own-exception-with-reason] An exception of your own can carry what the handler needs: a code and a detail
 
@@ -409,9 +411,9 @@ raise Rejected("BAD_PRIORITY",
                f"priority is {value!r}")
 ```
 
-- A **reason code** for programs: it can be counted, grouped and tested
-- A **detail** for people: the actual value, so that someone can repair the line
-- The handler catches `Rejected` and nothing else: every other exception is a bug to see
+- A **reason code** for programs: counted, grouped, tested
+- A **detail** for people: the actual value
+- The handler catches only `Rejected`; anything else is a bug
 
 #### [day3#raise-early-guards] Day 1's guard clauses, with raise in place of return
 
@@ -428,9 +430,9 @@ except ValueError:
 return ticket
 ```
 
-- The function now returns **only** good tickets. A caller cannot forget to look at a reason
-- Let the library judge: `fromisoformat` knows that September has 30 days
-- Translate its `ValueError` into your own exception, with your own code
+- It returns **only** good tickets
+- Let the library judge: `fromisoformat` knows September has 30 days
+- Translate its `ValueError` into your own exception
 - The first guard that fires wins: one reason per line
 
 #### [day3#try-around-one-record] The try wraps one call for one line, and the loop goes on
@@ -449,10 +451,10 @@ for line_no, line in enumerate(file, start=1):
 ```
 
 - Inside the loop: one bad line costs one line
-- A `try` around the **whole loop** would end at the first rejection and lose every line after it
-- The line number is counted here, where it is known, and stored with the reason
+- Around the **whole loop**: the first rejection ends it
+- The line number is stored with the reason
 
-> **You wrote this shape an hour ago.** Decode each line, catch the decode error, collect the failure: the same loop with another exception.
+> **Session 2's decode loop has the same shape.**
 
 #### [day3#account-for-every-line] 435 lines in: 400 accepted, 35 rejected, 0 unaccounted for
 
@@ -472,15 +474,15 @@ for line_no, line in enumerate(file, start=1):
 assert len(accepted) + len(rejected) == lines
 ```
 
-- The program checks its own accounting on every run
+- The program checks its own accounting
 - The table tells the sender what to fix first
-- The log, `rejections.csv`, says which line and what was in it
+- `rejections.csv` gives each line and its content
 
 #### [day3#check-except-scope] The log says 435 rejected and 0 accepted. Why?
 
 *Checkpoint*
 
-**Question:** A colleague's intake finishes without a crash. Every line is in the rejection log with the reason `UNKNOWN`. The loop reads: `try: accepted.append(parse_tiket(line))`, then `except Exception: rejected.append((line_no, "UNKNOWN", ""))`.
+**Question:** Every line is rejected as `UNKNOWN`. The loop: `try: accepted.append(parse_tiket(line))`, then `except Exception: rejected.append((line_no, "UNKNOWN", ""))`.
 
 - A. Every line of the file is malformed
 - B. A typo raises NameError on every line; the wide except logs it
@@ -546,12 +548,11 @@ ValueError: could not convert string to float: 'N/A'
 
 *When it does not crash*
 
-- **Report A.** The same file, read twice in one job. Run 1: 17,561 accepted. Run 2: 0 accepted.
-- **Report B.** The report gives a median of 0.653 for meter M-0012. Sorted by hand, it is 0.696.
+- **Report A.** One file, read twice in one job. Run 1: 17,561 accepted. Run 2: 0.
+- **Report B.** Median 0.653 for M-0012. Sorted by hand: 0.696.
 
-- No traceback to read. You start from a **difference**: what you got against what must be true
-- So step 1 is to make that difference appear on demand, with one command
-- And somebody has to know what "must be true" is: here, the operator and the metering analyst
+- No traceback. You start from a **difference**: what you got against what must be true
+- Step 1 makes that difference appear with one command
 
 #### [day3#shrink-the-input] Shrink until the failing case fits in your head
 
@@ -561,26 +562,23 @@ ValueError: could not convert string to float: 'N/A'
 2. **Half of them** still fails? Halve again
 3. **2 rows, or 3 values** fails, and you can check it by hand
 
-- Shrink the **data** (fewer rows, one meter), the **steps** (one function, not the whole tool) and the **calls** (does it need two?)
-- Each cut either keeps the failure, so you continue, or loses it, and then you have learnt what matters
+- Shrink the **data**, the **steps** and the **calls**
+- A cut that loses the failure shows what matters
 - The smallest failing case is the regression test, almost written
 
 #### [day3#hypothesis-then-test] Say what you think is wrong before you touch the code, then try to prove yourself wrong
 
 *Steps 3 and 4*
 
-- **A hypothesis.** "I think the count is wrong because line 40 of report.py starts the total at 1." A file, a line, a reason.
-- **A test of it.** "If so, a file of one row gives 2." Run it. One row gives 1: the hypothesis is dead, in thirty seconds, with no code changed.
+- **A hypothesis.** "Line 40 of report.py starts the total at 1." A file, a line, a reason.
+- **A test of it.** "Then one row gives 2." It gives 1: the hypothesis is dead, no code changed.
 
 ```python
 # file: looking inside
-print("start:", len(seen))   # the quick look
-
-breakpoint()                 # or stop here, then:
-# p name    print a name
-# n         next line
-# s         step into a call
-# c         continue      q   quit
+print("start:", len(seen))   # quick look
+breakpoint()                 # or stop here:
+# p name  print   n  next line
+# s  step into    c  continue
 ```
 
 #### [day3#regression-test] A regression test fails on the defect and passes on the fix. Then it stays.
@@ -594,32 +592,29 @@ def test_total_of_one_row():
     assert total(rows) == 0.5
 ```
 
-- Write it from the shrunk case, **before** or right after the fix
-- See it fail on the old code. A test you never saw fail may be testing nothing
-- See it pass on the new code
-- Keep it: it runs with every later change, for as long as the code lives
+- Write it from the shrunk case
+- See it fail on the old code: a test never seen failing may test nothing
+- See it pass on the new code, then keep it
 
-> **The lab's check does step 2 of that list for you.** It puts each defect back into a copy of the package and expects your test to fail there.
+> **The lab's check** puts each defect back and expects your test to fail.
 
 #### [day3#why-ai-off-here] The first attempt at a debugging lab is yours alone
 
 *How we work*
 
-- An assistant will often find a seeded defect in seconds. Then the lab has taught you to ask
-- The skill is the six steps: you need them for the defect no assistant has seen
-- The supervised check has one debugging task, in a locked editor
+- An assistant finds a seeded defect in seconds; then you only learnt to ask
+- You need the six steps for the defect no assistant has seen
+- The supervised check has one debugging task
 
-- **After the attempt.** Still stuck? Tomorrow's last lab uses the course tutor for hints, which you turn into your own explanation.
-
-> **The evidence comes tomorrow.** Day 4 looks at what a controlled study found when people learnt with and without an assistant.
+- **After the attempt.** Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.
 
 #### [day3#check-debug-next-step] What is the next step?
 
 *Checkpoint*
 
-**Question:** The district report shows Al-Rabwa with twice the readings it should have. You can make it happen every time with one command on the month file. You have not opened the code yet.
+**Question:** The report shows district D-05 with twice its readings. One command reproduces it every time. You have not opened the code yet.
 
-- A. Find the smallest input that still doubles: one district, a handful of rows
+- A. Find the smallest input that still doubles: a handful of rows
 - B. Read the whole package from the top until something looks wrong
 - C. Divide the count of that district by two in the report
 - D. Write a regression test on the whole month file
@@ -642,12 +637,12 @@ With AI off, find and fix two seeded defects and write a regression test for eac
 
 *Day 3 · wrap-up*
 
-- **Name the encoding.** Bytes become text through a table you choose. Decode strictly, report what fails, never ignore.
-- **Every line is accounted for.** Reject with a code and a detail; catch only what you expect; accepted plus rejected equals the input.
-- **Six steps.** Reproduce, shrink, hypothesis, test, fix, regression check. The test is what makes the fix last.
+- **Name the encoding.** Decode strictly, report what fails, never ignore.
+- **Every line is accounted for.** Reject with a code and a detail; catch only what you expect.
+- **Six steps.** Reproduce, shrink, hypothesis, test, fix, regression check.
 
 #### [day3#next] Day 4: From notebook to tool
 
 *Next*
 
-Tomorrow the metering analyst's notebook becomes a command that anyone can rerun, with tests around its one rule. Lab 4.1 opens a notebook: have JupyterLab or an editor that opens notebooks ready.
+Tomorrow the analyst's notebook becomes a command anyone can rerun. Have a tool that opens notebooks ready.

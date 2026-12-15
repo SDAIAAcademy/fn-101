@@ -9,8 +9,8 @@ M-0001. A test is a function whose name starts with test_ and that asserts what 
 
 from pathlib import Path
 
-from miqyas.anomalies import median  # noqa: F401
-from miqyas.readings import load_readings  # noqa: F401
+from readcheck.anomalies import median  # noqa: F401
+from readcheck.readings import load_readings  # noqa: F401
 
 TINY = Path("data/tiny.csv")
 

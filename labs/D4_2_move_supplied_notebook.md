@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "4.2"
 language: "en"
 view: "trainee"
@@ -20,7 +20,7 @@ Turn the repaired notebook into a tool that whoever is on duty can run with one 
 
 ## What you need
 
-- The folder `4.2` of the workspace: the repaired `analysis.ipynb`, the package `miqyas/` with `readings.py`, `anomalies.py`, `report.py` and a skeleton `cli.py`, and the data
+- The folder `4.2` of the workspace: the repaired `analysis.ipynb`, the package `readcheck/` with `readings.py`, `anomalies.py`, `report.py` and a skeleton `cli.py`, and the data
 - AI policy: tutor. Ask for hints about argparse or logging; the lines of `main` are yours
 
 ### Match the notebook's cells to the package's functions 4 min
@@ -29,11 +29,11 @@ Open the notebook beside the three modules. For each code cell, find the functio
 
 ### Add the three arguments and the entry point 6 min
 
-In `miqyas/cli.py`, `build_parser` has one argument. Add `--meters` and `--out`, both paths and both required, and `--factor`, a float with 3.0 as its default. Then create `miqyas/__main__.py`, the file Python runs for `python -m miqyas`:
+In `readcheck/cli.py`, `build_parser` has one argument. Add `--meters` and `--out`, both paths and both required, and `--factor`, a float with 3.0 as its default. Then create `readcheck/__main__.py`, the file Python runs for `python -m readcheck`:
 
 ```python
-# file: miqyas/__main__.py
-from miqyas.cli import main
+# file: readcheck/__main__.py
+from readcheck.cli import main
 
 raise SystemExit(main())
 ```
@@ -41,7 +41,7 @@ raise SystemExit(main())
 ```bash
 # file: terminal
 cd ../4.2
-uv run python -m miqyas report --help
+uv run python -m readcheck report --help
 ```
 
 The help text should list four arguments and `-v`. You wrote none of that text: argparse built it from your calls.
@@ -52,7 +52,7 @@ Follow the comments of step 2 in `main`. If an input file is missing, log an err
 
 ```bash
 # file: terminal
-uv run python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md -v
+uv run python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md -v
 ```
 
 Read `out/report.md`: 17,561 accepted, 129 rejected, 18 anomalies, the numbers of the notebook.
@@ -61,10 +61,10 @@ Read `out/report.md`: 17,561 accepted, 129 rejected, 18 anomalies, the numbers o
 
 ```bash
 # file: terminal
-uv run python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/second.md
+uv run python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/second.md
 uv run python -c "from pathlib import Path; print(Path('out/report.md').read_bytes() == Path('out/second.md').read_bytes())"
-uv run python -m miqyas report --readings data/missing.csv --meters data/meters.csv --out out/none.md
-uv run mypy --strict miqyas
+uv run python -m readcheck report --readings data/missing.csv --meters data/meters.csv --out out/none.md
+uv run mypy --strict readcheck
 uv run ../lab.py check 4.2
 ```
 
@@ -76,6 +76,6 @@ Add an optional argument `--rejections` that writes every rejected row to a CSV 
 
 ## Check yourself
 
-1. What does `import miqyas.cli` run, and what does `python -m miqyas` run in addition?
+1. What does `import readcheck.cli` run, and what does `python -m readcheck` run in addition?
 2. Why does the report hold no date and no time of the run?
 3. A scheduled job runs the tool every month. What does the job read to know whether it worked?

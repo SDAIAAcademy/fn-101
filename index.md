@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-101/index.html"
@@ -23,7 +23,7 @@ Participants write Python the way data and AI work needs it: small typed functio
 
 ## The case study
 
-**Manahil Water Services.** Manahil Water Services is a fictional regional water utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into Miqyas, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine.
+**A regional water utility.** A fictional utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into readcheck, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine.
 
 ## The course
 
@@ -87,7 +87,7 @@ Slides: https://sdaiaacademy.github.io/fn-101/slides/day3.md
   - Mask personal data before anything is written, printed or logged
   - [Lab 3.1: Write a district summary with phones masked (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D3_1_load_readings_tickets.html)
 - **Session 2: Text, bytes and encodings**
-  - Explain the difference between bytes and text, and what an encoding does
+  - Explain the difference between bytes and text, what an encoding does, and how to undo text decoded with the wrong table
   - Read a UnicodeDecodeError: the codec, the byte and the position
   - Decode a file line by line and report the lines that fail instead of ignoring them
   - [Lab 3.2: Decode a ticket file that fails (25 min)](https://sdaiaacademy.github.io/fn-101/labs/D3_2_open_ticket_file.html)
@@ -165,6 +165,7 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 ## Prerequisites
 
+- Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path
 - Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops
 
 ## Sources
@@ -215,4 +216,4 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 SDAIA Academy · Data & AI Foundations Track · Python for Data and AI Work
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-10 · commit 1e826c1
+Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 4635179

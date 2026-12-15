@@ -4,7 +4,7 @@
 same number of anomalies, and that number is the total at the bottom. Six districts cannot
 all have every anomaly."
 
-    uv run python -m miqyas report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
+    uv run python -m readcheck report --readings data/readings_2026_09.csv --meters data/meters.csv --out out/report.md
 
 Then read the Districts table in `out/report.md`.
 

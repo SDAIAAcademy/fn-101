@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from miqyas.anomalies import median
-from miqyas.readings import load_readings
+from readcheck.anomalies import median
+from readcheck.readings import load_readings
 
 TINY = Path("data/tiny.csv")
 

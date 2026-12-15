@@ -1,4 +1,4 @@
-"""The synthetic data of Manahil Water Services, a fictional regional water utility.
+"""The synthetic data of the case organisation, a fictional regional water utility.
 
 Standard library only. Every number comes from one small generator with a fixed seed, written
 here so that the files are the same bytes on every machine and every Python version. No real
@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-DISTRICTS = ["Al-Rabwa", "Al-Yasmin", "Al-Faisaliyah", "Al-Naseem", "Al-Murooj", "Al-Khuzama"]
+DISTRICTS = ["D-05", "D-06", "D-01", "D-04", "D-03", "D-02"]  # coded labels; this order keeps the seeded draws
 DAYS = [f"2026-09-{d:02d}" for d in range(1, 31)]
 PRIORITIES = ["urgent", "high", "normal", "low"]
 MAX_DAILY_M3 = 200.0

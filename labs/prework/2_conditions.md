@@ -28,9 +28,9 @@ else:
 **3.**
 
 ```python
-district = "Al-Rabwa"
-print(district == "al-rabwa")
-print(district != "Al-Naseem")
+district = "D-05"
+print(district == "d-05")
+print(district != "D-04")
 ```
 
 **4.**

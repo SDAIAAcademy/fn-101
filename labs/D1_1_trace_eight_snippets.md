@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.1.0"
+version: "2027.2.0"
 lab: "1.1"
 language: "en"
 view: "trainee"
@@ -32,12 +32,12 @@ From the course folder, build the workspace once. It appears beside the course f
 ```bash
 # file: terminal
 uv run labs/kit/setup.py
-cd ../manahil-labs
+cd ../water-labs
 uv run lab.py list
 cd 1.1
 ```
 
-Open the folder `manahil-labs` in your editor. Read `snippets/s1.py` to `s8.py`; do not run them.
+Open the folder `water-labs` in your editor. Read `snippets/s1.py` to `s8.py`; do not run them.
 
 ### Predict the output of all eight on paper 10 min
 

@@ -164,9 +164,9 @@ def fails_on(folder: Path, test_file: str, defects: list[str]) -> bool:
 
 
 MONTH = ("from pathlib import Path\n"
-         "from miqyas.readings import load_meters, load_readings\n"
-         "from miqyas.anomalies import find_anomalies\n"
-         "from miqyas.report import anomalies_by_district\n"
+         "from readcheck.readings import load_meters, load_readings\n"
+         "from readcheck.anomalies import find_anomalies\n"
+         "from readcheck.report import anomalies_by_district\n"
          "meters = load_meters(Path('data/meters.csv'))\n"
          "a1, r1 = load_readings(Path('data/readings_2026_09.csv'), set(meters))\n"
          "a2, r2 = load_readings(Path('data/readings_2026_09.csv'), set(meters))\n"
@@ -197,7 +197,7 @@ def check_3_4(folder: Path, r: C.Report) -> None:
         r.need(numbers[0] == numbers[1] == 17561, "two runs over the month both accept 17561 rows",
                f"two runs accept {numbers[0]} and {numbers[1]} rows; both should be 17561")
         r.need(numbers[2] == 18, "the month has 18 anomalies", f"the month has {numbers[2]} anomalies; expected 18")
-    C.typed(r, folder, "miqyas")
+    C.typed(r, folder, "readcheck")
 
 
 C.CHECKS.update({"3.1": check_3_1, "3.2": check_3_2, "3.3": check_3_3, "3.4": check_3_4})

@@ -35,7 +35,7 @@ RUNS: dict[str, list[list[str]]] = {
     "3.1": [["python", "summary.py"]],
     "3.2": [["python", "decode.py"]],
     "3.3": [["python", "intake.py"]],
-    "4.2": [["python", "-m", "miqyas", "report", "--readings", "data/readings_2026_09.csv",
+    "4.2": [["python", "-m", "readcheck", "report", "--readings", "data/readings_2026_09.csv",
              "--meters", "data/meters.csv", "--out", "out/report.md"]],
     "4.4": [["python", "../tutor.py", "--recorded"], ["python", "../tutor.py", "--recorded"]],
 }

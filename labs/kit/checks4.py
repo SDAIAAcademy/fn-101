@@ -77,7 +77,7 @@ def check_4_1(folder: Path, r: C.Report) -> None:
 
 
 HOMES = {1: "notebook", 2: "script", 3: "module", 4: "notebook"}
-COMMAND = ["-m", "miqyas", "report", "--readings", "data/readings_2026_09.csv", "--meters", "data/meters.csv"]
+COMMAND = ["-m", "readcheck", "report", "--readings", "data/readings_2026_09.csv", "--meters", "data/meters.csv"]
 
 
 def reference_report(lab: str) -> bytes:
@@ -92,11 +92,11 @@ def reference_report(lab: str) -> bytes:
 
 def check_4_2(folder: Path, r: C.Report) -> None:
     for name in ("cli.py", "__main__.py"):
-        r.need((folder / "miqyas" / name).is_file(), f"miqyas/{name} is there")
-    status, output = C.py(folder, "-m", "miqyas", "report", "--help")
+        r.need((folder / "readcheck" / name).is_file(), f"readcheck/{name} is there")
+    status, output = C.py(folder, "-m", "readcheck", "report", "--help")
     r.need(status == 0 and all(flag in output for flag in ("--readings", "--meters", "--out", "--factor")),
            "the tool describes its four arguments with --help",
-           f"python -m miqyas report --help does not list --readings, --meters, --out and --factor: {C.last(output)}")
+           f"python -m readcheck report --help does not list --readings, --meters, --out and --factor: {C.last(output)}")
     with tempfile.TemporaryDirectory() as tmp:
         first, second, strict = (Path(tmp) / name for name in ("a.md", "b.md", "strict.md"))
         status, output = C.py(folder, *COMMAND, "--out", str(first))
@@ -114,7 +114,7 @@ def check_4_2(folder: Path, r: C.Report) -> None:
         C.py(folder, *COMMAND, "--out", str(strict), "--factor", "2")
         r.need("times the meter's median): 27" in C.text_of(strict), "--factor 2 gives 27 anomalies",
                "--factor 2 does not give 27 anomalies: is args.factor passed on?")
-        status, output = C.py(folder, "-m", "miqyas", "report", "--readings", "data/no_such_file.csv",
+        status, output = C.py(folder, "-m", "readcheck", "report", "--readings", "data/no_such_file.csv",
                               "--meters", "data/meters.csv", "--out", str(Path(tmp) / "none.md"))
         r.need(status == 2 and "Traceback" not in output and output,
                "a missing input ends with exit code 2 and one line, not a traceback",
@@ -122,10 +122,10 @@ def check_4_2(folder: Path, r: C.Report) -> None:
         status, output = C.py(folder, *COMMAND, "--out", str(first), "-v")
         r.need(output.count("INFO") >= 3, "with -v the steps are logged",
                "with -v fewer than three INFO lines are logged: log.info what each step did")
-    source = "".join(C.text_of(p) for p in sorted((folder / "miqyas").glob("*.py")))
+    source = "".join(C.text_of(p) for p in sorted((folder / "readcheck").glob("*.py")))
     r.need(not re.search(r"^\s*print\(", source, re.M), "the package logs and returns; it does not print",
            "the package still calls print(): use log.info for messages")
-    C.typed(r, folder, "miqyas")
+    C.typed(r, folder, "readcheck")
 
 
 def check_4_3(folder: Path, r: C.Report) -> None:
@@ -181,7 +181,7 @@ def check_4_4(folder: Path, r: C.Report) -> None:
         assert isinstance(expected, list)
         r.need(numbers[3] == expected[3], "each district shows its own anomalies: " + json.dumps(expected[3]),
                f"the districts show {json.dumps(numbers[3])}; expected {json.dumps(expected[3])}")
-    C.typed(r, folder, "miqyas")
+    C.typed(r, folder, "readcheck")
 
 
 C.CHECKS.update({"4.1": check_4_1, "4.2": check_4_2, "4.3": check_4_3, "4.4": check_4_4})

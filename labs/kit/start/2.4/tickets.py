@@ -2,7 +2,7 @@
 
 A line of data/tickets.jsonl is one ticket, for example:
 
-    {"ticket_id": "T-20001", "opened": "2026-09-14", "district": "Al-Rabwa",
+    {"ticket_id": "T-20001", "opened": "2026-09-14", "district": "D-05",
      "meter_id": "M-0311", "priority": "normal", "channel": "app", "status": "open",
      "phone": "...", "national_id": "...", "text": "..."}
 

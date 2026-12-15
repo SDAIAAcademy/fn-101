@@ -1,9 +1,9 @@
 # Notebook, script or module?
 
-Four tasks from the analysts of Manahil. For each, write one word (notebook, script or module)
+Four tasks from the analysts of the water utility. For each, write one word (notebook, script or module)
 after the number, then "because" and one line of reason.
 
-Task 1. The customer care lead asks, once: "Did the tickets about low pressure in Al-Rabwa go up after the
+Task 1. The customer care lead asks, once: "Did the tickets about low pressure in district D-05 go up after the
 pipe work in week two?" Nobody knows yet which columns matter or what the answer looks like.
 
 Task 2. On the first working day of every month, whoever is on duty must turn the new

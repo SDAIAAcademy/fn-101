@@ -5,7 +5,7 @@ review. It is tracked: your trainer records that the three parts below were hand
 
 ## The task
 
-Add one rule to Miqyas, the tool of the labs. Work in a copy of your lab folder `4.4` (the
+Add one rule to `readcheck`, the tool of the labs. Work in a copy of your lab folder `4.4` (the
 package with the three defects fixed), under version control if you have it.
 
 **The rule.** A reading dated after the last day of the month the file is for is rejected with
@@ -17,7 +17,7 @@ The September file has no such row, so your tests need rows you write yourself.
 
 ## What to hand in
 
-1. **The change**: the rule in `miqyas/readings.py`, the argument in `miqyas/cli.py`, type
+1. **The change**: the rule in `readcheck/readings.py`, the argument in `readcheck/cli.py`, type
    hints that the strict checker accepts.
 2. **Tests**: at least four, in a file `test_future_date.py`: the last day of the month
    (accepted), the first day of the next month (rejected, with the reason), a call without
@@ -37,6 +37,6 @@ which here is the answer to your reviewer's question.
 ## For the trainer
 
 Evidence to record per participant: the diff, the output of `uv run pytest` and of
-`uv run mypy --strict miqyas`, and `REVIEW.md` with both parts. A reference outline, not a
+`uv run mypy --strict readcheck`, and `REVIEW.md` with both parts. A reference outline, not a
 reference solution, is in `labs/solutions/answer_key.md`: where the rule goes in the order,
 and the four tests' cases.

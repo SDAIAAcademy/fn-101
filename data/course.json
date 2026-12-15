@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.2",
+  "engine": "1.0.3",
   "build": {
-    "at": "2026-12-10T09:38:20Z",
-    "version": "2027.1.0",
-    "commit": "1e826c1"
+    "at": "2026-12-15T05:37:56Z",
+    "version": "2027.2.0",
+    "commit": "4635179"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-101",
     "code": "FN-101",
-    "version": "2027.1.0",
+    "version": "2027.2.0",
     "title": "Python for Data and AI Work",
     "tagline": "Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns",
     "description": "Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.",
@@ -28,6 +28,7 @@
     },
     "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
     "prerequisites": [
+      "Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path",
       "Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops"
     ],
     "url": "https://sdaiaacademy.github.io/fn-101/",
@@ -84,8 +85,8 @@
       }
     ],
     "case_study": {
-      "name": "Manahil Water Services",
-      "summary": "Manahil Water Services is a fictional regional water utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into Miqyas, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine."
+      "name": "A regional water utility",
+      "summary": "A fictional utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into readcheck, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine."
     },
     "days": [
       {
@@ -514,7 +515,7 @@
             "title": "Text, bytes and encodings",
             "summary": "Text is bytes plus an encoding: UTF-8, the default that open uses, decoding errors, and why ignoring them is not a repair",
             "outcomes": [
-              "Explain the difference between bytes and text, and what an encoding does",
+              "Explain the difference between bytes and text, what an encoding does, and how to undo text decoded with the wrong table",
               "Read a UnicodeDecodeError: the codec, the byte and the position",
               "Decode a file line by line and report the lines that fail instead of ignoring them"
             ],

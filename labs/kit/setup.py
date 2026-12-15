@@ -4,7 +4,7 @@
 # ///
 """Build the lab workspace of the course, beside the course folder.
 
-    uv run labs/kit/setup.py                 # writes ../manahil-labs with all sixteen labs
+    uv run labs/kit/setup.py                 # writes ../water-labs with all sixteen labs
     uv run labs/kit/setup.py --to <folder>   # somewhere else
     uv run labs/kit/setup.py --force         # replace the kit of an existing workspace
 
@@ -27,7 +27,7 @@ import labtool  # noqa: E402
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build the lab workspace.")
-    parser.add_argument("--to", type=Path, default=KIT.parents[2] / "manahil-labs")
+    parser.add_argument("--to", type=Path, default=KIT.parents[2] / "water-labs")
     parser.add_argument("--force", action="store_true", help="replace the workspace's copy of the kit")
     parser.add_argument("--only", help="build one lab, for example 2.1")
     args = parser.parse_args()

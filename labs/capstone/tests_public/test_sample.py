@@ -59,7 +59,7 @@ def test_rejections_carry_one_of_the_eight_reasons():
 def test_the_summary_has_the_six_districts_and_the_overdue_list():
     summary = json.loads(outputs()["summary.json"])
     assert len(summary["districts"]) == 6
-    assert set(summary["districts"]["Al-Rabwa"]) == {"orders", "open", "closed", "hours", "median_days_to_close"}
+    assert set(summary["districts"]["D-05"]) == {"orders", "open", "closed", "hours", "median_days_to_close"}
     assert sum(d["orders"] for d in summary["districts"].values()) == summary["accepted"]
     assert summary["overdue"] == sorted(summary["overdue"])
 

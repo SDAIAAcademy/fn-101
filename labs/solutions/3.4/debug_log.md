@@ -11,7 +11,7 @@ The reference log. The numbers are from the reference run.
 The two good rows of `data/tiny.csv`, loaded twice in one process: the first call accepts 2, the second accepts 0 and rejects both as DUPLICATE. One call alone never shows it.
 
 ### Hypothesis
-I think the set of seen (meter, day) pairs survives from the first call to the second, because `seen` is a default argument, `set()`, in the signature of `load_readings` in `miqyas/readings.py`, and a default is created once.
+I think the set of seen (meter, day) pairs survives from the first call to the second, because `seen` is a default argument, `set()`, in the signature of `load_readings` in `readcheck/readings.py`, and a default is created once.
 
 ### Test
 Printed `len(seen)` on the first line of the function: 0 on the first call, 2 on the second, although the caller passed nothing. Passing `seen=set()` by hand makes the second call accept 2.
@@ -31,7 +31,7 @@ The report of September lists M-0012 on 2026-09-26 with a median of 0.653. Sorte
 `median([3.0, 1.0, 2.0])` returns 1.0. The middle value of 1, 2, 3 is 2.0. No file is needed.
 
 ### Hypothesis
-I think `median` in `miqyas/anomalies.py` takes the middle position of the list as it arrives, without sorting it, because the name `ordered` is bound to `values` itself.
+I think `median` in `readcheck/anomalies.py` takes the middle position of the list as it arrives, without sorting it, because the name `ordered` is bound to `values` itself.
 
 ### Test
 `median([1.0, 2.0, 3.0])` returns 2.0 and `median([3.0, 1.0, 2.0])` returns 1.0: the answer depends on the order, which a median must not.

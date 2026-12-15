@@ -1,4 +1,4 @@
-# Work orders: a report tool for Manahil's maintenance planning
+# Work orders: a report tool for the water utility's maintenance planning
 
 One paragraph: what the tool does, for whom, and from which files.
 

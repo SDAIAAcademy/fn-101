@@ -6,13 +6,13 @@
     "code": "FN-101",
     "title": "Python for Data and AI Work",
     "lang": "en",
-    "version": "2027.1.0"
+    "version": "2027.2.0"
   },
   "questions": [
     {
       "id": "check-shared-list-q1",
       "type": "single",
-      "prompt": "The metering analyst keeps yesterday's readings before cleaning today's: before = rows, then rows.remove(-1.0), then rows = rows + [0.5]. The list started as [0.7, -1.0]. What is before now?",
+      "prompt": "rows starts as [0.7, -1.0]. Then: before = rows, rows.remove(-1.0), rows = rows + [0.5]. What is before now?",
       "options": [
         "[0.7, -1.0]",
         "[0.7]",
@@ -22,7 +22,7 @@
       "correct": [
         1
       ],
-      "explanation": "remove mutates the one shared list, so before loses the value too. rows + [0.5] makes a new list and ties only rows to it.",
+      "explanation": "remove mutates the shared list. rows + [0.5] makes a new list for rows only.",
       "misconceptions": [
         "Treats assignment as a copy: before and rows were one list when remove ran",
         "",
@@ -42,12 +42,12 @@
     {
       "id": "check-function-contract-q1",
       "type": "single",
-      "prompt": "The junior analyst needs a function that counts the rows of a month with an empty consumption cell. Four colleagues propose one each. Which can be checked by a single assert, with no file on disk?",
+      "prompt": "A function counts the rows with an empty consumption cell. Which version can one assert check, with no file on disk?",
       "options": [
-        "count_missing() opens the month's file and returns the count",
+        "count_missing() opens the file and returns the count",
         "count_missing(rows) prints the count",
         "count_missing(rows) returns the count",
-        "count_missing(rows) stores the count in a global named missing"
+        "count_missing(rows) stores the count in a global"
       ],
       "correct": [
         2
@@ -72,17 +72,17 @@
     {
       "id": "check-optional-return-q1",
       "type": "single",
-      "prompt": "highest(lines) is annotated -> float | None. A colleague writes peak = highest(lines) * 1.1 and the checker reports that None does not support *.",
+      "prompt": "highest(lines) returns float | None. On peak = highest(lines) * 1.1 the checker says None has no *.",
       "options": [
-        "Keep the result in a name, test it is None first, then multiply",
-        "Add # type: ignore to the line, since the files are never empty in practice",
+        "Keep the result in a name, test is None, then multiply",
+        "Add # type: ignore, since files are never empty",
         "Change the hint of highest to -> float",
         "Write if not highest(lines) and return early"
       ],
       "correct": [
         0
       ],
-      "explanation": "The hint says a missing value is possible. Only the caller knows what to do then, and the checker makes sure the question is answered.",
+      "explanation": "A value may be missing; only the caller knows what to do then.",
       "misconceptions": [
         "",
         "Silences the report and keeps the crash: an empty file still multiplies None at run time",
@@ -102,17 +102,17 @@
     {
       "id": "check-parsons-order-q1",
       "type": "single",
-      "prompt": "A function counts the good rows. Placed so far: count = 0, the for line, the if line, count += 1. Left: return count. A test shows it returns 1 for 30 good rows.",
+      "prompt": "Placed: count = 0, the for line, the if line, count += 1. Left: return count. A test gets 1 for 30 good rows.",
       "options": [
-        "Directly under count = 0, before the loop",
-        "Under count += 1, at the same depth",
-        "Under the if line, at the depth of the if",
-        "After the loop, at the depth of the for line"
+        "Before the loop",
+        "Under count += 1, same depth",
+        "Under the if line, same depth",
+        "After the loop, at the depth of for"
       ],
       "correct": [
         3
       ],
-      "explanation": "A result that depends on every row is returned once, after the loop. A return of 1 for 30 good rows says the return sits inside the loop.",
+      "explanation": "A result that needs every row is returned after the loop.",
       "misconceptions": [
         "Puts the result before the work: count is still 0 here and the loop below never runs",
         "Returns from inside the branch: the function ends at the first good row, which is the reported 1",
@@ -142,7 +142,7 @@
       "correct": [
         1
       ],
-      "explanation": "sort() mutates the caller's list; the slice makes a new one. A function that returns a result and also changes its argument surprises every caller.",
+      "explanation": "sort() mutates the caller's list; the slice makes a new one.",
       "misconceptions": [
         "Believes a call copies its argument: the parameter and month name one list",
         "",
@@ -161,9 +161,9 @@
     {
       "id": "check-index-outside-loop-q1",
       "type": "single",
-      "prompt": "A colleague replaces the nested loop. Inside for reading in readings: the first line is now district_of = {m[\"meter_id\"]: m[\"district\"] for m in meters}, then a lookup. The counts are right; 100,000 rows still take seconds.",
+      "prompt": "Inside for reading in readings: the first line is now district_of = {m[\"meter_id\"]: m[\"district\"] for m in meters}, then a lookup. Counts are right; 100,000 rows take seconds.",
       "options": [
-        "The index is rebuilt for every reading, which walks all the meters each time",
+        "The index is rebuilt for every reading, walking all the meters",
         "Dictionary lookups are slow when the dictionary has 600 keys",
         "Comprehensions are slower than loops",
         "100,000 rows are too many for a Python loop"
@@ -171,7 +171,7 @@
       "correct": [
         0
       ],
-      "explanation": "Building the index walks 600 meters. Inside the loop that happens 100,000 times: the loop inside a loop is back, hidden in one line. Build it once, before the loop.",
+      "explanation": "Building the index walks 600 meters, and that now happens 100,000 times. The nested loop is back, hidden in one line. Build the index once, before the loop.",
       "misconceptions": [
         "",
         "Blames the fast part: a lookup costs the same whatever the size of the dictionary",
@@ -191,7 +191,7 @@
     {
       "id": "check-set-difference-q1",
       "type": "single",
-      "prompt": "The customer care lead has the set ticketed (meter ids named in open tickets) and the metering analyst the set flagged (meter ids with an anomaly). They want the meters that have an anomaly and no open ticket, to call those customers first.",
+      "prompt": "ticketed holds meter ids in open tickets; flagged holds meter ids with an anomaly. Care wants to call first the meters with an anomaly and no open ticket. Which expression finds them?",
       "options": [
         "ticketed & flagged",
         "ticketed - flagged",
@@ -201,7 +201,7 @@
       "correct": [
         3
       ],
-      "explanation": "Start from what you want to keep (flagged) and take away what disqualifies (ticketed). Difference is not symmetric: the order says which side survives.",
+      "explanation": "Start from what you keep (flagged), take away what disqualifies (ticketed). The order says which side survives.",
       "misconceptions": [
         "Takes the shared part: these meters have an anomaly and a ticket already",
         "Subtracts the wrong way round: these have a ticket and no anomaly",
@@ -221,12 +221,12 @@
     {
       "id": "check-generator-twice-q1",
       "type": "single",
-      "prompt": "A script does values = read_values(path), then highest = max(values), then total = sum(values), and prints both. The file holds 100,000 good readings.",
+      "prompt": "values = read_values(path), then highest = max(values), then total = sum(values). The file holds 100,000 good readings.",
       "options": [
         "The right highest value and the right total",
         "The right highest value, then an error on the second line",
         "The right highest value and a total of 0",
-        "A highest value of 0 and the right total"
+        "A highest of 0 and the right total"
       ],
       "correct": [
         2
@@ -251,7 +251,7 @@
     {
       "id": "check-sort-key-q1",
       "type": "single",
-      "prompt": "Customer care works the most urgent tickets first and, within a priority, the oldest first. RANK gives urgent 0 and low 3. Which call is right?",
+      "prompt": "Most urgent first; within a priority, oldest first. RANK gives urgent 0 and low 3. Which call is right?",
       "options": [
         "sorted(waiting, key=lambda t: (t.priority, t.opened))",
         "sorted(waiting, key=lambda t: (RANK[t.priority], t.opened))",
@@ -261,7 +261,7 @@
       "correct": [
         1
       ],
-      "explanation": "The tuple is compared item by item: rank decides, and the date decides only between tickets of the same rank. Smaller comes first, so 0 and the earliest date lead.",
+      "explanation": "Tuples compare item by item: rank decides, and the date decides only within one rank. Smaller comes first, so 0 and the earliest date lead.",
       "misconceptions": [
         "Sorts by the text of the priority: alphabetical order puts high before urgent",
         "",
@@ -281,7 +281,7 @@
     {
       "id": "review-day2-q1",
       "type": "single",
-      "prompt": "For each of 17,690 rows you must decide whether its meter id is one of the 600 registered ids. Which choice keeps the whole job to one pass with one step per row?",
+      "prompt": "For each of 17,690 rows, is its meter id one of the 600 registered ids? Which choice needs one step per row?",
       "options": [
         "A list of the registered ids, tested with in",
         "A sorted list of the registered ids, tested with in",
@@ -291,7 +291,7 @@
       "correct": [
         2
       ],
-      "explanation": "A set answers membership in one step whatever its size. This is the known argument of every validation function this week.",
+      "explanation": "A set answers membership in one step, whatever its size.",
       "misconceptions": [
         "Searches up to 600 ids for every row: the loop inside a loop of yesterday's timing",
         "Sorting makes the list tidy, and in on a list still walks it item by item",
@@ -310,17 +310,17 @@
     {
       "id": "check-mask-where-q1",
       "type": "single",
-      "prompt": "A script loads tickets, logs each ticket it processes \"for debugging\", builds a summary and writes it to a file. The phone numbers must not leave the program. Where is masking applied?",
+      "prompt": "A script loads tickets, logs each one \"for debugging\" and writes a summary file. Phone numbers must not leave the program. Where does masking go?",
       "options": [
         "In the function that writes the summary file",
         "Where each ticket line is first turned into a record",
-        "In a second script that cleans the summary file afterwards",
+        "In a second script that cleans the file afterwards",
         "Nowhere, if the file is only sent to colleagues"
       ],
       "correct": [
         1
       ],
-      "explanation": "Everything downstream, the log included, can only leak what it was given. Mask or drop at the door, and no later line can get it wrong.",
+      "explanation": "Everything downstream, the log too, can only leak what it was given.",
       "misconceptions": [
         "Protects one output and forgets the other: the log line has already carried the number out",
         "",
@@ -340,17 +340,17 @@
     {
       "id": "check-decode-choice-q1",
       "type": "single",
-      "prompt": "A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a UnicodeDecodeError at one byte. The customer care lead needs the queue in the morning.",
+      "prompt": "A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a UnicodeDecodeError. The queue is needed by morning.",
       "options": [
-        "Add errors=\"ignore\" so that the load finishes",
-        "Switch the whole file to Windows-1256, which never raises",
+        "Add errors=\"ignore\" so the load finishes",
+        "Read the whole file as Windows-1256, which never raises",
         "Refuse the file until the sender fixes it",
         "Load the lines that decode; report the rest by line and byte"
       ],
       "correct": [
         3
       ],
-      "explanation": "The good lines are good. The bad ones are few, and a report that says which and where lets someone repair them at the source. Nothing is lost and nothing is invented.",
+      "explanation": "The good lines are good. A report of the few bad ones lets the source repair them. Nothing is lost or invented.",
       "misconceptions": [
         "Trades a loud failure for a silent one: the tickets load with parts of their text deleted and nobody is told",
         "Guesses a table that raises nothing: the 50,000 good tickets would load as unreadable text",
@@ -370,7 +370,7 @@
     {
       "id": "check-except-scope-q1",
       "type": "single",
-      "prompt": "A colleague's intake finishes without a crash. Every line is in the rejection log with the reason UNKNOWN. The loop reads: try: accepted.append(parse_tiket(line)), then except Exception: rejected.append((line_no, \"UNKNOWN\", \"\")).",
+      "prompt": "Every line is rejected as UNKNOWN. The loop: try: accepted.append(parse_tiket(line)), then except Exception: rejected.append((line_no, \"UNKNOWN\", \"\")).",
       "options": [
         "Every line of the file is malformed",
         "A typo raises NameError on every line; the wide except logs it",
@@ -380,7 +380,7 @@
       "correct": [
         1
       ],
-      "explanation": "except Exception cannot tell a bad line from a bad program. With except Rejected the first line would have stopped the run with a NameError that names the typo.",
+      "explanation": "except Exception cannot tell a bad line from a bad program. except Rejected would show the NameError.",
       "misconceptions": [
         "Blames the data: 400 of the lines are known to be good",
         "",
@@ -400,9 +400,9 @@
     {
       "id": "check-debug-next-step-q1",
       "type": "single",
-      "prompt": "The district report shows Al-Rabwa with twice the readings it should have. You can make it happen every time with one command on the month file. You have not opened the code yet.",
+      "prompt": "The report shows district D-05 with twice its readings. One command reproduces it every time. You have not opened the code yet.",
       "options": [
-        "Find the smallest input that still doubles: one district, a handful of rows",
+        "Find the smallest input that still doubles: a handful of rows",
         "Read the whole package from the top until something looks wrong",
         "Divide the count of that district by two in the report",
         "Write a regression test on the whole month file"
@@ -410,7 +410,7 @@
       "correct": [
         0
       ],
-      "explanation": "Reproduce is done. Shrink comes next: a case small enough to check by hand turns the search into a short one, and becomes the regression test.",
+      "explanation": "Reproduce is done; shrink is next. A case you can check by hand shortens the search and becomes the test.",
       "misconceptions": [
         "",
         "Skips shrinking and guessing: reading 300 lines without a question finds whatever looks odd, not the cause",
@@ -430,7 +430,7 @@
     {
       "id": "review-day3-q1",
       "type": "single",
-      "prompt": "An intake reads 435 ticket lines. A broken line must be recorded with its reason, and the lines after it must still be read. Where does the try belong?",
+      "prompt": "An intake reads 435 ticket lines. A broken line is recorded with its reason; the next lines are still read. Where does the try go?",
       "options": [
         "Around the whole loop over the lines",
         "Inside the loop, around the one call that parses one line",
@@ -440,7 +440,7 @@
       "correct": [
         1
       ],
-      "explanation": "The handler sits where the decision is: one line failed, record it, go on. Accepted plus rejected then equals the lines of the input.",
+      "explanation": "The handler sits where the decision is: one line failed, record it, go on.",
       "misconceptions": [
         "The first broken line ends the whole loop: one rejection, and the lines after it are never read",
         "",
@@ -459,17 +459,17 @@
     {
       "id": "check-notebook-home-q1",
       "type": "single",
-      "prompt": "Every Sunday the branch offices send a ticket file. It must be decoded, checked and turned into a rejection log before the customer care team starts work. Nobody watches it run.",
+      "prompt": "Every Sunday a ticket file arrives. It must be decoded, checked and turned into a rejection log before work starts. Nobody watches it run.",
       "options": [
-        "A notebook that the analyst on duty opens and runs each Sunday",
-        "A module with the decoding and checking functions, and nothing else",
-        "A script with one command, built on functions that live in a module",
+        "A notebook the analyst on duty runs each Sunday",
+        "A module with the decoding and checking functions only",
+        "A one-command script built on functions in a module",
         "A notebook, because the outputs stay visible under each cell"
       ],
       "correct": [
         2
       ],
-      "explanation": "It repeats, on new input, without a person: a script. The functions it calls are needed by the tests too, so they live in a module.",
+      "explanation": "It repeats without a person: a script. Tests need its functions too: a module.",
       "misconceptions": [
         "A notebook needs a person to open it and run its cells, and its result depends on what that person ran before",
         "A module runs nothing by itself: something still has to call its functions every Sunday",
@@ -489,17 +489,17 @@
     {
       "id": "check-entry-point-q1",
       "type": "single",
-      "prompt": "A colleague's file monthly.py defines three functions and ends with the line main(). A test file starts with from monthly import clean. Running the tests reads the month file and prints the whole report before any test starts.",
+      "prompt": "monthly.py defines three functions and ends with main(). A test file starts with from monthly import clean. Running the tests prints the whole report first.",
       "options": [
         "pytest calls every function it finds in an imported file",
-        "Importing runs the file's top level, and the call of main() is at the top level",
-        "Importing clean also imports main, and imported functions run once",
+        "Importing runs the top level, where main() is called",
+        "Importing clean also imports main, which runs once",
         "The file has no __main__.py beside it"
       ],
       "correct": [
         1
       ],
-      "explanation": "An import runs every top-level line. Put the call under if __name__ == \"__main__\": and the file can be both imported and run.",
+      "explanation": "An import runs every top-level line. Guard the call with if __name__ == \"__main__\":.",
       "misconceptions": [
         "pytest runs functions whose names start with test_; main is not one of them",
         "",
@@ -519,7 +519,7 @@
     {
       "id": "check-which-test-q1",
       "type": "single",
-      "prompt": "Someone \"tidies\" the rule and writes value >= factor * median(history) where it said >. Which test fails?",
+      "prompt": "Someone \"tidies\" the rule to value >= factor * median(history) where it said >. Which test fails?",
       "options": [
         "The value 5.0 with the history 1, 1, 1 is an anomaly",
         "The value 1.1 with the history 1, 1, 1 is not an anomaly",
@@ -529,7 +529,7 @@
       "correct": [
         3
       ],
-      "explanation": "The two rules differ at one point, where the value equals factor times the median. Only an example on that point can tell them apart.",
+      "explanation": "The rules differ only where the value equals factor times the median.",
       "misconceptions": [
         "5.0 is far above 3.0: both rules answer True, so the test passes on the wrong one as well",
         "1.1 is far below 3.0: both rules answer False",
@@ -549,17 +549,17 @@
     {
       "id": "check-hint-or-answer-q1",
       "type": "single",
-      "prompt": "You are learning. A report shows the same count for every district. You have reproduced it and have no idea yet where it comes from. An assistant is open in the next window.",
+      "prompt": "You are learning. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.",
       "options": [
         "Paste the package and ask for the corrected file",
-        "Paste the package and ask which line is wrong, then fix it yourself",
-        "Shrink it to a case built by hand, write a first guess, then ask for one hint on what to check",
+        "Paste the package, ask which line is wrong, fix it yourself",
+        "Shrink it, write a first guess, then ask for one hint",
         "Close the assistant and never use it for debugging"
       ],
       "correct": [
         2
       ],
-      "explanation": "Attempt, hint, explain. The attempt makes the hint yours to use, and the shrunk case holds no data you should not send.",
+      "explanation": "Attempt, hint, explain. The shrunk case holds no data you should not send.",
       "misconceptions": [
         "The defect is repaired and the method was skipped: next time, without the assistant, you start from the same place",
         "Better than pasting the fix, and still the assistant's hypothesis, not yours: you skip the step the study found weakest",
@@ -601,7 +601,7 @@
       ],
       "day": 1,
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -661,7 +661,7 @@
       ],
       "day": 1,
       "session": 2,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -721,7 +721,7 @@
       ],
       "day": 1,
       "session": 3,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -781,7 +781,7 @@
       ],
       "day": 1,
       "session": 4,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -811,7 +811,7 @@
       ],
       "day": 2,
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -841,7 +841,7 @@
       ],
       "day": 2,
       "session": 1,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -871,7 +871,7 @@
       ],
       "day": 2,
       "session": 2,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -931,7 +931,7 @@
       ],
       "day": 2,
       "session": 3,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -961,7 +961,7 @@
       ],
       "day": 2,
       "session": 3,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1021,7 +1021,7 @@
       ],
       "day": 3,
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1059,11 +1059,11 @@
     {
       "id": "q-d3-decode-error-read",
       "type": "single",
-      "prompt": "A load stops with: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 2184: invalid continuation byte. What does this tell you about the file?",
+      "prompt": "A load stops with: UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc7 in position 2113: invalid continuation byte. What does this tell you about the file?",
       "options": [
-        "The file ends after 2,184 bytes",
-        "Byte 2,184 is not valid UTF-8",
-        "The file has 2,184 lines of text",
+        "The file ends after 2,113 bytes",
+        "Byte 2,113 is not valid UTF-8",
+        "The file has 2,113 lines of text",
         "The whole file is not UTF-8 at all"
       ],
       "correct": [
@@ -1111,7 +1111,7 @@
       ],
       "day": 3,
       "session": 2,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1141,7 +1141,7 @@
       ],
       "day": 3,
       "session": 3,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1201,7 +1201,7 @@
       ],
       "day": 3,
       "session": 4,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1231,7 +1231,7 @@
       ],
       "day": 3,
       "session": 4,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1261,7 +1261,7 @@
       ],
       "day": 4,
       "session": 1,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1291,7 +1291,7 @@
       ],
       "day": 4,
       "session": 1,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1321,7 +1321,7 @@
       ],
       "day": 4,
       "session": 1,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1351,7 +1351,7 @@
       ],
       "day": 4,
       "session": 2,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1411,7 +1411,7 @@
       ],
       "day": 4,
       "session": 2,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1441,7 +1441,7 @@
       ],
       "day": 4,
       "session": 3,
-      "level": "apply",
+      "level": "analyze",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1471,7 +1471,7 @@
       ],
       "day": 4,
       "session": 3,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1501,7 +1501,7 @@
       ],
       "day": 4,
       "session": 4,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
@@ -1537,7 +1537,7 @@
       "timer": 30
     },
     {
-      "id": "q-x-trace-nested-share",
+      "id": "q-d1-trace-nested-share",
       "type": "single",
       "prompt": "A program runs: week = [0, 0]; month = [week, week]; month[0][1] = 5; print(month[1]). What is printed, and why?",
       "options": [
@@ -1567,7 +1567,7 @@
       "timer": 30
     },
     {
-      "id": "q-x-trace-scope",
+      "id": "q-d1-trace-scope",
       "type": "single",
       "prompt": "A program runs: limit = 200, then a function def check(value): limit = 100; return value > limit, then print(check(150), limit). What is printed?",
       "options": [
@@ -1597,7 +1597,7 @@
       "timer": 30
     },
     {
-      "id": "q-x-home-explore",
+      "id": "q-d4-home-explore",
       "type": "single",
       "prompt": "A metering analyst receives a file format she has never seen and wants to find out, today, which of its forty columns are filled and what the values look like. She does not know yet whether she will ever do it again. Which home fits the task?",
       "options": [
@@ -1621,13 +1621,13 @@
       ],
       "day": 4,
       "session": 1,
-      "level": "apply",
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-x-home-notebook-in-production",
+      "id": "q-d4-home-notebook-in-production",
       "type": "single",
       "prompt": "A team's weekly figures come from a notebook that one analyst runs by hand. Twice this quarter the figures were wrong because a cell had been skipped. The steps have not changed for months. What is the sound next move?",
       "options": [
@@ -1651,13 +1651,13 @@
       ],
       "day": 4,
       "session": 1,
-      "level": "apply",
+      "level": "evaluate",
       "pool": "practice",
       "weight": 1,
       "timer": 30
     },
     {
-      "id": "q-x-cli-argument-default",
+      "id": "q-d4-cli-argument-default",
       "type": "single",
       "prompt": "A reporting tool has the threshold 3.0 written inside a function. Analysts sometimes need 2.5, and each time someone edits the file, runs it, and forgets to change it back. What should the tool offer?",
       "options": [
@@ -1682,6 +1682,608 @@
       "day": 4,
       "session": 2,
       "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-dict-copy-shared-list",
+      "type": "single",
+      "prompt": "A metering analyst wants to change a copy for a what-if report and leave base as it was. She traces this code:\nLine 1: base = {\"M-001\": [12.0, 13.5]};\nLine 2: copy = dict(base);\nLine 3: copy[\"M-001\"].append(14.0);\nLine 4: copy[\"M-002\"] = [9.0];\nLine 5: print(len(base), len(base[\"M-001\"])).\nWhat does line 5 print, and why?",
+      "options": [
+        "2 3: dict() makes a second name for the same dictionary, so both changes reach base.",
+        "1 2: dict() copies everything inside, so the appended reading stays in the copy only.",
+        "1 3: the copy has its own keys, but both dictionaries share the one list of readings.",
+        "2 2: the new key reaches base, but the appended reading stays in the copy's own list."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "dict(base) is a shallow copy: a new dictionary whose values are the same objects. Line 3 mutates the shared list, so base sees 3 readings. Line 4 binds a new key in the copy only, so base still has 1 key. For a what-if copy, use copy.deepcopy(base) or build new lists.",
+      "misconceptions": [
+        "Believes dict() aliases: it builds a new dictionary, so a new key stays in the copy",
+        "Believes dict() copies deeply: the values are the same list objects",
+        "",
+        "Reverses the rule: keys belong to each dictionary, and the shared list is changed in place"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-print-no-return-bill",
+      "type": "single",
+      "prompt": "A function total_usage(readings) adds the readings of one meter and prints the sum, but it has no return line. The billing code calls monthly = total_usage([120.5, 130.0, 162.0]). It then computes bill = monthly * 0.18, for a tariff of SAR 0.18 per unit. The same code will later run for each of the 600 meters. What happens when this code runs?",
+      "options": [
+        "It prints 412.5, then stops with a TypeError, because monthly is None.",
+        "It prints 412.5 and sets bill to 74.25, because the printed value is also returned.",
+        "It sets bill to 0.0 with no error, because a function without return gives back 0.",
+        "It stops with a NameError before printing, because monthly is only known inside it."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "120.5 + 130.0 + 162.0 = 412.5 is printed. With no return line the call returns None, so None * 0.18 raises TypeError: unsupported operand type(s). With return total, the bill would be 412.5 x 0.18 = SAR 74.25.",
+      "misconceptions": [
+        "",
+        "Confuses printing with returning: print shows a value, return hands it back",
+        "Believes a function without return gives back 0: it gives back None",
+        "monthly is the caller's name, bound to whatever the call returns"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-optional-round",
+      "type": "single",
+      "prompt": "A function and a type checker's report read:\nSignature: def mean_reading(values: list[float]) -> float | None;\nBody: it returns None for an empty list and the mean otherwise;\nLine 10: print(round(mean_reading(day_values), 1));\nReport: line 10: Argument 1 to \"round\" has incompatible type \"float | None\".\nOn 3 of 30 days, one meter sent no readings. What is the best fix?",
+      "options": [
+        "Change the return type to float, so that the checker stops reporting line 10.",
+        "Add # type: ignore to line 10, since most days have readings and empty ones are rare.",
+        "Wrap line 10 in try and except TypeError, so that an empty day prints nothing at all.",
+        "Check the result for None before rounding, and report the 3 empty days separately."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The checker is right: on the 3 empty days mean_reading returns None, and round(None, 1) raises TypeError. Narrowing with if result is None: ... else: ... handles both cases, and the checker then accepts line 10.",
+      "misconceptions": [
+        "Hides the problem: the function still returns None on 3 days, and round(None) crashes",
+        "Silences a true report: the 3 empty days will still crash",
+        "Hides the empty days instead of reporting them",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 1,
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d1-parsons-sum",
+      "type": "single",
+      "prompt": "Four lines must be put in order and indented to make a function body that returns the sum of values:\nLine A: total += value;\nLine B: total = 0;\nLine C: for value in values: (with its colon);\nLine D: return total.\nFor values = [4, 5, 6] the function must return 15. Which arrangement returns 15?",
+      "options": [
+        "C, then B and A both indented under C, then D level with C.",
+        "B, then C, then A indented under C, then D level with C.",
+        "B, then C, then A and D both indented under C.",
+        "B, then A, then C, then D indented under C."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "B binds total once, C loops, and A adds each value: 0 + 4 + 5 + 6 = 15. D returns after the loop. With D inside the loop the function returns 4 after one pass; with B inside the loop it returns 6.",
+      "misconceptions": [
+        "Puts the start inside the loop: total restarts for each value, so it returns 6",
+        "",
+        "Puts return inside the loop: it returns after the first value, 4",
+        "Uses value before the loop binds it: NameError"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 4,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-count-get",
+      "type": "single",
+      "prompt": "A loop counts readings per district: counts = {}, then counts[row[\"district\"]] += 1 for each of 4,200 rows. What happens on the first row, and what fixes it?",
+      "options": [
+        "Nothing goes wrong: each new key starts at 0 by default, so all 4,200 rows are counted.",
+        "A TypeError, because district names are text; converting each one to int fixes it.",
+        "A KeyError only after the sixth row, once each district is seen; a set fixes it.",
+        "A KeyError, because the key is not there yet; counts[d] = counts.get(d, 0) + 1 fixes it."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "counts[d] += 1 first reads counts[d], which does not exist yet: KeyError on row 1. counts.get(d, 0) + 1, collections.Counter or defaultdict(int) start each key at 0.",
+      "misconceptions": [
+        "Believes a plain dict has defaults: that is Counter or defaultdict(int)",
+        "Blames the type: += 1 fails because the key is missing",
+        "The very first row fails, before any key exists",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-index-not-nested-loop",
+      "type": "single",
+      "prompt": "The utility's nightly job matches each of 100,000 daily readings to its meter record. For every reading, the code loops over the list of 600 meter records and compares ids. The job takes 9 minutes. It must finish in under 1 minute, because the morning report starts as soon as it ends. The operations lead suggests a server that is twice as fast. An analyst proposes to build a dictionary from meter id to record once, and to look each reading up in it. How many id comparisons can the current code make, and which plan meets the limit?",
+      "options": [
+        "Up to 60,000,000; the dictionary, since 100,000 lookups replace the loop over 600 records.",
+        "Up to 60,000,000; the faster server, since twice the speed is enough for the 1-minute limit.",
+        "About 100,600; the matching is already fast, so the time must go on reading the file.",
+        "Up to 60,000,000; sort the 600 records first, then loop over them in the same way."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "100,000 x 600 = 60,000,000 comparisons at most. A server twice as fast turns 9 minutes into 4.5, still over 1. A dictionary is built once from 600 records, then each of the 100,000 readings costs one lookup, so the work drops by a factor of hundreds.",
+      "misconceptions": [
+        "",
+        "9 / 2 = 4.5 minutes, still above the limit",
+        "Adds the counts instead of multiplying them: every reading scans the whole list",
+        "Sorting alone does not shorten a full scan"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 1,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-set-differences",
+      "type": "single",
+      "prompt": "The metering team compares the meter register with a month of readings, using set operations:\nRegister: 600 distinct meter ids;\nReadings file: 612 distinct meter ids;\nIds found in both: 590.\nThe team lead asks two questions. How many registered meters sent no reading? How many meter ids in the readings are not in the register?",
+      "options": [
+        "12 registered meters sent nothing, which is the difference between 612 and 600 ids.",
+        "22 registered meters sent nothing, and 10 ids in the readings are not in the register.",
+        "10 registered meters sent nothing, and 22 ids in the readings are not in the register.",
+        "No registered meter is silent, since the readings hold more distinct ids than the register."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "register - readings: 600 - 590 = 10 silent meters. readings - register: 612 - 590 = 22 unknown ids. In Python: len(register_ids - reading_ids) and len(reading_ids - register_ids).",
+      "misconceptions": [
+        "Subtracts the totals: the difference of two sets needs the overlap",
+        "Swaps the two differences",
+        "",
+        "More ids in total does not mean every registered id is among them"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-stream-not-list",
+      "type": "single",
+      "prompt": "The utility's metering team runs a monthly script on a laptop with 850 MB of free memory. The readings file has 2,000,000 lines, and each parsed reading takes about 400 bytes in memory. The job reads the file once and keeps only a total per district. The current code builds a list of every parsed reading with a list comprehension, then sums it. The team lead wants the script to run on the same laptop next month, when the file will be 10% larger. Which approach fits, and why?",
+      "options": [
+        "The list, since 2,000,000 readings of 400 bytes need only about 80 MB of memory.",
+        "A generator, since it holds about one reading at a time, while the list needs about 880 MB next month.",
+        "A generator, since it reads the file faster than a list, whatever memory is free.",
+        "The list, since a generator can be looped over only once, and the job needs two passes."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "2,000,000 x 400 bytes = 800 MB, which fits in 850 MB today; 10% more is 2,200,000 x 400 = 880 MB, which does not. A generator yields one parsed reading at a time, so the totals need memory for a handful of districts, not millions of records.",
+      "misconceptions": [
+        "Off by a factor of 10: 2,000,000 x 400 = 800,000,000 bytes",
+        "",
+        "The gain is memory, not speed",
+        "The job reads the file once, so one pass is enough"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-sort-tuple-key",
+      "type": "single",
+      "prompt": "Readings are frozen data classes with the fields district, meter_id and usage. The report lists districts from A to Z and, within each district, the highest usage first. The input holds these records for district D2, in this order:\nRecord 1: D2, M-104, usage 310;\nRecord 2: D2, M-087, usage 450;\nRecord 3: D2, M-233, usage 450.\nThe code is sorted(records, key=lambda r: (r.district, -r.usage)). In which order do the three records come out?",
+      "options": [
+        "M-104, M-087, then M-233, because the minus sign puts the lowest usage first.",
+        "M-233, M-087, then M-104, because on a tie the record that came last goes first.",
+        "An error, because a frozen data class cannot be sorted without order=True.",
+        "M-087, M-233, then M-104: highest usage first, and the tie keeps the input order."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The keys are (D2, -310), (D2, -450) and (D2, -450). Ascending order puts -450 before -310. The two records on 450 have equal keys, and sorted() is stable, so M-087 stays before M-233.",
+      "misconceptions": [
+        "Reads the minus sign backwards: -450 sorts before -310",
+        "Python's sort is stable: equal keys keep their input order",
+        "A key function compares the tuples it returns, not the records",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-open-two-arguments",
+      "type": "multi",
+      "prompt": "The readings file is a comma-separated values (CSV) file in UTF-8 with 4,200 rows. In 37 rows, a note field holds Arabic text with a line break inside quotes. The script must read the file the same way on Windows, macOS and Linux. Which TWO arguments should its open() call name? (Choose TWO.)",
+      "options": [
+        "errors=\"ignore\", so that any byte the decoder cannot read is skipped without an error.",
+        "encoding=\"utf-8\", because the default depends on the machine and the Python version.",
+        "mode \"rb\", so that the csv module receives bytes and finds the encoding by itself.",
+        "newline=\"\", so that the csv module itself handles the line breaks inside quoted fields."
+      ],
+      "correct": [
+        1,
+        3
+      ],
+      "explanation": "Without encoding=\"utf-8\", older Python versions use the machine's code page, such as cp1256 on Arabic Windows. The csv module documentation asks for newline=\"\", so that a line break inside a quoted field stays part of that field in all 37 rows.",
+      "misconceptions": [
+        "Silently drops Arabic letters instead of reading them",
+        "",
+        "The csv module reads text, not bytes, and does not detect encodings",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "session": 1,
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-utf8-bytes-arabic",
+      "type": "single",
+      "prompt": "A report writes each district's name to a JSON file with json.dumps(report). A district name of 5 Arabic letters appears in the file as five escapes such as \\u0627, and the team cannot read it. With ensure_ascii=False and a UTF-8 file, the letters are written as they are. How many bytes does the name take in each case?",
+      "options": [
+        "30 bytes as escapes and 10 bytes in UTF-8, since each Arabic letter takes 2 bytes there.",
+        "5 bytes as escapes and 10 bytes in UTF-8, since each escape is a single character.",
+        "30 bytes as escapes and 5 bytes in UTF-8, since UTF-8 stores each letter in 1 byte.",
+        "30 bytes as escapes and 15 bytes in UTF-8, since each Arabic letter takes 3 bytes there."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Each escape such as \\u0627 is 6 ASCII characters: 5 x 6 = 30 bytes. In UTF-8, code points U+0080 to U+07FF take 2 bytes, and the Arabic letters U+0600 to U+06FF are in that range: 5 x 2 = 10 bytes. len(name.encode(\"utf-8\")) shows it.",
+      "misconceptions": [
+        "",
+        "An escape is 6 ASCII characters, one byte each",
+        "UTF-8 uses 1 byte only for U+0000 to U+007F",
+        "3 bytes is for U+0800 and above; Arabic letters, U+0600 to U+06FF, take 2"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-undo-wrong-table",
+      "type": "single",
+      "prompt": "A ticket report shows a 4-letter Arabic word as 8 characters that start with ط, and no error was raised. The analyst finds that an export step read UTF-8 bytes with the Windows-1256 (cp1256) table and saved the result. The original bytes are all still there, and the team wants the stored text repaired, not only the display. Which line gives back the 4-letter word, and why?",
+      "options": [
+        "s.encode(\"utf-8\").decode(\"cp1256\"): the same two tables, in the order the export used.",
+        "s.encode(\"utf-8\", errors=\"ignore\"): it drops the 4 extra characters the wrong table added.",
+        "s.encode(\"cp1256\").decode(\"utf-8\"): back to the 8 bytes, then decoded with the right table.",
+        "unicodedata.normalize(\"NFC\", s): it joins the 8 characters back into the 4 letters."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Each Arabic letter is 2 bytes in UTF-8, so 4 letters are 8 bytes, and the one-byte table turned them into 8 characters. Encoding with cp1256 gives back the 8 original bytes, and decoding them as UTF-8 gives the 4 letters.",
+      "misconceptions": [
+        "Repeats the damage instead of undoing it",
+        "Nothing is dropped: the 8 characters are valid text, and the result is bytes, not the word",
+        "",
+        "Normalisation joins combining marks, not bytes read with the wrong table"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-swallowed-lines-case",
+      "type": "single",
+      "prompt": "The customer care team loads a file of 5,000 ticket lines each night. The loader must never crash on a bad line, and the team lead must see why each line was rejected. The data protection officer asks that no ticket text appear in the log. Last night the loader reported 4,912 accepted and 61 rejected, each with a reason code, and exited with code 0. In the code, one try surrounds the parsing of each line. Its except ValueError logs a rejection with a reason code. Below it, except Exception: pass was added to be safe. What should the analyst do first?",
+      "options": [
+        "Nothing, since 61 rejections with reasons and exit code 0 show the loader works as designed.",
+        "Log the full text of each rejected line, so the team lead can read why the lines failed.",
+        "Wrap the whole loop in one more try, so that any error stops the run with a non-zero code.",
+        "Make except Exception log a rejection with a reason code, so the 27 lost lines are counted."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "5,000 - 4,912 - 61 = 27 lines were neither accepted nor rejected: except Exception: pass swallowed them. Logging them as rejected with a reason code makes accepted + rejected = 5,000 and shows what failed, without any ticket text.",
+      "misconceptions": [
+        "Ignores the arithmetic: 4,912 + 61 = 4,973, so 27 lines went nowhere",
+        "Breaks the officer's rule: the reason code, not the text, explains a rejection",
+        "Breaks the rule that one bad line must not stop the run",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 3,
+      "session": 3,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d3-shrink-by-halves",
+      "type": "single",
+      "prompt": "A report crashes on a readings file of 4,200 rows, and the crash comes from a single bad row. The analyst shrinks the input by halves. She runs the report on one half, keeps the half that still crashes, and repeats until one row is left. Each run of the report takes about 2 seconds. About how many halvings does she need?",
+      "options": [
+        "About 2,100, since after the first halving the rows that are left are tried one by one.",
+        "About 13, since 2 to the power 13 is 8,192, the first power of 2 above 4,200.",
+        "About 42, since checking 100 rows at a time covers 4,200 rows in 42 steps.",
+        "About 4,200, since each row of the file must still be tried once on its own."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "4,200, 2,100, 1,050, 525, 263, 132, 66, 33, 17, 9, 5, 3, 2, 1: 13 halvings, because 2 to the power 12 is 4,096, below 4,200, and 2 to the power 13 is 8,192. The one row left is the smallest failing input for the regression test.",
+      "misconceptions": [
+        "Stops halving after one split and then tries the rows one by one",
+        "",
+        "Uses fixed blocks, not halves: 42 blocks of 100 still leave 100 rows to search",
+        "Forgets that each halving rules out half of what is left"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 4,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-run-all-nameerror",
+      "type": "single",
+      "prompt": "A saved notebook shows four cells, with their execution counts in brackets:\nCell 1 [1]: rate = 0.18;\nCell 2 [4]: bill = usage * rate, then print(bill) on the next line;\nCell 3 [2]: usage = 300;\nCell 4 [3]: rate = 0.20.\nThe output under cell 2 shows a bill. Which bill does the page show, and what happens at cell 2 after Restart and Run All?",
+      "options": [
+        "60.0 on the page; Run All stops at cell 2 with a NameError, as usage is not yet bound.",
+        "54.0 on the page; Run All gives 54.0 again, because cells always run from top to bottom.",
+        "54.0 on the page; Run All gives 60.0, because the last rate written in the notebook wins.",
+        "60.0 on the page; Run All gives 60.0 again, because the kernel keeps the values it had."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The counts give the order 1, 3, 4, 2: rate = 0.18, usage = 300, rate = 0.20, then bill = 300 x 0.20 = 60.0. Run All goes from top to bottom, so cell 2 runs before cell 3 binds usage and raises NameError. 300 x 0.18 = 54.0 would need cell 4 never to have run.",
+      "misconceptions": [
+        "",
+        "Reads the page order, not the execution counts",
+        "Mixes the two orders",
+        "A restart clears the kernel's memory"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 4,
+      "session": 1,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-import-runs-top-level",
+      "type": "single",
+      "prompt": "A file report.py defines validate_reading and ends with three top-level lines that read a 4,200-row readings file and write report.csv. A test file only imports validate_reading from report.py. Each test run now takes 40 seconds and overwrites report.csv, although the tests only check single readings. Why does this happen, and what is the fix?",
+      "options": [
+        "pytest runs every Python file it finds as a script; rename report.py so that pytest skips it.",
+        "Importing one name loads only that function, so the slow part must be inside validate_reading.",
+        "An import runs every top-level line; put the three lines in main(), called under __name__ == \"__main__\".",
+        "The import cache is stale; delete the __pycache__ folder before each run of the tests."
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "from report import validate_reading runs the whole module once, including the three lines that read 4,200 rows and write report.csv. Inside def main(), called only under if __name__ == \"__main__\":, they run when the file is run as a script, not when it is imported.",
+      "misconceptions": [
+        "pytest imports the test file, which imports report.py; a rename does not stop the import",
+        "from ... import runs the whole module once, then binds one name",
+        "",
+        "The cache stores compiled code; it does not decide what runs"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 4,
+      "session": 2,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-boundary-two",
+      "type": "multi",
+      "prompt": "A rule flags a daily reading above 5.0 cubic metres as out of range. Readings have one decimal, and a separate rule rejects negative readings. The code is if value > 5.0: flag(value). The tests so far use 2.5 and 9.0, and both pass. Which TWO new test inputs sit at the boundary of the out-of-range rule? (Choose TWO.)",
+      "options": [
+        "5.0, the largest reading that must still be accepted as within range.",
+        "2.4, a typical reading in the middle of the accepted range, near the old test.",
+        "5.1, the smallest reading that must be flagged as out of range.",
+        "-0.1, the reading just below zero, which the other rule already rejects."
+      ],
+      "correct": [
+        0,
+        2
+      ],
+      "explanation": "With one decimal, 5.0 and 5.1 are the two values on each side of the limit. 5.0 catches >= written for >, and 5.1 catches a limit set too high. 2.5 and 9.0 pass on both of those wrong versions.",
+      "misconceptions": [
+        "",
+        "A middle value cannot tell > from >= or catch a wrong limit",
+        "",
+        "Tests the other rule's boundary, not this one"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 3,
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-tests-catch-wrong-versions",
+      "type": "single",
+      "prompt": "The rule is: flag a reading when value > 5.0. A reviewer writes three wrong versions and four test sets:\nWrong version W1: value >= 5.0;\nWrong version W2: value > 50.0;\nWrong version W3: value > 5.0 or value < 0;\nTest set S1: 3.0 not flagged, 9.0 flagged;\nTest set S2: 5.0 not flagged, 9.0 flagged, -1.0 not flagged;\nTest set S3: 5.0 not flagged, 60.0 flagged;\nTest set S4: 4.9 not flagged, 5.1 flagged.\nWhich test set makes all three wrong versions fail?",
+      "options": [
+        "S1, because it has one reading on each side of the limit of 5.0.",
+        "S2, because 5.0, 9.0 and -1.0 each make a different wrong version fail.",
+        "S3, because 60.0 is above both limits, 5.0 and 50.0, so it checks both.",
+        "S4, because 4.9 and 5.1 sit closest to the limit, where faults hide."
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "In S2, W1 flags 5.0, W2 does not flag 9.0, and W3 flags -1.0, so each wrong version fails a test. S1 and S4 catch only W2, and S3 catches only W1.",
+      "misconceptions": [
+        "Catches W2 only: W1 and W3 agree with the rule on 3.0 and 9.0",
+        "",
+        "Catches W1 only: W2 also flags 60.0 and not 5.0",
+        "Catches W2 only: W1 and W3 agree with the rule on 4.9 and 5.1"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 3,
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d4-assistant-explain-case",
+      "type": "single",
+      "prompt": "A trainee on the metering team used an AI assistant to fix 6 defects in the reporting tool this week. Each time, the trainee pasted the traceback and accepted the fix the assistant wrote. In the Friday check, with the assistant off, the trainee could explain the cause of 2 of the 6 fixes. The team lead counts a fix as learnt only when its cause can be explained without the code and without the assistant. The tool must keep moving, so the assistant stays available. What should the trainee change next week?",
+      "options": [
+        "Keep asking for full fixes, since 6 fixed defects in one week show that the skill is growing.",
+        "Stop using the assistant at work, since it caused the 4 fixes that cannot be explained.",
+        "Ask the assistant to explain each fix after writing it, and save its explanation in the notes.",
+        "Ask for hints, not fixes, and write each cause in two sentences before closing the defect."
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "2 of 6 fixes is 33% learnt by the team lead's rule. Delegating the whole fix leaves the reasoning with the assistant. Asking for a hint and writing the cause in one's own words keeps the reasoning with the trainee, and the tool still moves.",
+      "misconceptions": [
+        "Counts output, not learning: 2 of 6 is 33%",
+        "Breaks the constraint: the assistant stays, used in another way",
+        "Reading an explanation is not producing one: the reasoning stays with the assistant",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 4,
+      "session": 4,
+      "level": "evaluate",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-d2-set-comprehension",
+      "type": "single",
+      "prompt": "The list readings holds 4,200 records, each with a district and a value. Which expression gives the districts that have at least one reading above 5.0, each district once?",
+      "options": [
+        "{r.district for r in readings if r.value > 5.0}, a set comprehension with a filter.",
+        "[r.district for r in readings if r.value > 5.0], a list comprehension with a filter.",
+        "{r.district: r.value > 5.0 for r in readings}, a dictionary built from every reading.",
+        "(r.district for r in readings if r.value > 5.0), a tuple of the matching districts."
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Braces around a single expression make a set, which keeps each district once, and the filter keeps only readings above 5.0.",
+      "misconceptions": [
+        "",
+        "A list keeps a district once per high reading",
+        "Keeps every district, with only its last reading's test as the value",
+        "Parentheses make a generator, not a tuple, and it repeats districts"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 3,
+      "level": "understand",
       "pool": "practice",
       "weight": 1,
       "timer": 30

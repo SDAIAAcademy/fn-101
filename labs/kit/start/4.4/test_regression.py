@@ -7,8 +7,8 @@ Build the smallest case by hand: two meters in two districts and one anomaly.
 
 from datetime import date  # noqa: F401
 
-from miqyas.anomalies import Anomaly  # noqa: F401
-from miqyas.readings import Meter  # noqa: F401
-from miqyas.report import anomalies_by_district  # noqa: F401
+from readcheck.anomalies import Anomaly  # noqa: F401
+from readcheck.readings import Meter  # noqa: F401
+from readcheck.report import anomalies_by_district  # noqa: F401
 
 # def test_defect_c_...():
