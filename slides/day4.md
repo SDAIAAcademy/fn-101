@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -59,16 +59,18 @@ A scrambled function, then a bug to find by hand: `labs/drills/day4.md`. On pape
 - Find a name that only the kernel remembers and an output that the code on screen does not produce
 - Choose a notebook, a script or a module for a task, with a one-line reason
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#page-and-kernel] A notebook is two things: a page that is saved and a memory that is not
 
 *Notebooks*
 
 - **The page.** Cells, and under each the output of its last run. The file `analysis.ipynb` that you send.
-- **The kernel.** A running Python holding every name bound since it started. It lives on your laptop only.
+- **The memory.** The kernel, a running Python, holds every name bound since it started. It lives on your laptop only.
 
 > **What goes wrong.** The page and the kernel can disagree, and nothing on screen says so.
 
-#### [day4#execution-counts] The number in brackets is the order of running, not the order on the page
+#### [day4#execution-counts] The number in brackets, the execution count, is the order of running, not the order on the page
 
 *Reading a saved notebook*
 
@@ -87,7 +89,7 @@ A scrambled function, then a bug to find by hand: `labs/drills/day4.md`. On pape
 
 #### [day4#deleted-cell] A deleted cell leaves its names behind in the kernel
 
-*Hidden state, first form*
+*What the kernel keeps*
 
 ```python
 # file: cell [2], run once, then deleted
@@ -102,7 +104,8 @@ if row["meter_id"] not in known:
 
 - For its author it works: the kernel still holds `known`
 - For anyone else, or after a restart: `NameError: name 'known' is not defined`
-- The file does not contain the code behind its own outputs
+
+> **The file does not contain the code behind its own outputs.** What the kernel holds and the page does not show is hidden state.
 
 #### [day4#stale-output] An output can be older, or newer, than the code printed above it
 
@@ -143,7 +146,7 @@ print(len(anomalies), "anomalies")
 
 - **Notebook.** For looking: a question asked once, results and notes on one page.
 - **Script.** For repeating: the same steps on new files, with one command.
-- **Module.** For sharing: functions other code imports, tested in one place.
+- **Module.** For sharing: a module is a file of functions other code imports, tested in one place.
 
 > **They work together.** A notebook that imports a tested module is a good notebook.
 
@@ -195,20 +198,22 @@ Run a notebook out of order, find the hidden-state bug, then restart and run all
 - Write a command line with required arguments, a default and a useful exit code
 - Produce a report that is byte for byte the same on two runs over the same files
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#cells-to-functions] Each cell becomes a function. What is left is the order, and that is main.
 
 *From notebook to tool*
 
-| In the notebook | In the package |
+| In the notebook | In the tool |
 | --- | --- |
 | Read the registry | `load_meters(path)` |
 | Keep valid readings | `load_readings(path, known)` |
 | Find anomalies | `find_anomalies(readings, factor)` |
 | Print tables | `render(...)`, which returns text |
-| File names typed into cells | arguments of the command line |
+| File names typed into cells | words typed after the command |
 | You, pressing run in order | `main()` |
 
-> **What changed.** Kernel names became arguments and return values.
+> **What changed.** Kernel names became parameters and return values.
 
 #### [day4#import-against-run] Importing a file runs its top level. So the top level should only define things.
 
@@ -232,14 +237,14 @@ if __name__ == "__main__":
 
 #### [day4#entry-point] An entry point is the one door through which the tool is started
 
-*A package as a program*
+*Starting the tool*
 
 ```text
-# file: the package
+# file: the tool's folder
 readcheck/
   __init__.py
   __main__.py     the door
-  cli.py          arguments and main()
+  cli.py          the command line and main()
   readings.py     load and validate
   anomalies.py    the rule
   report.py       aggregate and render
@@ -252,12 +257,12 @@ from readcheck.cli import main
 raise SystemExit(main())
 ```
 
-- `python -m readcheck` runs `__main__.py`
+- A package is a folder of modules; `python -m readcheck` runs its `__main__.py`
 - `SystemExit` hands `main()`'s number to the system
 
-#### [day4#arguments] Arguments replace the file names typed into cells
+#### [day4#arguments] Command-line arguments, the words after the command, replace the file names typed into cells
 
-*argparse*
+*The command line*
 
 ```python
 # file: readcheck/cli.py
@@ -271,7 +276,7 @@ report.add_argument("--factor", type=float, default=3.0,
 - **Required or default.** An input is required; a setting has a default.
 - **Documented.** `--help` is built from these calls.
 
-#### [day4#exit-codes] The exit code is how a tool tells a schedule whether it worked
+#### [day4#exit-codes] A tool ends with a number, its exit code, that tells a schedule whether it worked
 
 *Speaking to other programs*
 
@@ -299,7 +304,7 @@ log.error("no such file: %s", path)
 ```
 
 - Every message has a level: `-v` shows the steps
-- Logs go to the error stream; the output stays clean
+- Logs go to a second channel, the error stream; the output stays clean
 - Counts and file names belong in a log; phone numbers do not
 
 > **Personal data.** A log is copied and kept for years. Mask before you log.
@@ -357,6 +362,8 @@ Move the supplied notebook logic into a module with a command-line entry point.
 - Choose examples at the boundary, for empty input and for each argument of a rule
 - Judge a set of tests by the wrong versions of the code it would catch
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#example-with-a-verdict] A test is an example with a verdict
 
 *Tests*
@@ -400,7 +407,7 @@ def test_exactly_three_times_is_not_an_anomaly():
 
 - **The boundary.** Exactly three times the median, and just above. `>` and `>=` differ at one point.
 - **Nothing.** An empty history: the docstring decides, a test holds it.
-- **Each argument.** If no test changes with `factor`, ignoring it goes unseen.
+- **Each parameter.** If no test changes with `factor`, ignoring it goes unseen.
 
 > **To find them,** read the docstring and signature: each promise gets an example.
 
@@ -408,17 +415,17 @@ def test_exactly_three_times_is_not_an_anomaly():
 
 *An example that discriminates*
 
+- First history: a rule on the mean passes every test
+- Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)
+
 | History | Median | Mean |
 | --- | --- | --- |
 | 1, 1, 1 | 1.0 | 1.0 |
 | 1, 1, 1, 1, 10 | 1.0 | 2.8 |
 
-- First history: a rule on the mean passes every test
-- Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)
-
 #### [day4#what-passing-proves] Passing tests prove the examples, not the program
 
-*What a green run means*
+*What passing means*
 
 - **What you know.** On these inputs, these answers, after every change.
 - **What you do not know.** Inputs nobody thought of. Defect B passed every test on a sorted list.
@@ -493,6 +500,8 @@ Write five tests for the anomaly rule, including empty and boundary inputs.
 - Ask an assistant for a hint that leaves the reasoning with you
 - Explain a fix in your own words, without the code and without the assistant
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#the-honest-question] An assistant can write this week's code in seconds. So what did you learn it for?
 
 *The question of the week*
@@ -505,14 +514,14 @@ Write five tests for the anomaly rule, including empty and boundary inputs.
 
 #### [day4#the-evidence] Learning a new library with an assistant: the task got done, less of it stayed
 
-*A randomised experiment, 2026*
-
-- **67%** average quiz score, coding by hand
-- **50%** average quiz score, coding with an AI assistant
+*One study, 2026*
 
 - Developers learnt a new Python library, half with an assistant
 - Then all took the same quiz, without help
 - A company that builds assistants ran the study
+
+- **67%** average quiz score, coding by hand
+- **50%** average quiz score, coding with an AI assistant
 
 Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2026), arXiv 2601.20245.
 

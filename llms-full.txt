@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -43,11 +43,11 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *The week*
 
-1. **Day 1**: Read before you write (trace, functions, types)
-2. **Day 2**: Collections (dictionaries, sets, generators, records)
-3. **Day 3**: Files, text and failure (CSV, encodings, exceptions, debugging)
-4. **Day 4**: From notebook to tool (entry point, tests, the tutor)
-5. **Capstone**: Your own tool (work orders, a public repository)
+1. **Day 1**: Read before you write
+2. **Day 2**: Collections
+3. **Day 3**: Files, text and failure
+4. **Day 4**: From notebook to tool
+5. **Capstone**: Your own tool
 
 #### [day1#ai-off-tutor-full] Three ways of working with an assistant, and every lab says which
 
@@ -67,7 +67,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 | `readings_2026_09.csv` | 17,690 daily readings, 129 of them bad |
 | `tickets.jsonl` | 400 service tickets, Arabic and English |
 
-- **The metering analyst**: a notebook nobody else can rerun
+- **The metering analyst**: a notebook (code and results on one page) nobody else can rerun
 - **The customer care lead**: wants the ticket queue sorted
 - **You**: the junior analyst who builds **readcheck**, a command-line tool
 
@@ -87,6 +87,15 @@ cd 1.1
 - `lab.py start 2.1 --discard` resets a lab
 - `lab.py check 2.1` says what is still to do
 
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- Every value has a type: `int` and `float` for numbers, `str` for text, `bool` for `True` or `False`
+- A list holds values in order; counted from position 0
+- A dictionary finds a value by its **key**, written in square brackets
+- A function is named code: `def` lists its parameters, a call fills them, `return` hands back a result
+
 #### [day1#drill-1] Predict the output · 10 minutes
 
 *Drill 1 · AI off*
@@ -102,6 +111,10 @@ Five snippets on paper: `labs/drills/day1.md`. No computer, no assistant. Write 
 - **Session 3 · Type hints and a checker**: Type hints as promises a checker verifies: built-in generics, None as a value that must be handled, and reading the checker's report
 - **Session 4 · Parsons problems**: Rebuilding a function from its scrambled lines: order, indentation, and the lines that do not belong
 
+#### [day1#course-map] The course at a glance
+
+*Python for Data and AI Work*
+
 ### Session 1: Values, names and references
 
 #### [day1#s1] Values, names and references
@@ -112,6 +125,8 @@ Five snippets on paper: `labs/drills/day1.md`. No computer, no assistant. Write 
 - Predict when two names share one mutable object and when they do not
 - Distinguish rebinding a name from mutating an object
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#a-name-is-a-label] A name is a label tied to an object, not a box that holds a value
 
 *Names and objects*
@@ -121,18 +136,19 @@ Five snippets on paper: `labs/drills/day1.md`. No computer, no assistant. Write 
 reading = 0.742
 latest = reading
 reading = 0.810
-print(latest)        # 0.742
+print(latest)
 ```
 
-- Line 1 ties `reading` to the object `0.742`
+- Line 1 ties, or **binds**, `reading` to the object `0.742`
 - Line 2 ties a **second name** to the same object
 - Line 3 ties `reading` to a new object
+- It prints `0.742`
 
 > **Read `=` as "now names".**
 
-#### [day1#assignment-never-copies] Assignment never copies: b = a gives one list two names
+#### [day1#assignment-never-copies] Does b = a copy the list?
 
-*Aliasing*
+*Assignment*
 
 ```python
 # file: snippets/s1.py
@@ -144,7 +160,7 @@ print(a, len(b))
 
 - **It prints.** `[1, 2, 3, 4] 4`
 
-One list. `append` changed it; both names show it.
+No: assignment never copies. One list, two names, each an alias of the other.
 
 > **What goes wrong.** `backup = rows`, then you clean `rows`: the backup is cleaned too.
 
@@ -154,17 +170,17 @@ One list. `append` changed it; both names show it.
 
 | The line | What it does | Who sees it |
 | --- | --- | --- |
-| `b.append(4)`, `b[0] = 9`, `d["k"] = 1` | changes the object (**mutation**) | every name |
-| `b = b + [4]`, `b = []`, `n = n + 1` | moves the name (**rebinding**) | that name only |
+| `b.append(4)`, `b[0] = 9`, `d["k"] = 1` | changes the object (mutation) | every name |
+| `b = b + [4]`, `b = []`, `n = n + 1` | moves the name (rebinding) | that name only |
 
 > **The test.** A bare name left of `=` is rebinding. A dot or a bracket is mutation.
 
-#### [day1#immutable-values] Numbers, strings and tuples cannot change, so sharing them is harmless
+#### [day1#immutable-values] Numbers and text cannot change, so sharing them is harmless
 
-*Mutable and immutable*
+*What can change*
 
-- **Cannot be changed.** `int`, `float`, `str`, `bool`, `tuple`, `None`. A "change" makes a new object.
-- **Can be changed in place.** `list`, `dict`, `set`, most objects you define. Sharing these surprises people.
+- **Immutable: cannot be changed.** `int`, `float`, `str`, `bool`, `tuple`, `None`. A "change" makes a new object.
+- **Mutable: can be changed in place.** `list`, `dict`, `set`, most objects you define.
 
 ```python
 # file: snippets/s2.py
@@ -174,7 +190,7 @@ y = y + 5
 print(x, y)          # 10 15
 ```
 
-#### [day1#copies-are-shallow] A copy is one level deep: the outside is new, the inside is shared
+#### [day1#copies-are-shallow] What does a copy of a dictionary share with the original?
 
 *Copies*
 
@@ -187,11 +203,11 @@ backup["readings"].append(0.7)
 print(meter["id"], meter["readings"])
 ```
 
-- `a[:]`, `list(a)`, `dict(d)`, `.copy()`: a new outer object
+- **It prints.** `M-0042 [0.6, 0.7]`: only the id was safe.
+
+- A copy is one level deep: `a[:]`, `list(a)`, `dict(d)`, `.copy()` make a new outer object
 - The inside is **not** copied: one list of readings, two dictionaries
 - `copy.deepcopy` copies all levels
-
-> **It prints** `M-0042 [0.6, 0.7]`: only the id was safe.
 
 #### [day1#equal-or-same] == asks "equal value?"; is asks "the same object?"
 
@@ -233,7 +249,7 @@ print(day)
 
 #### [day1#trace-table] Trace on paper: a column per name, a row per line that runs
 
-*The method*
+*Tracing by hand*
 
 | Line | `readings` | `copy` | Note |
 | --- | --- | --- | --- |
@@ -280,9 +296,11 @@ Trace eight snippets on paper, then check each answer in a step visualiser.
 - State a function's inputs and output in its signature and docstring
 - Explain what a function can see and change, using scope and the call stack
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#one-job-per-function] A forty-line script does four jobs, and you can test none of them
 
-*Decomposition*
+*One job each*
 
 1. **1 · Load** read the file into rows
 2. **2 · Clean** keep the numbers, count the rest
@@ -293,7 +311,7 @@ Trace eight snippets on paper, then check each answer in a step visualiser.
 
 #### [day1#contract-in-signature] Everything in comes through parameters; everything out through return
 
-*Contracts*
+*In and out*
 
 ```python
 # file: monthly_bill.py
@@ -308,8 +326,8 @@ def bill(total_m3):
     return amount + 5.0
 ```
 
-- The signature and docstring are the **contract**
-- Nothing outside is read or changed
+- The `def` line, the **signature**, names what comes in; the **docstring** says what comes out
+- Together they are its contract: nothing outside is read or changed
 - One line checks it: `bill(15.0) == 35.0`
 
 > **What goes wrong.** A function that `print`s its result returns `None`.
@@ -326,7 +344,7 @@ def bill(total_m3):
 
 #### [day1#scope-local-names] A name bound inside a function lives inside that call, and nowhere else
 
-*Scope*
+*Names inside a function*
 
 ```python
 # file: snippets/s5.py
@@ -341,20 +359,20 @@ print(total, add(7))     # 0 7
 ```
 
 - Assigning `total` inside `add` makes a **local** name
-- The `total` of line 1 is another name, in another scope
+- A name's scope is where it can be seen; line 1's `total` is in the file's global scope
 - A function may **read** an outer name; assigning never reaches it
 
 #### [day1#call-stack] Every call gets its own frame of names, stacked on the caller's
 
-*The call stack*
+*Calls inside calls*
 
 1. **bill(17.211)** total_m3, amount
 2. **main()** rows, values, skipped
-3. **the module** load_rows, clean, bill, main
+3. **the file itself** load_rows, clean, bill, main
 
-- The top frame is the function running now
+- The pile is the call stack; its top frame is the function running now
 - When it returns, its frame and names are gone
-- A **traceback** prints this stack at an error, top frame last
+- At an error, Python prints this stack, top frame last: a traceback
 
 #### [day1#docstrings-and-doctests] A docstring states the contract; a doctest is an example that runs
 
@@ -394,7 +412,7 @@ if __name__ == "__main__":
 ```
 
 - Run the file: `__name__` is `"__main__"`, so `main()` runs
-- Import it: `__name__` is `"monthly_bill"`, nothing runs
+- Import it from another file: `__name__` is `"monthly_bill"`, nothing runs
 - Tests import it, so they print no bill
 
 #### [day1#default-argument-trap] A default value is made once, when the function is defined
@@ -458,9 +476,11 @@ Split a 40-line script into four functions with stated inputs and outputs.
 - Read a type checker's report and find the line it points at
 - Handle a value that may be None before using it
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#hints-are-promises] A type hint is a promise about a value, written where a tool can check it
 
-*Type hints*
+*Promises in the code*
 
 ```python
 # file: parser.py
@@ -473,7 +493,7 @@ def parse_value(text: str) -> float | None:
 - `text: str`: callers pass text
 - `-> float | None`: a number, or `None`
 - Python **ignores** hints at run time
-- A **type checker** finds lines that break them
+- A type checker, a tool, finds lines that break them
 
 #### [day1#built-in-generics] Say what is inside: a list of what, a dictionary from what to what
 
@@ -483,11 +503,11 @@ def parse_value(text: str) -> float | None:
 | --- | --- | --- |
 | `list[float]` | a list of numbers | one meter's month |
 | `dict[str, int]` | text keys, whole-number values | readings per district |
-| `set[str]` | a set of text | the known meter ids |
-| `tuple[str, str, float]` | three values, in order | meter, day, cubic metres |
-| `dict[str, str]` | text to text | one row of a CSV file |
+| `set[str]` | text values, each once | the known meter ids |
+| `tuple[str, str, float]` | a tuple: three values, in order, fixed | meter, day, cubic metres |
+| `dict[str, str]` | text to text | one row read from a file |
 
-> **The last row matters.** A CSV reader gives text for every cell.
+> **The last row matters.** Read from a file, every cell is text.
 
 #### [day1#none-is-a-value] "Or None" in a hint forces every caller to handle the missing case
 
@@ -499,6 +519,8 @@ value = parse_value(text)
 return meter_id, day, round(value, 3)
 ```
 
+An empty cell crashes at `round(None, 3)`.
+
 ```python
 # file: after
 value = parse_value(text)
@@ -507,20 +529,19 @@ if value is None:
 return meter_id, day, round(value, 3)
 ```
 
-- Before: an empty cell crashes at `round(None, 3)`
-- After: the checker knows `value` is a `float` (**narrowing**)
+After the test, the checker knows `value` is a `float`: narrowing.
 
 > **Not `if not value`.** A reading of `0.0` is real, and "not value" too.
 
 #### [day1#checker-reads-annotated-only] On code without hints, a clean report from the checker proves nothing
 
-*From the lab's run*
+*Code without hints*
 
 - **0** issues on the supplied parser; 4 of 6 tests fail
 - **9** strict errors, all "missing a type annotation"
 - **9** new errors after five signatures: real bugs
 
-> **Strict mode** refuses unannotated functions. The labs use `mypy --strict`.
+> **Strict mode** refuses functions without hints. The labs use `mypy --strict`.
 
 #### [day1#read-a-checker-report] Every line of the report is a place, a complaint and a code
 
@@ -533,7 +554,7 @@ parser.py:43: error: Unsupported operand types for > ("float" and "str")  [opera
 parser.py:45: error: Incompatible return value type (got "str", expected "float | None")  [return-value]
 ```
 
-- **Line 26.** Unpacks something that may be `None`.
+- **Line 26.** Takes apart a value that may be `None`.
 - **Line 43.** Compares a number with text: a TypeError.
 - **Line 45.** Returns text where a number was promised.
 
@@ -591,9 +612,11 @@ Annotate the supplied reading parser and fix every error the type checker report
 - Use indentation to say which lines belong to a branch, a loop or a try
 - Reject a distractor by saying what it would do
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#what-is-a-parsons-problem] All the lines are given, scrambled. You decide order and indentation.
 
-*Parsons problems*
+*Scrambled lines*
 
 ```python
 # file: scrambled
@@ -606,13 +629,13 @@ for value in values:
 total = 0.0
 ```
 
-- No syntax to recall: every character is on the page
+- This is a Parsons problem: no syntax to recall, every character is on the page
 - Left to you: the **structure**
-- One line is a **distractor**: it does not belong
+- One line is a distractor: it does not belong
 
 #### [day1#bind-before-use] A line can run only after the lines that bind the names it reads
 
-*Rule 1*
+*Rule 1: order*
 
 1. **text = row[…].strip()** needs `row`, a parameter
 2. **value = float(text)** needs `text`
@@ -623,7 +646,7 @@ total = 0.0
 
 #### [day1#indentation-is-structure] Indentation says what belongs to what, and one level changes the answer
 
-*Rule 2*
+*Rule 2: indentation*
 
 ```python
 # file: right
@@ -660,7 +683,7 @@ def validate_reading(row, known):
     return ""
 ```
 
-- Each `if` guards one `return` with one reason
+- Each `if` with its `return` is a guard clause: one bad case, one reason
 - The order of guards is part of the specification
 
 #### [day1#try-wraps-one-line] try wraps the one line that can fail; except names that failure
@@ -675,7 +698,7 @@ except ValueError:
     return "NOT_A_NUMBER"
 ```
 
-- `float("N/A")` raises **ValueError**
+- `float("N/A")` stops with a **ValueError**, an exception: an error that code can catch
 - `except TypeError:` catches nothing here: the function crashes
 - A bare `except:` also catches your own mistakes
 
@@ -788,6 +811,8 @@ Five snippets on paper: `labs/drills/day2.md`. No computer, no assistant. Write 
 - Build an index from a key to a record and use it in place of a search
 - Explain why a loop inside a loop is slow on 100,000 rows, and measure it
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#dict-is-an-index] A dictionary answers "what belongs to this key?" in one step
 
 *Dictionaries*
@@ -806,7 +831,7 @@ print("M-9001" in district_of)
 - A lookup does not search: it goes straight there
 - `in` asks whether a key exists
 
-> **Think "index", like the back of a book.** You do not read the book to find a word; you look it up.
+> **That is an index, like the back of a book.** You do not read the book to find a word; you look it up.
 
 #### [day2#counting-pattern] Counting: one pass, one dictionary, get with a default
 
@@ -824,7 +849,7 @@ for reading in readings:
 - `counts[key] += 1` alone raises `KeyError` on a new key
 - `collections.Counter(…)` is this loop, ready made
 
-- **On the month.** 588 meters; M-0001 has 30 readings, one per day (lab 2.1).
+- **On the month.** 588 meters; M-0001 has 30 readings, one per day.
 
 #### [day2#grouping-pattern] Grouping: the value is a list, and each record joins the list of its key
 
@@ -841,7 +866,7 @@ for reading in readings:
 
 - `setdefault(key, [])` gives the key's list, made empty the first time
 - After the loop, `by_meter["M-0042"]` is that meter's month
-- `readcheck` groups like this to find each meter's median
+- `readcheck` groups like this to find each meter's median, its middle value
 
 > **What goes wrong.** `dict.fromkeys(ids, [])` gives every key the **same** list.
 
@@ -862,7 +887,7 @@ for reading in readings:
 
 #### [day2#nested-loop-cost] The same counts, a hundred times slower: a loop inside a loop
 
-*From the lab's run*
+*The cost of searching*
 
 - **2.3 s** nested loop: search 600 meters per reading
 - **0.024 s** dictionary: index once, one lookup per reading
@@ -874,7 +899,7 @@ for reading in readings:
 
 *Why one step*
 
-- Python turns the key into a number, its **hash**: an address
+- Python turns the key into a number, its hash: an address
 - Finding a key costs the same in 600 entries or 600,000
 - The price: a key must never change. Lists cannot be keys
 
@@ -896,7 +921,7 @@ TypeError: unhashable type: 'list'
 | `district_of.get(meter_id)` | gives `None` | missing is normal; handle `None` |
 | `meter_id in district_of` | gives `False` | you only need to know |
 
-> **At the regional water utility (the case organisation),** 20 rows name an unknown meter. A loud `KeyError` finds them; a quiet `get` hides them.
+> **At the water utility,** 20 rows name an unknown meter. A loud `KeyError` finds them; a quiet `get` hides them.
 
 #### [day2#check-index-outside-loop] Why is this version still slow?
 
@@ -906,7 +931,7 @@ TypeError: unhashable type: 'list'
 
 - A. The index is rebuilt for every reading, walking all the meters
 - B. Dictionary lookups are slow when the dictionary has 600 keys
-- C. Comprehensions are slower than loops
+- C. A one-line dictionary is slower to build than the same loop written out
 - D. 100,000 rows are too many for a Python loop
 
 #### [day2#lab-2-1] Count readings per meter and district
@@ -933,9 +958,11 @@ Count readings per meter and district, then time a nested-loop version on 100,00
 - Compare two collections with difference and intersection
 - Use a tuple as a key to find repeated records
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#set-is-membership] A set holds each value once and answers "is it in there?" in one step
 
-*Sets*
+*Membership*
 
 ```python
 # file: known.py
@@ -994,7 +1021,7 @@ print("M-9001" in known)      # False
 
 #### [day2#seen-set-pattern] Finding repeats: remember what you have seen, as a set of tuples
 
-*Pattern*
+*A pattern with sets*
 
 ```python
 # file: coverage_report.py
@@ -1062,9 +1089,11 @@ Find meters with no reading and readings with no known meter.
 - Write a generator function that yields records while a file is read
 - Compare the peak memory of a list and of a stream, and say when each fits
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#comprehension-forms] A comprehension builds a collection in one expression: what, from where, which
 
-*Comprehensions*
+*One expression*
 
 ```python
 # file: forms.py
@@ -1095,7 +1124,7 @@ ok = [float(r["consumption_m3"]) for r in rows if r["consumption_m3"].strip() !=
 
 #### [day2#generator-function] A function with yield hands over one value, then waits to be asked again
 
-*Generators*
+*Pausing a function*
 
 ```python
 # file: stream.py
@@ -1108,22 +1137,22 @@ def read_values(path):
 
 - `return` ends a function; `yield` **pauses** it
 - The next request resumes it after the `yield`
-- One row exists at a time
+- Such a function is a generator: one row exists at a time
 
 #### [day2#lazy-nothing-runs] Calling a generator function runs nothing: the work happens when values are asked for
 
-*Laziness*
+*Nothing runs yet*
 
 - call: `values = read_values("data/readings_large.csv")` no file opened yet
 - next(values): opens the file, gives `0.606`, pauses
 - next(values): gives `0.544`, pauses
 - sum(values): asks until the file ends: the total of what is **left**
 
-> **`for` and `sum` ask for you.** You rarely write `next`.
+> Work done only when asked for is lazy. **`for` and `sum` ask for you.**
 
-#### [day2#memory-list-vs-stream] The same total of 100,000 rows, with two hundred times less memory
+#### [day2#memory-list-vs-stream] The same total of 100,000 rows: how much memory does each way need?
 
-*From the lab's run*
+*Memory*
 
 | Item | Value |
 | --- | --- |
@@ -1208,6 +1237,8 @@ Stream a large readings file with a generator and compare peak memory with a lis
 - Sort records by several fields with a key function that returns a tuple
 - Leave out of a record the personal data the task does not need
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#dict-records-fail-late] A dictionary as a record accepts any mistake until the line that uses it
 
 *Records*
@@ -1226,7 +1257,7 @@ if ticket["opened"] < "2026-09-01":
 
 #### [day2#dataclass-basics] A data class is a record with named, typed fields, written in six lines
 
-*Data classes*
+*Records with names*
 
 ```python
 # file: tickets.py
@@ -1240,7 +1271,7 @@ class Ticket:
     text: str
 ```
 
-- The decorator writes the constructor, a printout and `==`
+- The `@dataclass` line writes the code that builds one, a printout and `==`
 - `Ticket(ticket_id="T-20001", opened=…)` builds one; `t.priority` reads a field
 - A misspelt field: the checker reports it before the run
 
@@ -1277,9 +1308,9 @@ dataclasses.FrozenInstanceError:
 - `today` is a parameter. A method that asked the clock would give another answer tomorrow
 - `opened` is a `date`, so subtraction gives days
 
-- **On the queue.** T-20087, the oldest urgent ticket, is 41 days old on 1 October 2026 (lab 2.4).
+- **On the queue.** T-20087, the oldest urgent ticket, is 41 days old on 1 October 2026.
 
-#### [day2#sort-with-key] sorted needs to know what to compare: give it a key function
+#### [day2#sort-with-key] sorted needs to be told what to compare
 
 *Sorting*
 
@@ -1294,10 +1325,10 @@ by_rank = sorted(tickets,
                  key=lambda t: RANK[t.priority])
 ```
 
-- The key is called once per item; items sort by what it returns
+- A key function is called once per item; items sort by what it returns
+- `lambda t: …` is a small function written in place
 - By text: high, low, normal, urgent. Useless
 - By rank: urgent first, because 0 is smallest
-- `lambda t: …` is a small function written in place
 
 #### [day2#tuple-keys-multi-sort] A key that returns a tuple sorts by the first item, then the second, then the third
 
@@ -1321,7 +1352,7 @@ sorted(waiting, key=lambda t: (PRIORITY_RANK[t.priority], t.opened, t.ticket_id)
 
 *Responsible use*
 
-- **In the file.** Ten fields, with a phone number and an identity number: personal data.
+- **In the file.** Ten fields, with a phone number and an identity number: personal data, which can identify a person.
 - **In `Ticket`.** Six fields. The queue needs to call nobody and identify nobody.
 
 - A field never copied cannot be printed, logged or written by mistake
@@ -1366,7 +1397,7 @@ Model a ticket as a data class and sort tickets by priority and age.
 
 *Next*
 
-Tomorrow: wrong encodings, broken lines and two planted defects. Drill 3 is a traceback on paper.
+Tomorrow: text that will not read, broken lines and two planted defects. Drill 3 is a traceback on paper.
 
 ## Day 3: Files, text and failure
 
@@ -1416,6 +1447,8 @@ A program, its traceback, five questions: `labs/drills/day3.md`. On paper, no as
 - Write JSON output that is the same on every run and keeps Arabic readable
 - Mask personal data before anything is written, printed or logged
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#open-with-names] Three things to say every time you open a text file
 
 *Opening a file*
@@ -1428,14 +1461,14 @@ with open(path, encoding="utf-8",
 ```
 
 - `with`: the file is closed when the block ends, even after an error
-- `encoding="utf-8"`: you decide how bytes become text, not the machine
-- `newline=""`: for CSV, the csv module handles line ends
+- `encoding="utf-8"`: the encoding, the table that turns stored numbers into letters, is yours to name
+- `newline=""`: the `csv` reader then handles line ends itself
 
-> **What goes wrong.** No encoding: Arabic reads on one laptop and crashes on the next.
+> **What goes wrong.** No encoding named: Arabic reads on one laptop and crashes on the next.
 
-#### [day3#csv-everything-is-text] A CSV reader hands you text for every cell. Numbers and dates are your job.
+#### [day3#csv-everything-is-text] In a comma-separated values (CSV) file every cell is text. Numbers and dates are your job.
 
-*CSV*
+*Reading a table*
 
 ```python
 # file: at a prompt
@@ -1447,13 +1480,14 @@ with open(path, encoding="utf-8",
 '5.3995.399'
 ```
 
+- A table as text: one row per line, commas between cells, a header row of names
 - `csv.DictReader`: one `dict[str, str]` per row, keyed by the header
 - CSV has no types: `'5.399'` is text until `float`
 - Convert at the door; reject there what will not convert
 
 #### [day3#csv-is-not-split] A comma inside a cell is why line.split(",") is not a CSV reader
 
-*Why a module, not split*
+*Why a reader, not split*
 
 ```text
 # file: readings_2026_09.csv
@@ -1470,9 +1504,9 @@ M-0580,2026-09-01,"0,361"
 - A spreadsheet with a decimal comma writes numbers this way, in quotes
 - 7 such cells: the reader keeps them whole; `float` refuses them (NOT_A_NUMBER)
 
-#### [day3#json-lines] JSON Lines is one JSON value per line: a file you can read one record at a time
+#### [day3#json-lines] One ticket per line: a file you can read one record at a time
 
-*JSON Lines*
+*Records as text*
 
 ```python
 # file: load.py
@@ -1481,13 +1515,14 @@ with open(path, encoding="utf-8") as file:
         ticket = json.loads(line)
 ```
 
-- A broken line spoils one record, not the file
-- Records can be appended and streamed
+- Each line is one JSON (JavaScript Object Notation) value: a record written as text
+- A file of one JSON value per line is JSON Lines
+- A broken line spoils one record, not the file; records can be appended and streamed
 - Unlike CSV, values have types: text, number, true, false, null
 
-- **At the water utility (the case organisation).** 400 tickets, one line each. Text in Arabic, English or both.
+- **At the water utility.** 400 tickets, one line each. Text in Arabic, English or both.
 
-#### [day3#write-reproducible] Write output that is the same bytes on every run, and that a person can read
+#### [day3#write-reproducible] Write output that is identical on every run, and that a person can read
 
 *Writing*
 
@@ -1503,9 +1538,9 @@ with open(path, "w", encoding="utf-8",
 - `ensure_ascii=False`: Arabic stays Arabic, not escapes
 - `indent=2`: one field per line, easy to compare
 - Keys in a fixed order, from `sorted` names
-- No clock time in the file: put it in the log
+- No clock time in the file: put it in the run's log
 
-> **Same input, same bytes.** Then two files answer "did anything change?".
+> **Same input, same file.** Then two files answer "did anything change?".
 
 #### [day3#tickets-are-personal-data] A ticket is personal data in three places, and the third is easy to miss
 
@@ -1515,22 +1550,22 @@ with open(path, "w", encoding="utf-8",
 - **The identity field.** No report needs it. Never copied out.
 - **The free text.** "Call me on 05…": 14 of 400 texts hold a phone number.
 
-> **Mask before anything is written, printed or logged.** A debug print is a leak too.
+> **Mask, keeping only what the task needs, before anything is written, printed or logged.** A debug print is a leak too.
 
-#### [day3#mask-before-write] A pattern that looks right finds 9 of the 14 phone numbers
+#### [day3#mask-before-write] Two patterns for a phone number, tried on the 14 texts that hold one
 
-*From the lab's run*
+*Testing a mask*
 
 | Pattern | Found |
 | --- | --- |
 | `\+?[0-9]{9,}` | 9 of 14 |
 | `\+?\d{9,}` | 14 of 14 |
 
+- A **regular expression** is a search pattern: `[0-9]{9,}` means nine or more of the digits 0 to 9
 - Five numbers are in Arabic-Indic digits: ٠٥٥…
 - `\d` matches a digit of any script; `[0-9]` only ten characters
-- Count what the mask caught; do not trust the pattern's look
 
-> **Test a mask on the data it must protect.**
+> **Test a mask on the data it must protect,** and count what it caught.
 
 #### [day3#check-mask-where] Where does the masking go?
 
@@ -1567,17 +1602,19 @@ Load readings and tickets and write a JSON summary per district, masking phone n
 - Read a UnicodeDecodeError: the codec, the byte and the position
 - Decode a file line by line and report the lines that fail instead of ignoring them
 
-#### [day3#bytes-and-text] A file holds bytes. Text appears only when an encoding is applied.
+Course map: Day 3 of 4, session 2 of 4
 
-*Bytes and text*
+#### [day3#bytes-and-text] A file holds bytes, numbers from 0 to 255. Text appears only when an encoding is applied.
+
+*What a file holds*
 
 | The word عداد (meter) | Bytes |
 | --- | --- |
-| in UTF-8 | `d8 b9 d8 af d8 a7 d8 af` |
-| in Windows-1256 | `da cf c7 cf` |
+| in UTF-8, today's usual encoding | `d8 b9 d8 af d8 a7 d8 af` |
+| in Windows-1256, an older Arabic one | `da cf c7 cf` |
 
 - **Text** (`str`): 4 characters here
-- **Bytes**: numbers from 0 to 255; 8 here, or 4
+- **Bytes**: 8 here, or 4
 - An **encoding** is the table between them: `encode`, `decode`
 
 > **The bytes do not say which table wrote them.**
@@ -1586,7 +1623,7 @@ Load readings and tickets and write a JSON summary per district, masking phone n
 
 *UTF-8*
 
-- **One byte.** English letters and digits, as in ASCII. `M-0042` is six bytes.
+- **One byte.** English letters and digits. `M-0042` is six bytes.
 - **Two bytes.** Each Arabic letter: ف is `d9 81`.
 - **Not every byte order is valid.** Bytes that are **not** UTF-8 fail loudly.
 
@@ -1607,9 +1644,9 @@ with open(path) as file:        # which encoding?
 - Most servers and cloud notebooks: UTF-8
 - The same script and file work in one place, fail in the other
 
-> **This is changing.** PEP 686 makes UTF-8 the default from Python 3.15. Until then, name the encoding.
+> **This is changing.** Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Until then, name the encoding.
 
-#### [day3#read-a-decode-error] A decode error names the codec, the byte and the position. Use all three.
+#### [day3#read-a-decode-error] A decode error says which table, which byte and where. Use all three.
 
 *Reading the error*
 
@@ -1619,7 +1656,7 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 125:
     character maps to <undefined>
 ```
 
-- **The codec.** "charmap": a one-byte table, the default.
+- **The codec.** Python's word for the table: "charmap", a one-byte table, the default.
 - **The byte.** `0x81`: in UTF-8, half of ف.
 - **The position.** Byte 125: where to look in the file.
 
@@ -1652,7 +1689,7 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 125:
 
 #### [day3#line-by-line-report] Decode each line by itself, so that one bad line cannot hide the rest
 
-*The method*
+*Decoding line by line*
 
 ```python
 # file: decode.py
@@ -1704,6 +1741,8 @@ Open a ticket file that fails to decode, read it with the declared encoding and 
 - Define an exception that carries a reason code and a detail
 - Write a loader in which accepted plus rejected equals the lines of the input
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#three-ways-to-meet-bad-data] A program can meet a bad record in three ways. Only one is acceptable.
 
 *Bad input*
@@ -1719,8 +1758,8 @@ Open a ticket file that fails to decode, read it with the declared encoding and 
 *Exceptions*
 
 1. **parse_value("N/A")** raises ValueError
-2. **parse_row(row)** no handler: passes it on
-3. **load_readings(path)** has try and except: handles it, goes on
+2. **parse_row(row)** no `try` and `except`: passes it on
+3. **load_readings(path)** its `try` and `except`, the **handler**: handles it, goes on
 
 - `raise` stops the function at once
 - Each caller handles it or is stopped too
@@ -1739,6 +1778,8 @@ except Exception:
     skipped += 1
 ```
 
+`flaot` raises `NameError` on every row; all 17,690 are "skipped".
+
 ```python
 # file: specific
 try:
@@ -1747,8 +1788,7 @@ except ValueError:
     skipped += 1
 ```
 
-- Left: `flaot` raises `NameError` on every row; all 17,690 are "skipped"
-- Right: only "not a number" is handled. Anything else stops the run
+Only "not a number" is handled. Anything else stops the run.
 
 > **A bare `except:` is the widest net.** The labs refuse it.
 
@@ -1768,7 +1808,7 @@ raise Rejected("BAD_PRIORITY",
                f"priority is {value!r}")
 ```
 
-- A **reason code** for programs: counted, grouped, tested
+- A reason code for programs: counted, grouped, tested
 - A **detail** for people: the actual value
 - The handler catches only `Rejected`; anything else is a bug
 
@@ -1788,7 +1828,7 @@ return ticket
 ```
 
 - It returns **only** good tickets
-- Let the library judge: `fromisoformat` knows September has 30 days
+- Let Python's own date code judge: `fromisoformat` knows September has 30 days
 - Translate its `ValueError` into your own exception
 - The first guard that fires wins: one reason per line
 
@@ -1815,7 +1855,7 @@ for line_no, line in enumerate(file, start=1):
 
 #### [day3#account-for-every-line] 435 lines in: 400 accepted, 35 rejected, 0 unaccounted for
 
-*From the lab's run*
+*Accounting for every line*
 
 | Reason | Lines |
 | --- | --- |
@@ -1870,16 +1910,18 @@ Reject malformed lines with a reason code so every input line is accounted for.
 - Shrink a failing input to the smallest one that still fails
 - Write a regression test that fails on the defect and passes on the fix
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#six-steps] Six steps turn "it gives wrong numbers" into a fix that stays fixed
 
-*A method, not a talent*
+*A routine, not a talent*
 
 - **1 · Reproduce.** One command that shows the wrong result, every time.
 - **2 · Shrink.** The smallest input that still shows it.
 - **3 · Hypothesis.** One sentence: "I think … because …".
 - **4 · Test it.** An observation that would prove you wrong.
 - **5 · Fix.** The smallest change, at the cause.
-- **6 · Regression check.** A test that fails without the fix.
+- **6 · Regression.** Keep it fixed with a regression test: a test that fails without the fix.
 
 #### [day3#read-traceback-bottom-up] Read a traceback from its last line upward
 
@@ -1913,7 +1955,7 @@ ValueError: could not convert string to float: 'N/A'
 
 #### [day3#shrink-the-input] Shrink until the failing case fits in your head
 
-*Step 2*
+*Shrinking the input*
 
 1. **17,690 rows** fails, and tells you nothing
 2. **Half of them** still fails? Halve again
@@ -1925,7 +1967,7 @@ ValueError: could not convert string to float: 'N/A'
 
 #### [day3#hypothesis-then-test] Say what you think is wrong before you touch the code, then try to prove yourself wrong
 
-*Steps 3 and 4*
+*Guess, then try to disprove it*
 
 - **A hypothesis.** "Line 40 of report.py starts the total at 1." A file, a line, a reason.
 - **A test of it.** "Then one row gives 2." It gives 1: the hypothesis is dead, no code changed.
@@ -1940,7 +1982,7 @@ breakpoint()                 # or stop here:
 
 #### [day3#regression-test] A regression test fails on the defect and passes on the fix. Then it stays.
 
-*Step 6*
+*Keeping the fix*
 
 ```python
 # file: test_regression.py
@@ -1965,14 +2007,14 @@ def test_total_of_one_row():
 
 - **After the attempt.** Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.
 
-#### [day3#check-debug-next-step] What is the next step?
+#### [day3#check-debug-next-step] Which step comes next?
 
 *Checkpoint*
 
 **Question:** The report shows district D-05 with twice its readings. One command reproduces it every time. You have not opened the code yet.
 
 - A. Find the smallest input that still doubles: a handful of rows
-- B. Read the whole package from the top until something looks wrong
+- B. Read all the tool's code from the top until something looks wrong
 - C. Divide the count of that district by two in the report
 - D. Write a regression test on the whole month file
 
@@ -2052,16 +2094,18 @@ A scrambled function, then a bug to find by hand: `labs/drills/day4.md`. On pape
 - Find a name that only the kernel remembers and an output that the code on screen does not produce
 - Choose a notebook, a script or a module for a task, with a one-line reason
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#page-and-kernel] A notebook is two things: a page that is saved and a memory that is not
 
 *Notebooks*
 
 - **The page.** Cells, and under each the output of its last run. The file `analysis.ipynb` that you send.
-- **The kernel.** A running Python holding every name bound since it started. It lives on your laptop only.
+- **The memory.** The kernel, a running Python, holds every name bound since it started. It lives on your laptop only.
 
 > **What goes wrong.** The page and the kernel can disagree, and nothing on screen says so.
 
-#### [day4#execution-counts] The number in brackets is the order of running, not the order on the page
+#### [day4#execution-counts] The number in brackets, the execution count, is the order of running, not the order on the page
 
 *Reading a saved notebook*
 
@@ -2080,7 +2124,7 @@ A scrambled function, then a bug to find by hand: `labs/drills/day4.md`. On pape
 
 #### [day4#deleted-cell] A deleted cell leaves its names behind in the kernel
 
-*Hidden state, first form*
+*What the kernel keeps*
 
 ```python
 # file: cell [2], run once, then deleted
@@ -2095,7 +2139,8 @@ if row["meter_id"] not in known:
 
 - For its author it works: the kernel still holds `known`
 - For anyone else, or after a restart: `NameError: name 'known' is not defined`
-- The file does not contain the code behind its own outputs
+
+> **The file does not contain the code behind its own outputs.** What the kernel holds and the page does not show is hidden state.
 
 #### [day4#stale-output] An output can be older, or newer, than the code printed above it
 
@@ -2136,7 +2181,7 @@ print(len(anomalies), "anomalies")
 
 - **Notebook.** For looking: a question asked once, results and notes on one page.
 - **Script.** For repeating: the same steps on new files, with one command.
-- **Module.** For sharing: functions other code imports, tested in one place.
+- **Module.** For sharing: a module is a file of functions other code imports, tested in one place.
 
 > **They work together.** A notebook that imports a tested module is a good notebook.
 
@@ -2188,20 +2233,22 @@ Run a notebook out of order, find the hidden-state bug, then restart and run all
 - Write a command line with required arguments, a default and a useful exit code
 - Produce a report that is byte for byte the same on two runs over the same files
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#cells-to-functions] Each cell becomes a function. What is left is the order, and that is main.
 
 *From notebook to tool*
 
-| In the notebook | In the package |
+| In the notebook | In the tool |
 | --- | --- |
 | Read the registry | `load_meters(path)` |
 | Keep valid readings | `load_readings(path, known)` |
 | Find anomalies | `find_anomalies(readings, factor)` |
 | Print tables | `render(...)`, which returns text |
-| File names typed into cells | arguments of the command line |
+| File names typed into cells | words typed after the command |
 | You, pressing run in order | `main()` |
 
-> **What changed.** Kernel names became arguments and return values.
+> **What changed.** Kernel names became parameters and return values.
 
 #### [day4#import-against-run] Importing a file runs its top level. So the top level should only define things.
 
@@ -2225,14 +2272,14 @@ if __name__ == "__main__":
 
 #### [day4#entry-point] An entry point is the one door through which the tool is started
 
-*A package as a program*
+*Starting the tool*
 
 ```text
-# file: the package
+# file: the tool's folder
 readcheck/
   __init__.py
   __main__.py     the door
-  cli.py          arguments and main()
+  cli.py          the command line and main()
   readings.py     load and validate
   anomalies.py    the rule
   report.py       aggregate and render
@@ -2245,12 +2292,12 @@ from readcheck.cli import main
 raise SystemExit(main())
 ```
 
-- `python -m readcheck` runs `__main__.py`
+- A package is a folder of modules; `python -m readcheck` runs its `__main__.py`
 - `SystemExit` hands `main()`'s number to the system
 
-#### [day4#arguments] Arguments replace the file names typed into cells
+#### [day4#arguments] Command-line arguments, the words after the command, replace the file names typed into cells
 
-*argparse*
+*The command line*
 
 ```python
 # file: readcheck/cli.py
@@ -2264,7 +2311,7 @@ report.add_argument("--factor", type=float, default=3.0,
 - **Required or default.** An input is required; a setting has a default.
 - **Documented.** `--help` is built from these calls.
 
-#### [day4#exit-codes] The exit code is how a tool tells a schedule whether it worked
+#### [day4#exit-codes] A tool ends with a number, its exit code, that tells a schedule whether it worked
 
 *Speaking to other programs*
 
@@ -2292,7 +2339,7 @@ log.error("no such file: %s", path)
 ```
 
 - Every message has a level: `-v` shows the steps
-- Logs go to the error stream; the output stays clean
+- Logs go to a second channel, the error stream; the output stays clean
 - Counts and file names belong in a log; phone numbers do not
 
 > **Personal data.** A log is copied and kept for years. Mask before you log.
@@ -2350,6 +2397,8 @@ Move the supplied notebook logic into a module with a command-line entry point.
 - Choose examples at the boundary, for empty input and for each argument of a rule
 - Judge a set of tests by the wrong versions of the code it would catch
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#example-with-a-verdict] A test is an example with a verdict
 
 *Tests*
@@ -2393,7 +2442,7 @@ def test_exactly_three_times_is_not_an_anomaly():
 
 - **The boundary.** Exactly three times the median, and just above. `>` and `>=` differ at one point.
 - **Nothing.** An empty history: the docstring decides, a test holds it.
-- **Each argument.** If no test changes with `factor`, ignoring it goes unseen.
+- **Each parameter.** If no test changes with `factor`, ignoring it goes unseen.
 
 > **To find them,** read the docstring and signature: each promise gets an example.
 
@@ -2401,17 +2450,17 @@ def test_exactly_three_times_is_not_an_anomaly():
 
 *An example that discriminates*
 
+- First history: a rule on the mean passes every test
+- Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)
+
 | History | Median | Mean |
 | --- | --- | --- |
 | 1, 1, 1 | 1.0 | 1.0 |
 | 1, 1, 1, 1, 10 | 1.0 | 2.8 |
 
-- First history: a rule on the mean passes every test
-- Second: 3.5 is an anomaly by the median (above 3.0), not by the mean (below 8.4)
-
 #### [day4#what-passing-proves] Passing tests prove the examples, not the program
 
-*What a green run means*
+*What passing means*
 
 - **What you know.** On these inputs, these answers, after every change.
 - **What you do not know.** Inputs nobody thought of. Defect B passed every test on a sorted list.
@@ -2486,6 +2535,8 @@ Write five tests for the anomaly rule, including empty and boundary inputs.
 - Ask an assistant for a hint that leaves the reasoning with you
 - Explain a fix in your own words, without the code and without the assistant
 
+Course map: Day 4 of 4, session 4 of 4
+
 #### [day4#the-honest-question] An assistant can write this week's code in seconds. So what did you learn it for?
 
 *The question of the week*
@@ -2498,14 +2549,14 @@ Write five tests for the anomaly rule, including empty and boundary inputs.
 
 #### [day4#the-evidence] Learning a new library with an assistant: the task got done, less of it stayed
 
-*A randomised experiment, 2026*
-
-- **67%** average quiz score, coding by hand
-- **50%** average quiz score, coding with an AI assistant
+*One study, 2026*
 
 - Developers learnt a new Python library, half with an assistant
 - Then all took the same quiz, without help
 - A company that builds assistants ran the study
+
+- **67%** average quiz score, coding by hand
+- **50%** average quiz score, coding with an AI assistant
 
 Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2026), arXiv 2601.20245.
 
@@ -2651,7 +2702,9 @@ python -m workorders report \
 
 #### [capstone#rubric] The rubric
 
-*How the repository is scored*
+*How your work is scored*
+
+Your **repository** is the project folder and its saved history; a **fresh clone** is a new copy of it, as the assessor gets it.
 
 | Item | Value |
 | --- | --- |
@@ -2712,7 +2765,7 @@ Clone your own repository into a new folder and run the command there. Run the p
 
 - **The follow-up task:** one new validation rule for `readcheck`, with tests, reviewed by a peer. It is tracked: `labs/followup/`
 - **Your tool stays yours:** keep it reproducible, and add the next rule you named in "what the tool does not check"
-- **Next Academy courses:** FN-102 for version control, FN-104 for SQL and Arabic text normalisation, then the AI Engineering or the Data Science track
+- **Next Academy courses:** FN-102 for version control, FN-104 for databases with SQL and for Arabic text normalisation, then the AI Engineering or the Data Science track
 
 #### [capstone#thanks] Thank you
 

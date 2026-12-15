@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -27,11 +27,11 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *The week*
 
-1. **Day 1**: Read before you write (trace, functions, types)
-2. **Day 2**: Collections (dictionaries, sets, generators, records)
-3. **Day 3**: Files, text and failure (CSV, encodings, exceptions, debugging)
-4. **Day 4**: From notebook to tool (entry point, tests, the tutor)
-5. **Capstone**: Your own tool (work orders, a public repository)
+1. **Day 1**: Read before you write
+2. **Day 2**: Collections
+3. **Day 3**: Files, text and failure
+4. **Day 4**: From notebook to tool
+5. **Capstone**: Your own tool
 
 #### [day1#ai-off-tutor-full] Three ways of working with an assistant, and every lab says which
 
@@ -51,7 +51,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 | `readings_2026_09.csv` | 17,690 daily readings, 129 of them bad |
 | `tickets.jsonl` | 400 service tickets, Arabic and English |
 
-- **The metering analyst**: a notebook nobody else can rerun
+- **The metering analyst**: a notebook (code and results on one page) nobody else can rerun
 - **The customer care lead**: wants the ticket queue sorted
 - **You**: the junior analyst who builds **readcheck**, a command-line tool
 
@@ -71,6 +71,15 @@ cd 1.1
 - `lab.py start 2.1 --discard` resets a lab
 - `lab.py check 2.1` says what is still to do
 
+#### [day1#course-assumes] What this course assumes
+
+*Refresher*
+
+- Every value has a type: `int` and `float` for numbers, `str` for text, `bool` for `True` or `False`
+- A list holds values in order; counted from position 0
+- A dictionary finds a value by its **key**, written in square brackets
+- A function is named code: `def` lists its parameters, a call fills them, `return` hands back a result
+
 #### [day1#drill-1] Predict the output · 10 minutes
 
 *Drill 1 · AI off*
@@ -86,6 +95,10 @@ Five snippets on paper: `labs/drills/day1.md`. No computer, no assistant. Write 
 - **Session 3 · Type hints and a checker**: Type hints as promises a checker verifies: built-in generics, None as a value that must be handled, and reading the checker's report
 - **Session 4 · Parsons problems**: Rebuilding a function from its scrambled lines: order, indentation, and the lines that do not belong
 
+#### [day1#course-map] The course at a glance
+
+*Python for Data and AI Work*
+
 ### Session 1: Values, names and references
 
 #### [day1#s1] Values, names and references
@@ -96,6 +109,8 @@ Five snippets on paper: `labs/drills/day1.md`. No computer, no assistant. Write 
 - Predict when two names share one mutable object and when they do not
 - Distinguish rebinding a name from mutating an object
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#a-name-is-a-label] A name is a label tied to an object, not a box that holds a value
 
 *Names and objects*
@@ -105,18 +120,19 @@ Five snippets on paper: `labs/drills/day1.md`. No computer, no assistant. Write 
 reading = 0.742
 latest = reading
 reading = 0.810
-print(latest)        # 0.742
+print(latest)
 ```
 
-- Line 1 ties `reading` to the object `0.742`
+- Line 1 ties, or **binds**, `reading` to the object `0.742`
 - Line 2 ties a **second name** to the same object
 - Line 3 ties `reading` to a new object
+- It prints `0.742`
 
 > **Read `=` as "now names".**
 
-#### [day1#assignment-never-copies] Assignment never copies: b = a gives one list two names
+#### [day1#assignment-never-copies] Does b = a copy the list?
 
-*Aliasing*
+*Assignment*
 
 ```python
 # file: snippets/s1.py
@@ -128,7 +144,7 @@ print(a, len(b))
 
 - **It prints.** `[1, 2, 3, 4] 4`
 
-One list. `append` changed it; both names show it.
+No: assignment never copies. One list, two names, each an alias of the other.
 
 > **What goes wrong.** `backup = rows`, then you clean `rows`: the backup is cleaned too.
 
@@ -138,17 +154,17 @@ One list. `append` changed it; both names show it.
 
 | The line | What it does | Who sees it |
 | --- | --- | --- |
-| `b.append(4)`, `b[0] = 9`, `d["k"] = 1` | changes the object (**mutation**) | every name |
-| `b = b + [4]`, `b = []`, `n = n + 1` | moves the name (**rebinding**) | that name only |
+| `b.append(4)`, `b[0] = 9`, `d["k"] = 1` | changes the object (mutation) | every name |
+| `b = b + [4]`, `b = []`, `n = n + 1` | moves the name (rebinding) | that name only |
 
 > **The test.** A bare name left of `=` is rebinding. A dot or a bracket is mutation.
 
-#### [day1#immutable-values] Numbers, strings and tuples cannot change, so sharing them is harmless
+#### [day1#immutable-values] Numbers and text cannot change, so sharing them is harmless
 
-*Mutable and immutable*
+*What can change*
 
-- **Cannot be changed.** `int`, `float`, `str`, `bool`, `tuple`, `None`. A "change" makes a new object.
-- **Can be changed in place.** `list`, `dict`, `set`, most objects you define. Sharing these surprises people.
+- **Immutable: cannot be changed.** `int`, `float`, `str`, `bool`, `tuple`, `None`. A "change" makes a new object.
+- **Mutable: can be changed in place.** `list`, `dict`, `set`, most objects you define.
 
 ```python
 # file: snippets/s2.py
@@ -158,7 +174,7 @@ y = y + 5
 print(x, y)          # 10 15
 ```
 
-#### [day1#copies-are-shallow] A copy is one level deep: the outside is new, the inside is shared
+#### [day1#copies-are-shallow] What does a copy of a dictionary share with the original?
 
 *Copies*
 
@@ -171,11 +187,11 @@ backup["readings"].append(0.7)
 print(meter["id"], meter["readings"])
 ```
 
-- `a[:]`, `list(a)`, `dict(d)`, `.copy()`: a new outer object
+- **It prints.** `M-0042 [0.6, 0.7]`: only the id was safe.
+
+- A copy is one level deep: `a[:]`, `list(a)`, `dict(d)`, `.copy()` make a new outer object
 - The inside is **not** copied: one list of readings, two dictionaries
 - `copy.deepcopy` copies all levels
-
-> **It prints** `M-0042 [0.6, 0.7]`: only the id was safe.
 
 #### [day1#equal-or-same] == asks "equal value?"; is asks "the same object?"
 
@@ -217,7 +233,7 @@ print(day)
 
 #### [day1#trace-table] Trace on paper: a column per name, a row per line that runs
 
-*The method*
+*Tracing by hand*
 
 | Line | `readings` | `copy` | Note |
 | --- | --- | --- | --- |
@@ -264,9 +280,11 @@ Trace eight snippets on paper, then check each answer in a step visualiser.
 - State a function's inputs and output in its signature and docstring
 - Explain what a function can see and change, using scope and the call stack
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#one-job-per-function] A forty-line script does four jobs, and you can test none of them
 
-*Decomposition*
+*One job each*
 
 1. **1 · Load** read the file into rows
 2. **2 · Clean** keep the numbers, count the rest
@@ -277,7 +295,7 @@ Trace eight snippets on paper, then check each answer in a step visualiser.
 
 #### [day1#contract-in-signature] Everything in comes through parameters; everything out through return
 
-*Contracts*
+*In and out*
 
 ```python
 # file: monthly_bill.py
@@ -292,8 +310,8 @@ def bill(total_m3):
     return amount + 5.0
 ```
 
-- The signature and docstring are the **contract**
-- Nothing outside is read or changed
+- The `def` line, the **signature**, names what comes in; the **docstring** says what comes out
+- Together they are its contract: nothing outside is read or changed
 - One line checks it: `bill(15.0) == 35.0`
 
 > **What goes wrong.** A function that `print`s its result returns `None`.
@@ -310,7 +328,7 @@ def bill(total_m3):
 
 #### [day1#scope-local-names] A name bound inside a function lives inside that call, and nowhere else
 
-*Scope*
+*Names inside a function*
 
 ```python
 # file: snippets/s5.py
@@ -325,20 +343,20 @@ print(total, add(7))     # 0 7
 ```
 
 - Assigning `total` inside `add` makes a **local** name
-- The `total` of line 1 is another name, in another scope
+- A name's scope is where it can be seen; line 1's `total` is in the file's global scope
 - A function may **read** an outer name; assigning never reaches it
 
 #### [day1#call-stack] Every call gets its own frame of names, stacked on the caller's
 
-*The call stack*
+*Calls inside calls*
 
 1. **bill(17.211)** total_m3, amount
 2. **main()** rows, values, skipped
-3. **the module** load_rows, clean, bill, main
+3. **the file itself** load_rows, clean, bill, main
 
-- The top frame is the function running now
+- The pile is the call stack; its top frame is the function running now
 - When it returns, its frame and names are gone
-- A **traceback** prints this stack at an error, top frame last
+- At an error, Python prints this stack, top frame last: a traceback
 
 #### [day1#docstrings-and-doctests] A docstring states the contract; a doctest is an example that runs
 
@@ -378,7 +396,7 @@ if __name__ == "__main__":
 ```
 
 - Run the file: `__name__` is `"__main__"`, so `main()` runs
-- Import it: `__name__` is `"monthly_bill"`, nothing runs
+- Import it from another file: `__name__` is `"monthly_bill"`, nothing runs
 - Tests import it, so they print no bill
 
 #### [day1#default-argument-trap] A default value is made once, when the function is defined
@@ -442,9 +460,11 @@ Split a 40-line script into four functions with stated inputs and outputs.
 - Read a type checker's report and find the line it points at
 - Handle a value that may be None before using it
 
+Course map: Day 1 of 4, session 3 of 4
+
 #### [day1#hints-are-promises] A type hint is a promise about a value, written where a tool can check it
 
-*Type hints*
+*Promises in the code*
 
 ```python
 # file: parser.py
@@ -457,7 +477,7 @@ def parse_value(text: str) -> float | None:
 - `text: str`: callers pass text
 - `-> float | None`: a number, or `None`
 - Python **ignores** hints at run time
-- A **type checker** finds lines that break them
+- A type checker, a tool, finds lines that break them
 
 #### [day1#built-in-generics] Say what is inside: a list of what, a dictionary from what to what
 
@@ -467,11 +487,11 @@ def parse_value(text: str) -> float | None:
 | --- | --- | --- |
 | `list[float]` | a list of numbers | one meter's month |
 | `dict[str, int]` | text keys, whole-number values | readings per district |
-| `set[str]` | a set of text | the known meter ids |
-| `tuple[str, str, float]` | three values, in order | meter, day, cubic metres |
-| `dict[str, str]` | text to text | one row of a CSV file |
+| `set[str]` | text values, each once | the known meter ids |
+| `tuple[str, str, float]` | a tuple: three values, in order, fixed | meter, day, cubic metres |
+| `dict[str, str]` | text to text | one row read from a file |
 
-> **The last row matters.** A CSV reader gives text for every cell.
+> **The last row matters.** Read from a file, every cell is text.
 
 #### [day1#none-is-a-value] "Or None" in a hint forces every caller to handle the missing case
 
@@ -483,6 +503,8 @@ value = parse_value(text)
 return meter_id, day, round(value, 3)
 ```
 
+An empty cell crashes at `round(None, 3)`.
+
 ```python
 # file: after
 value = parse_value(text)
@@ -491,20 +513,19 @@ if value is None:
 return meter_id, day, round(value, 3)
 ```
 
-- Before: an empty cell crashes at `round(None, 3)`
-- After: the checker knows `value` is a `float` (**narrowing**)
+After the test, the checker knows `value` is a `float`: narrowing.
 
 > **Not `if not value`.** A reading of `0.0` is real, and "not value" too.
 
 #### [day1#checker-reads-annotated-only] On code without hints, a clean report from the checker proves nothing
 
-*From the lab's run*
+*Code without hints*
 
 - **0** issues on the supplied parser; 4 of 6 tests fail
 - **9** strict errors, all "missing a type annotation"
 - **9** new errors after five signatures: real bugs
 
-> **Strict mode** refuses unannotated functions. The labs use `mypy --strict`.
+> **Strict mode** refuses functions without hints. The labs use `mypy --strict`.
 
 #### [day1#read-a-checker-report] Every line of the report is a place, a complaint and a code
 
@@ -517,7 +538,7 @@ parser.py:43: error: Unsupported operand types for > ("float" and "str")  [opera
 parser.py:45: error: Incompatible return value type (got "str", expected "float | None")  [return-value]
 ```
 
-- **Line 26.** Unpacks something that may be `None`.
+- **Line 26.** Takes apart a value that may be `None`.
 - **Line 43.** Compares a number with text: a TypeError.
 - **Line 45.** Returns text where a number was promised.
 
@@ -575,9 +596,11 @@ Annotate the supplied reading parser and fix every error the type checker report
 - Use indentation to say which lines belong to a branch, a loop or a try
 - Reject a distractor by saying what it would do
 
+Course map: Day 1 of 4, session 4 of 4
+
 #### [day1#what-is-a-parsons-problem] All the lines are given, scrambled. You decide order and indentation.
 
-*Parsons problems*
+*Scrambled lines*
 
 ```python
 # file: scrambled
@@ -590,13 +613,13 @@ for value in values:
 total = 0.0
 ```
 
-- No syntax to recall: every character is on the page
+- This is a Parsons problem: no syntax to recall, every character is on the page
 - Left to you: the **structure**
-- One line is a **distractor**: it does not belong
+- One line is a distractor: it does not belong
 
 #### [day1#bind-before-use] A line can run only after the lines that bind the names it reads
 
-*Rule 1*
+*Rule 1: order*
 
 1. **text = row[…].strip()** needs `row`, a parameter
 2. **value = float(text)** needs `text`
@@ -607,7 +630,7 @@ total = 0.0
 
 #### [day1#indentation-is-structure] Indentation says what belongs to what, and one level changes the answer
 
-*Rule 2*
+*Rule 2: indentation*
 
 ```python
 # file: right
@@ -644,7 +667,7 @@ def validate_reading(row, known):
     return ""
 ```
 
-- Each `if` guards one `return` with one reason
+- Each `if` with its `return` is a guard clause: one bad case, one reason
 - The order of guards is part of the specification
 
 #### [day1#try-wraps-one-line] try wraps the one line that can fail; except names that failure
@@ -659,7 +682,7 @@ except ValueError:
     return "NOT_A_NUMBER"
 ```
 
-- `float("N/A")` raises **ValueError**
+- `float("N/A")` stops with a **ValueError**, an exception: an error that code can catch
 - `except TypeError:` catches nothing here: the function crashes
 - A bare `except:` also catches your own mistakes
 

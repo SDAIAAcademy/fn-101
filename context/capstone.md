@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -55,7 +55,9 @@ python -m workorders report \
 
 #### [capstone#rubric] The rubric
 
-*How the repository is scored*
+*How your work is scored*
+
+Your **repository** is the project folder and its saved history; a **fresh clone** is a new copy of it, as the assessor gets it.
 
 | Item | Value |
 | --- | --- |
@@ -116,7 +118,7 @@ Clone your own repository into a new folder and run the command there. Run the p
 
 - **The follow-up task:** one new validation rule for `readcheck`, with tests, reviewed by a peer. It is tracked: `labs/followup/`
 - **Your tool stays yours:** keep it reproducible, and add the next rule you named in "what the tool does not check"
-- **Next Academy courses:** FN-102 for version control, FN-104 for SQL and Arabic text normalisation, then the AI Engineering or the Data Science track
+- **Next Academy courses:** FN-102 for version control, FN-104 for databases with SQL and for Arabic text normalisation, then the AI Engineering or the Data Science track
 
 #### [capstone#thanks] Thank you
 

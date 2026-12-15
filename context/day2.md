@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -59,6 +59,8 @@ Five snippets on paper: `labs/drills/day2.md`. No computer, no assistant. Write 
 - Build an index from a key to a record and use it in place of a search
 - Explain why a loop inside a loop is slow on 100,000 rows, and measure it
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#dict-is-an-index] A dictionary answers "what belongs to this key?" in one step
 
 *Dictionaries*
@@ -77,7 +79,7 @@ print("M-9001" in district_of)
 - A lookup does not search: it goes straight there
 - `in` asks whether a key exists
 
-> **Think "index", like the back of a book.** You do not read the book to find a word; you look it up.
+> **That is an index, like the back of a book.** You do not read the book to find a word; you look it up.
 
 #### [day2#counting-pattern] Counting: one pass, one dictionary, get with a default
 
@@ -95,7 +97,7 @@ for reading in readings:
 - `counts[key] += 1` alone raises `KeyError` on a new key
 - `collections.Counter(…)` is this loop, ready made
 
-- **On the month.** 588 meters; M-0001 has 30 readings, one per day (lab 2.1).
+- **On the month.** 588 meters; M-0001 has 30 readings, one per day.
 
 #### [day2#grouping-pattern] Grouping: the value is a list, and each record joins the list of its key
 
@@ -112,7 +114,7 @@ for reading in readings:
 
 - `setdefault(key, [])` gives the key's list, made empty the first time
 - After the loop, `by_meter["M-0042"]` is that meter's month
-- `readcheck` groups like this to find each meter's median
+- `readcheck` groups like this to find each meter's median, its middle value
 
 > **What goes wrong.** `dict.fromkeys(ids, [])` gives every key the **same** list.
 
@@ -133,7 +135,7 @@ for reading in readings:
 
 #### [day2#nested-loop-cost] The same counts, a hundred times slower: a loop inside a loop
 
-*From the lab's run*
+*The cost of searching*
 
 - **2.3 s** nested loop: search 600 meters per reading
 - **0.024 s** dictionary: index once, one lookup per reading
@@ -145,7 +147,7 @@ for reading in readings:
 
 *Why one step*
 
-- Python turns the key into a number, its **hash**: an address
+- Python turns the key into a number, its hash: an address
 - Finding a key costs the same in 600 entries or 600,000
 - The price: a key must never change. Lists cannot be keys
 
@@ -167,7 +169,7 @@ TypeError: unhashable type: 'list'
 | `district_of.get(meter_id)` | gives `None` | missing is normal; handle `None` |
 | `meter_id in district_of` | gives `False` | you only need to know |
 
-> **At the regional water utility (the case organisation),** 20 rows name an unknown meter. A loud `KeyError` finds them; a quiet `get` hides them.
+> **At the water utility,** 20 rows name an unknown meter. A loud `KeyError` finds them; a quiet `get` hides them.
 
 #### [day2#check-index-outside-loop] Why is this version still slow?
 
@@ -177,7 +179,7 @@ TypeError: unhashable type: 'list'
 
 - A. The index is rebuilt for every reading, walking all the meters
 - B. Dictionary lookups are slow when the dictionary has 600 keys
-- C. Comprehensions are slower than loops
+- C. A one-line dictionary is slower to build than the same loop written out
 - D. 100,000 rows are too many for a Python loop
 
 #### [day2#lab-2-1] Count readings per meter and district
@@ -204,9 +206,11 @@ Count readings per meter and district, then time a nested-loop version on 100,00
 - Compare two collections with difference and intersection
 - Use a tuple as a key to find repeated records
 
+Course map: Day 2 of 4, session 2 of 4
+
 #### [day2#set-is-membership] A set holds each value once and answers "is it in there?" in one step
 
-*Sets*
+*Membership*
 
 ```python
 # file: known.py
@@ -265,7 +269,7 @@ print("M-9001" in known)      # False
 
 #### [day2#seen-set-pattern] Finding repeats: remember what you have seen, as a set of tuples
 
-*Pattern*
+*A pattern with sets*
 
 ```python
 # file: coverage_report.py
@@ -333,9 +337,11 @@ Find meters with no reading and readings with no known meter.
 - Write a generator function that yields records while a file is read
 - Compare the peak memory of a list and of a stream, and say when each fits
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#comprehension-forms] A comprehension builds a collection in one expression: what, from where, which
 
-*Comprehensions*
+*One expression*
 
 ```python
 # file: forms.py
@@ -366,7 +372,7 @@ ok = [float(r["consumption_m3"]) for r in rows if r["consumption_m3"].strip() !=
 
 #### [day2#generator-function] A function with yield hands over one value, then waits to be asked again
 
-*Generators*
+*Pausing a function*
 
 ```python
 # file: stream.py
@@ -379,22 +385,22 @@ def read_values(path):
 
 - `return` ends a function; `yield` **pauses** it
 - The next request resumes it after the `yield`
-- One row exists at a time
+- Such a function is a generator: one row exists at a time
 
 #### [day2#lazy-nothing-runs] Calling a generator function runs nothing: the work happens when values are asked for
 
-*Laziness*
+*Nothing runs yet*
 
 - call: `values = read_values("data/readings_large.csv")` no file opened yet
 - next(values): opens the file, gives `0.606`, pauses
 - next(values): gives `0.544`, pauses
 - sum(values): asks until the file ends: the total of what is **left**
 
-> **`for` and `sum` ask for you.** You rarely write `next`.
+> Work done only when asked for is lazy. **`for` and `sum` ask for you.**
 
-#### [day2#memory-list-vs-stream] The same total of 100,000 rows, with two hundred times less memory
+#### [day2#memory-list-vs-stream] The same total of 100,000 rows: how much memory does each way need?
 
-*From the lab's run*
+*Memory*
 
 | Item | Value |
 | --- | --- |
@@ -479,6 +485,8 @@ Stream a large readings file with a generator and compare peak memory with a lis
 - Sort records by several fields with a key function that returns a tuple
 - Leave out of a record the personal data the task does not need
 
+Course map: Day 2 of 4, session 4 of 4
+
 #### [day2#dict-records-fail-late] A dictionary as a record accepts any mistake until the line that uses it
 
 *Records*
@@ -497,7 +505,7 @@ if ticket["opened"] < "2026-09-01":
 
 #### [day2#dataclass-basics] A data class is a record with named, typed fields, written in six lines
 
-*Data classes*
+*Records with names*
 
 ```python
 # file: tickets.py
@@ -511,7 +519,7 @@ class Ticket:
     text: str
 ```
 
-- The decorator writes the constructor, a printout and `==`
+- The `@dataclass` line writes the code that builds one, a printout and `==`
 - `Ticket(ticket_id="T-20001", opened=…)` builds one; `t.priority` reads a field
 - A misspelt field: the checker reports it before the run
 
@@ -548,9 +556,9 @@ dataclasses.FrozenInstanceError:
 - `today` is a parameter. A method that asked the clock would give another answer tomorrow
 - `opened` is a `date`, so subtraction gives days
 
-- **On the queue.** T-20087, the oldest urgent ticket, is 41 days old on 1 October 2026 (lab 2.4).
+- **On the queue.** T-20087, the oldest urgent ticket, is 41 days old on 1 October 2026.
 
-#### [day2#sort-with-key] sorted needs to know what to compare: give it a key function
+#### [day2#sort-with-key] sorted needs to be told what to compare
 
 *Sorting*
 
@@ -565,10 +573,10 @@ by_rank = sorted(tickets,
                  key=lambda t: RANK[t.priority])
 ```
 
-- The key is called once per item; items sort by what it returns
+- A key function is called once per item; items sort by what it returns
+- `lambda t: …` is a small function written in place
 - By text: high, low, normal, urgent. Useless
 - By rank: urgent first, because 0 is smallest
-- `lambda t: …` is a small function written in place
 
 #### [day2#tuple-keys-multi-sort] A key that returns a tuple sorts by the first item, then the second, then the third
 
@@ -592,7 +600,7 @@ sorted(waiting, key=lambda t: (PRIORITY_RANK[t.priority], t.opened, t.ticket_id)
 
 *Responsible use*
 
-- **In the file.** Ten fields, with a phone number and an identity number: personal data.
+- **In the file.** Ten fields, with a phone number and an identity number: personal data, which can identify a person.
 - **In `Ticket`.** Six fields. The queue needs to call nobody and identify nobody.
 
 - A field never copied cannot be printed, logged or written by mistake
@@ -637,4 +645,4 @@ Model a ticket as a data class and sort tickets by priority and age.
 
 *Next*
 
-Tomorrow: wrong encodings, broken lines and two planted defects. Drill 3 is a traceback on paper.
+Tomorrow: text that will not read, broken lines and two planted defects. Drill 3 is a traceback on paper.

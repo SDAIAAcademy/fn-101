@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -59,6 +59,8 @@ A program, its traceback, five questions: `labs/drills/day3.md`. On paper, no as
 - Write JSON output that is the same on every run and keeps Arabic readable
 - Mask personal data before anything is written, printed or logged
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#open-with-names] Three things to say every time you open a text file
 
 *Opening a file*
@@ -71,14 +73,14 @@ with open(path, encoding="utf-8",
 ```
 
 - `with`: the file is closed when the block ends, even after an error
-- `encoding="utf-8"`: you decide how bytes become text, not the machine
-- `newline=""`: for CSV, the csv module handles line ends
+- `encoding="utf-8"`: the encoding, the table that turns stored numbers into letters, is yours to name
+- `newline=""`: the `csv` reader then handles line ends itself
 
-> **What goes wrong.** No encoding: Arabic reads on one laptop and crashes on the next.
+> **What goes wrong.** No encoding named: Arabic reads on one laptop and crashes on the next.
 
-#### [day3#csv-everything-is-text] A CSV reader hands you text for every cell. Numbers and dates are your job.
+#### [day3#csv-everything-is-text] In a comma-separated values (CSV) file every cell is text. Numbers and dates are your job.
 
-*CSV*
+*Reading a table*
 
 ```python
 # file: at a prompt
@@ -90,13 +92,14 @@ with open(path, encoding="utf-8",
 '5.3995.399'
 ```
 
+- A table as text: one row per line, commas between cells, a header row of names
 - `csv.DictReader`: one `dict[str, str]` per row, keyed by the header
 - CSV has no types: `'5.399'` is text until `float`
 - Convert at the door; reject there what will not convert
 
 #### [day3#csv-is-not-split] A comma inside a cell is why line.split(",") is not a CSV reader
 
-*Why a module, not split*
+*Why a reader, not split*
 
 ```text
 # file: readings_2026_09.csv
@@ -113,9 +116,9 @@ M-0580,2026-09-01,"0,361"
 - A spreadsheet with a decimal comma writes numbers this way, in quotes
 - 7 such cells: the reader keeps them whole; `float` refuses them (NOT_A_NUMBER)
 
-#### [day3#json-lines] JSON Lines is one JSON value per line: a file you can read one record at a time
+#### [day3#json-lines] One ticket per line: a file you can read one record at a time
 
-*JSON Lines*
+*Records as text*
 
 ```python
 # file: load.py
@@ -124,13 +127,14 @@ with open(path, encoding="utf-8") as file:
         ticket = json.loads(line)
 ```
 
-- A broken line spoils one record, not the file
-- Records can be appended and streamed
+- Each line is one JSON (JavaScript Object Notation) value: a record written as text
+- A file of one JSON value per line is JSON Lines
+- A broken line spoils one record, not the file; records can be appended and streamed
 - Unlike CSV, values have types: text, number, true, false, null
 
-- **At the water utility (the case organisation).** 400 tickets, one line each. Text in Arabic, English or both.
+- **At the water utility.** 400 tickets, one line each. Text in Arabic, English or both.
 
-#### [day3#write-reproducible] Write output that is the same bytes on every run, and that a person can read
+#### [day3#write-reproducible] Write output that is identical on every run, and that a person can read
 
 *Writing*
 
@@ -146,9 +150,9 @@ with open(path, "w", encoding="utf-8",
 - `ensure_ascii=False`: Arabic stays Arabic, not escapes
 - `indent=2`: one field per line, easy to compare
 - Keys in a fixed order, from `sorted` names
-- No clock time in the file: put it in the log
+- No clock time in the file: put it in the run's log
 
-> **Same input, same bytes.** Then two files answer "did anything change?".
+> **Same input, same file.** Then two files answer "did anything change?".
 
 #### [day3#tickets-are-personal-data] A ticket is personal data in three places, and the third is easy to miss
 
@@ -158,22 +162,22 @@ with open(path, "w", encoding="utf-8",
 - **The identity field.** No report needs it. Never copied out.
 - **The free text.** "Call me on 05…": 14 of 400 texts hold a phone number.
 
-> **Mask before anything is written, printed or logged.** A debug print is a leak too.
+> **Mask, keeping only what the task needs, before anything is written, printed or logged.** A debug print is a leak too.
 
-#### [day3#mask-before-write] A pattern that looks right finds 9 of the 14 phone numbers
+#### [day3#mask-before-write] Two patterns for a phone number, tried on the 14 texts that hold one
 
-*From the lab's run*
+*Testing a mask*
 
 | Pattern | Found |
 | --- | --- |
 | `\+?[0-9]{9,}` | 9 of 14 |
 | `\+?\d{9,}` | 14 of 14 |
 
+- A **regular expression** is a search pattern: `[0-9]{9,}` means nine or more of the digits 0 to 9
 - Five numbers are in Arabic-Indic digits: ٠٥٥…
 - `\d` matches a digit of any script; `[0-9]` only ten characters
-- Count what the mask caught; do not trust the pattern's look
 
-> **Test a mask on the data it must protect.**
+> **Test a mask on the data it must protect,** and count what it caught.
 
 #### [day3#check-mask-where] Where does the masking go?
 
@@ -210,17 +214,19 @@ Load readings and tickets and write a JSON summary per district, masking phone n
 - Read a UnicodeDecodeError: the codec, the byte and the position
 - Decode a file line by line and report the lines that fail instead of ignoring them
 
-#### [day3#bytes-and-text] A file holds bytes. Text appears only when an encoding is applied.
+Course map: Day 3 of 4, session 2 of 4
 
-*Bytes and text*
+#### [day3#bytes-and-text] A file holds bytes, numbers from 0 to 255. Text appears only when an encoding is applied.
+
+*What a file holds*
 
 | The word عداد (meter) | Bytes |
 | --- | --- |
-| in UTF-8 | `d8 b9 d8 af d8 a7 d8 af` |
-| in Windows-1256 | `da cf c7 cf` |
+| in UTF-8, today's usual encoding | `d8 b9 d8 af d8 a7 d8 af` |
+| in Windows-1256, an older Arabic one | `da cf c7 cf` |
 
 - **Text** (`str`): 4 characters here
-- **Bytes**: numbers from 0 to 255; 8 here, or 4
+- **Bytes**: 8 here, or 4
 - An **encoding** is the table between them: `encode`, `decode`
 
 > **The bytes do not say which table wrote them.**
@@ -229,7 +235,7 @@ Load readings and tickets and write a JSON summary per district, masking phone n
 
 *UTF-8*
 
-- **One byte.** English letters and digits, as in ASCII. `M-0042` is six bytes.
+- **One byte.** English letters and digits. `M-0042` is six bytes.
 - **Two bytes.** Each Arabic letter: ف is `d9 81`.
 - **Not every byte order is valid.** Bytes that are **not** UTF-8 fail loudly.
 
@@ -250,9 +256,9 @@ with open(path) as file:        # which encoding?
 - Most servers and cloud notebooks: UTF-8
 - The same script and file work in one place, fail in the other
 
-> **This is changing.** PEP 686 makes UTF-8 the default from Python 3.15. Until then, name the encoding.
+> **This is changing.** Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Until then, name the encoding.
 
-#### [day3#read-a-decode-error] A decode error names the codec, the byte and the position. Use all three.
+#### [day3#read-a-decode-error] A decode error says which table, which byte and where. Use all three.
 
 *Reading the error*
 
@@ -262,7 +268,7 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 125:
     character maps to <undefined>
 ```
 
-- **The codec.** "charmap": a one-byte table, the default.
+- **The codec.** Python's word for the table: "charmap", a one-byte table, the default.
 - **The byte.** `0x81`: in UTF-8, half of ف.
 - **The position.** Byte 125: where to look in the file.
 
@@ -295,7 +301,7 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 125:
 
 #### [day3#line-by-line-report] Decode each line by itself, so that one bad line cannot hide the rest
 
-*The method*
+*Decoding line by line*
 
 ```python
 # file: decode.py
@@ -347,6 +353,8 @@ Open a ticket file that fails to decode, read it with the declared encoding and 
 - Define an exception that carries a reason code and a detail
 - Write a loader in which accepted plus rejected equals the lines of the input
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#three-ways-to-meet-bad-data] A program can meet a bad record in three ways. Only one is acceptable.
 
 *Bad input*
@@ -362,8 +370,8 @@ Open a ticket file that fails to decode, read it with the declared encoding and 
 *Exceptions*
 
 1. **parse_value("N/A")** raises ValueError
-2. **parse_row(row)** no handler: passes it on
-3. **load_readings(path)** has try and except: handles it, goes on
+2. **parse_row(row)** no `try` and `except`: passes it on
+3. **load_readings(path)** its `try` and `except`, the **handler**: handles it, goes on
 
 - `raise` stops the function at once
 - Each caller handles it or is stopped too
@@ -382,6 +390,8 @@ except Exception:
     skipped += 1
 ```
 
+`flaot` raises `NameError` on every row; all 17,690 are "skipped".
+
 ```python
 # file: specific
 try:
@@ -390,8 +400,7 @@ except ValueError:
     skipped += 1
 ```
 
-- Left: `flaot` raises `NameError` on every row; all 17,690 are "skipped"
-- Right: only "not a number" is handled. Anything else stops the run
+Only "not a number" is handled. Anything else stops the run.
 
 > **A bare `except:` is the widest net.** The labs refuse it.
 
@@ -411,7 +420,7 @@ raise Rejected("BAD_PRIORITY",
                f"priority is {value!r}")
 ```
 
-- A **reason code** for programs: counted, grouped, tested
+- A reason code for programs: counted, grouped, tested
 - A **detail** for people: the actual value
 - The handler catches only `Rejected`; anything else is a bug
 
@@ -431,7 +440,7 @@ return ticket
 ```
 
 - It returns **only** good tickets
-- Let the library judge: `fromisoformat` knows September has 30 days
+- Let Python's own date code judge: `fromisoformat` knows September has 30 days
 - Translate its `ValueError` into your own exception
 - The first guard that fires wins: one reason per line
 
@@ -458,7 +467,7 @@ for line_no, line in enumerate(file, start=1):
 
 #### [day3#account-for-every-line] 435 lines in: 400 accepted, 35 rejected, 0 unaccounted for
 
-*From the lab's run*
+*Accounting for every line*
 
 | Reason | Lines |
 | --- | --- |
@@ -513,16 +522,18 @@ Reject malformed lines with a reason code so every input line is accounted for.
 - Shrink a failing input to the smallest one that still fails
 - Write a regression test that fails on the defect and passes on the fix
 
+Course map: Day 3 of 4, session 4 of 4
+
 #### [day3#six-steps] Six steps turn "it gives wrong numbers" into a fix that stays fixed
 
-*A method, not a talent*
+*A routine, not a talent*
 
 - **1 · Reproduce.** One command that shows the wrong result, every time.
 - **2 · Shrink.** The smallest input that still shows it.
 - **3 · Hypothesis.** One sentence: "I think … because …".
 - **4 · Test it.** An observation that would prove you wrong.
 - **5 · Fix.** The smallest change, at the cause.
-- **6 · Regression check.** A test that fails without the fix.
+- **6 · Regression.** Keep it fixed with a regression test: a test that fails without the fix.
 
 #### [day3#read-traceback-bottom-up] Read a traceback from its last line upward
 
@@ -556,7 +567,7 @@ ValueError: could not convert string to float: 'N/A'
 
 #### [day3#shrink-the-input] Shrink until the failing case fits in your head
 
-*Step 2*
+*Shrinking the input*
 
 1. **17,690 rows** fails, and tells you nothing
 2. **Half of them** still fails? Halve again
@@ -568,7 +579,7 @@ ValueError: could not convert string to float: 'N/A'
 
 #### [day3#hypothesis-then-test] Say what you think is wrong before you touch the code, then try to prove yourself wrong
 
-*Steps 3 and 4*
+*Guess, then try to disprove it*
 
 - **A hypothesis.** "Line 40 of report.py starts the total at 1." A file, a line, a reason.
 - **A test of it.** "Then one row gives 2." It gives 1: the hypothesis is dead, no code changed.
@@ -583,7 +594,7 @@ breakpoint()                 # or stop here:
 
 #### [day3#regression-test] A regression test fails on the defect and passes on the fix. Then it stays.
 
-*Step 6*
+*Keeping the fix*
 
 ```python
 # file: test_regression.py
@@ -608,14 +619,14 @@ def test_total_of_one_row():
 
 - **After the attempt.** Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.
 
-#### [day3#check-debug-next-step] What is the next step?
+#### [day3#check-debug-next-step] Which step comes next?
 
 *Checkpoint*
 
 **Question:** The report shows district D-05 with twice its readings. One command reproduces it every time. You have not opened the code yet.
 
 - A. Find the smallest input that still doubles: a handful of rows
-- B. Read the whole package from the top until something looks wrong
+- B. Read all the tool's code from the top until something looks wrong
 - C. Divide the count of that district by two in the report
 - D. Write a regression test on the whole month file
 
