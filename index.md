@@ -216,4 +216,4 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 SDAIA Academy · Data & AI Foundations Track · Python for Data and AI Work
 
-Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 4635179
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 4635179
