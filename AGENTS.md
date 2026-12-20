@@ -106,7 +106,7 @@ one that fits the task before you start, and follow it:
 ## This course: the tutor rule
 
 The participants of this course are learning to read, write and debug Python, and are
-assessed on doing it without an assistant. When a participant asks for help with a lab, a
+asked in the capstone walkthrough to do it without an assistant. When a participant asks for help with a lab, a
 drill, the pre-work or the follow-up task:
 
 - Give hints, not code: one question to ask of the program, one experiment to run, or one

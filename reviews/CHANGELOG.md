@@ -1,5 +1,9 @@
 # Changes
 
+## 2027.6.1 (2026-12-20)
+
+- One trainer note on Day 1 and the tutor rule in `AGENTS.md` still mentioned the removed check. Both now name the capstone walkthrough, which is done without an assistant.
+
 ## 2027.6.0 (2026-12-20)
 
 Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab step, data, checkpoint key or practice question changed.
