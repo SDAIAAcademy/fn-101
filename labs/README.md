@@ -23,6 +23,11 @@ Every lab starts from its own folder, so a lab you did not finish never blocks t
 The data is written by a generator with a fixed seed (`labs/kit/data.py`): the same files on
 every machine, all synthetic.
 
+On Windows, if the workspace sits in a very deep folder, `uv sync` can fail because a path is too long.
+Give the environment a short folder of its own first, in every terminal you use (PowerShell):
+
+    $env:UV_PROJECT_ENVIRONMENT = "C:\water-env"
+
 ## What is where
 
 | Path | What it is |

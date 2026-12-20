@@ -33,7 +33,7 @@
   <div class="step">
     <h3>Run the tests; fix order or indentation <span class="min">4 min</span></h3>
     <pre class="code" data-file="terminal"><code class="language-bash">uv run pytest test_validate.py</code></pre>
-    <p>Read the first failing test, not the last. An <code>IndentationError</code> or a <code>NameError</code> points at a line: the first means a line sits at the wrong depth, the second that a line runs before the one that binds its name.</p>
+    <p>Read the first failing test, not the last. An <code>IndentationError</code> or an <code>UnboundLocalError</code> (a kind of <code>NameError</code>) points at a line: the first means a line sits at the wrong depth, the second that a line runs before the one that binds its name.</p>
   </div>
 
   <div class="step">

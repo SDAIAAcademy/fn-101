@@ -53,13 +53,13 @@ uv run pytest test_anomalies.py</code></pre>
   <h2>Check yourself</h2>
   <ol class="checks">
     <li>All your tests pass. What have you proved, and what have you not?</li>
-    <li>Which of the four wrong versions would a test with the history 1.0, 1.0, 1.0 alone never catch, and why?</li>
+    <li>Which two of the four wrong versions would a test with the history 1.0, 1.0, 1.0 alone never catch, and why?</li>
     <li>Why is a history of 30 real readings from the month file a poor test input?</li>
   </ol>
 
   <details class="instructor">
     <summary>For the trainer</summary>
     <p>The four planted versions, in <code>VARIANTS</code> of <code>labs/kit/labtool.py</code>: the boundary counts as an anomaly (<code>&gt;=</code> for <code>&gt;</code>); no history counts as an anomaly; the mean is used in place of the median; the factor argument is ignored. The check wants at least six tests in the file (the supplied one and five), all passing on the real rule, and at least one failing for each version. The reference file has seven tests and catches all four.</p>
-    <p>Common errors: a boundary test with a history whose median is not a round number, so that floating point decides the answer (keep the median at 1.0 or 2.0); a "median" test with a symmetric history, where the mean and the median agree and the third version survives; testing only <code>True</code> results, so the second version survives; asserting <code>== True</code> on a truthy value. Do not show the four versions before the check runs: the lab is the step from "my tests pass" to "my tests would notice". Answers: that the rule gives the expected answer on these examples, not that it is right everywhere; the mean in place of the median, since both are 1.0 there; nobody can see by eye what the answer should be, so the test proves nothing a reader can check. Reference: <code>labs/solutions/4.3/test_anomalies.py</code>.</p>
+    <p>Common errors: a boundary test with a history whose median is not a round number, so that floating point decides the answer (keep the median at 1.0 or 2.0); a "median" test with a symmetric history, where the mean and the median agree and the third version survives; testing only <code>True</code> results, so the second version survives; asserting <code>== True</code> on a truthy value. Do not show the four versions before the check runs: the lab is the step from "my tests pass" to "my tests would notice". Answers: that the rule gives the expected answer on these examples, not that it is right everywhere; the mean in place of the median, since both are 1.0 there, and no history counting as an anomaly, since this history is not empty; nobody can see by eye what the answer should be, so the test proves nothing a reader can check. Reference: <code>labs/solutions/4.3/test_anomalies.py</code>.</p>
   </details>
 </article>

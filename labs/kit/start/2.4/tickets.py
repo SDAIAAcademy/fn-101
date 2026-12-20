@@ -2,8 +2,8 @@
 
 A line of data/tickets.jsonl is one ticket, for example:
 
-    {"ticket_id": "T-20001", "opened": "2026-09-14", "district": "D-05",
-     "meter_id": "M-0311", "priority": "normal", "channel": "app", "status": "open",
+    {"ticket_id": "T-20001", "opened": "2026-09-13", "district": "D-02",
+     "meter_id": "M-0375", "priority": "high", "channel": "branch", "status": "closed",
      "phone": "...", "national_id": "...", "text": "..."}
 
 The queue needs six of these fields. It does not need the phone number or the identity

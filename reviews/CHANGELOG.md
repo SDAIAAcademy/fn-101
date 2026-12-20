@@ -1,5 +1,21 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+Source: check of every figure and statement against the labs and the tools' documentation (20 Dec 2026). No answer key, outcome, lab step, check or data changed.
+
+- `bind-before-use` (day 1), Lab 1.4 and `q-d1-parsons-nameerror`: a line placed too early inside a function gives an `UnboundLocalError` (a kind of `NameError`); the message shown was the one for a name that no line binds.
+- `hints-are-promises` (day 1): the notes say that `parse_value(3)` returns 3.0; it does not crash. `checker-reads-annotated-only`: the 9 strict errors are all about missing hints, in two kinds of message.
+- `check-optional-return` (day 1) and `q-d1-optional-round`: changing the hint to `float` moves the checker's report to the return line, it does not silence it. `check-parsons-order`: the test starts with a bad row, so only one wrong position gives 1.
+- `functions-share-arguments` (day 1): the notes say what the tracer prints for snippet 4. Lab 1.2: only rounding to a whole riyal changes `bill(20.0)`. `workspace-setup`: the labs' README now has the line on `UV_PROJECT_ENVIRONMENT`.
+- `memory-list-vs-stream` (day 2): a year of hourly readings takes about 1.8 GiB as a list; the slide said that it does not fit on a laptop.
+- `two-findings-two-owners` (day 2): the report of Lab 2.2 lists the silent meters, not `readcheck`. `dict-is-an-index`: M-0002 is in D-04, as in the registry. `dataclass-basics`: one line per field. The notes of the first slide and of `set-is-membership` name the right files and the right day.
+- `why-lookup-is-fast` (day 2) and `q-d2-tuple-key`: the message for a list used as a key or a set element, as Python 3.14 prints it. Lab 2.1: the ratio stays around 100.
+- `default-encoding-trap` (day 3) and Lab 3.2: Python 3.15 came out in October 2026 and makes UTF-8 the default; the slide spoke of it as still to come.
+- `exceptions-travel` (day 3): the functions of the figure have their own names, because those of `readcheck` raise and catch another exception. `never-ignore` and `own-exception-with-reason`: the notes agree with the slide (the text that is left; five lines of class).
+- `check-decode-choice` (day 3) and `check-hint-or-answer` (day 4): the question now rules out the second-best option in words.
+- Trainer texts: Lab 3.1 (the escape of an Arabic letter), Lab 3.3 (nothing is rejected at the start), Lab 4.3 (two wrong versions escape, not one), the answer key (17,591 of the 17,690 rows are DUPLICATE). Lab 2.4: the example in `tickets.py` is the real first ticket.
+
 ## 2027.4.0 (2026-12-20)
 
 Source: check of every question in the speaker notes (20 Dec 2026): a question is asked only where nothing on screen gives its answer. What the course teaches is unchanged: no slide text, lab, data, checkpoint key or bank item changed.

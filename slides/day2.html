@@ -1,5 +1,5 @@
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Day 2. Yesterday was reading; today participants write, always against a supplied state and a check. All four labs use the same month of readings and the ticket file. Start with the drill, then the review question.</p></aside>
+  <aside class="notes"><p>Day 2. Yesterday was reading; today participants write, always against a supplied state and a check. The labs use the month of readings, a larger file of 100,000 readings and the ticket file. Start with the drill, then the review question.</p></aside>
 </section>
 
 <section class="slide dark" id="drill-2" data-label="Drill 2" data-lo="LO1" data-minutes="10">
@@ -38,7 +38,7 @@
   <div class="cols cols-2">
     <pre class="code" data-file="index.py"><code class="language-python">district_of = {
     "M-0001": "D-05",
-    "M-0002": "D-06",
+    "M-0002": "D-04",
 }
 print(district_of["M-0002"])
 print("M-9001" in district_of)</code></pre>
@@ -49,7 +49,7 @@ print("M-9001" in district_of)</code></pre>
     </ul>
   </div>
   <div class="callout tip mt frag"><b>That is an <dfn>index</dfn>, like the back of a book.</b> You do not read the book to find a word; you look it up.</div>
-  <aside class="notes"><p>Ask first: what do the two prints show? (D-06 and False.) Press 1: one key, one value. Keys keep the order in which they were added. Press 2: a lookup goes straight there, and <code>in</code> asks about a key. Press 3: the name for a structure used this way, an index. Everything in this session is one of three uses of this structure: an index (key to record), a counter (key to number), a grouping (key to list).</p></aside>
+  <aside class="notes"><p>Ask first: what do the two prints show? (D-04 and False.) Press 1: one key, one value. Keys keep the order in which they were added. Press 2: a lookup goes straight there, and <code>in</code> asks about a key. Press 3: the name for a structure used this way, an index. Everything in this session is one of three uses of this structure: an index (key to record), a counter (key to number), a grouping (key to list).</p></aside>
 </section>
 
 <section class="slide" id="counting-pattern" data-lo="LO3" data-label="Counting">
@@ -127,11 +127,12 @@ for reading in readings:
       <li class="frag" data-frag="price">The price: a key must never change. Lists cannot be keys</li>
     </ul>
     <pre class="code frag" data-frag="price" data-file="at a prompt"><code class="language-python">>>> {["M-0001", "2026-09-01"]: 0.7}
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'list' as a dict key
+    (unhashable type: 'list')
 >>> {("M-0001", "2026-09-01"): 0.7}
 {('M-0001', '2026-09-01'): 0.7}</code></pre>
   </div>
-  <aside class="notes"><p>One idea only: the address comes from the key, so the key must be immutable. Press 1: the hash. Press 2: the cost does not grow with the size. Press 3: the price, and the error a list key gives. Text, numbers and tuples can be keys; lists and dictionaries cannot. No hash tables on the board. The tuple key returns in session 2 for repeated readings and in the stretch of lab 2.4.</p></aside>
+  <aside class="notes"><p>One idea only: the address comes from the key, so the key must be immutable. Press 1: the hash. Press 2: the cost does not grow with the size. Press 3: the price, and the error a list key gives (up to Python 3.13 the message is only "unhashable type: 'list'"). Text, numbers and tuples can be keys; lists and dictionaries cannot. No hash tables on the board. The tuple key returns in session 2 for repeated readings and in the stretch of lab 2.4.</p></aside>
 </section>
 
 <section class="slide" id="missing-keys" data-lo="LO3" data-label="Missing keys">
@@ -186,7 +187,7 @@ print("M-9001" in known)      # False</code></pre>
     </ul>
   </div>
   <div class="callout tip mt frag" data-frag="only"><b>You used one yesterday:</b> <code>known</code> in <code>validate_reading</code>.</div>
-  <aside class="notes"><p>Press 1: a set is yesterday's dictionary without values. Press 2: why that matters: a list is walked, a set is not. Press 3: what a set does not keep, and where they met one. Tie back to lab 1.4: <code>if row["meter_id"] not in known</code>. With a list of 600 ids that line would be the nested loop of session 1 in disguise.</p></aside>
+  <aside class="notes"><p>Press 1: a set is this morning's dictionary without values. Press 2: why that matters: a list is walked, a set is not. Press 3: what a set does not keep, and where they met one. Tie back to lab 1.4: <code>if row["meter_id"] not in known</code>. With a list of 600 ids that line would be the nested loop of session 1 in disguise.</p></aside>
 </section>
 
 <section class="slide" id="set-algebra" data-lo="LO3" data-label="Operators">
@@ -211,8 +212,8 @@ print("M-9001" in known)      # False</code></pre>
     <div class="card c-coral frag"><h4>12 meters sent nothing</h4><p class="small mb0">Registered, no row in September. Perhaps a dead meter or an empty house. A question for <b>the field team</b>.</p></div>
     <div class="card c-purple frag"><h4>5 ids are unknown</h4><p class="small mb0">M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in <b>the data</b>: no one to bill.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>A check that finds something says who acts on it.</b> <code>readcheck</code> rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.</div>
-  <aside class="notes"><p>Keep the analyst's question in front of the code: what do I tell the metering analyst? Before each press ask who should act on the finding. Press 1: silent meters: a dead meter, an empty house, a reader that never synchronised. Press 2: unknown ids: a registry that is behind, or a mistyped id. Press 3: what the tool does with each. The silent meters are not bad rows, there are no rows; no row-by-row validation can find them. Only comparing the two sets does.</p></aside>
+  <div class="callout tip mt frag"><b>A check that finds something says who acts on it.</b> <code>readcheck</code> rejects the 20 rows as UNKNOWN_METER. The report of lab 2.2 lists the silent meters for the field team.</div>
+  <aside class="notes"><p>Keep the analyst's question in front of the code: what do I tell the metering analyst? Before each press ask who should act on the finding. Press 1: silent meters: a dead meter, an empty house, a reader that never synchronised. Press 2: unknown ids: a registry that is behind, or a mistyped id. Press 3: where each finding is reported. The silent meters are not bad rows, there are no rows; no row-by-row validation can find them. Only comparing the two sets does.</p></aside>
 </section>
 
 <section class="slide" id="dedup-and-order" data-lo="LO3" data-label="No order">
@@ -362,9 +363,9 @@ district_of = {m["meter_id"]: m["district"] for m in meters}        # a dictiona
   <ul class="bullets mt">
     <li class="frag">Both give <b>137,769.165</b> cubic metres</li>
     <li class="frag" data-frag="size">Ten times the file: ten times the list's memory; the stream stays at 160 KiB</li>
-    <li class="frag" data-frag="size">A year of hourly readings does not fit in a list on a laptop. It fits in a stream</li>
+    <li class="frag" data-frag="size">A year of hourly readings: about 1.8 GiB as a list, 160 KiB as a stream</li>
   </ul>
-  <aside class="notes"><p>Peaks measured with tracemalloc in the reference run of lab 2.3 (Python 3.14, Windows): about 35,900 KiB against about 160 KiB, a ratio above 200. Ask the room to guess the stream's peak before press 1. Press 1: about 160 KiB, more than two hundred times less. Press 2: the same total. Ask before press 3: what happens to each with a file ten times larger? Press 3: the list grows, the stream does not; a year of every meter's hourly readings fits only in a stream. Numbers vary a little by version; the shape does not.</p></aside>
+  <aside class="notes"><p>Peaks measured with tracemalloc in the reference run of lab 2.3 (Python 3.14, Windows): about 35,900 KiB against about 160 KiB, a ratio above 200. Ask the room to guess the stream's peak before press 1. Press 1: about 160 KiB, more than two hundred times less. Press 2: the same total. Ask before press 3: what happens to each with a file ten times larger? Press 3: the list grows, the stream does not; a year of every meter's hourly readings, 5.3 million rows, would take about 1.8 GiB as a list, a large part of a small laptop's memory. Numbers vary a little by version; the shape does not.</p></aside>
 </section>
 
 <section class="slide" id="one-pass-only" data-lo="LO3" data-label="One pass">
@@ -449,7 +450,7 @@ if ticket["opened"] &lt; "2026-09-01":
 
 <section class="slide" id="dataclass-basics" data-lo="LO3" data-label="Data class">
   <div class="kicker">Records with names</div>
-  <h2>A <dfn>data class</dfn> is a record with named, typed fields, written in six lines</h2>
+  <h2>A <dfn>data class</dfn> is a record with named, typed fields, one line per field</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="tickets.py"><code class="language-python">@dataclass(frozen=True)
 class Ticket:

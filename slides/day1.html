@@ -210,7 +210,7 @@ print(day)</code></pre>
       <div class="ev final frag" data-frag="c"><b>prints</b><code>[1.2, 0.8]</code></div>
     </div>
   </div>
-  <aside class="notes"><p>Press 1: the call ties log and day to one list, and line 2 changes that list. Press 2: line 3 moves log to a new list, which line 4 changes; nobody else sees it. Press 3: it prints [1.2, 0.8]. Demonstration: in the workspace, <code>uv run trace.py 1.1/snippets/s4.py</code> prints exactly these steps, with "one object, 2 names" where it applies. Show it after the lab's prediction step, not before. The lesson for tomorrow: a function that mutates its argument changes the caller's data.</p></aside>
+  <aside class="notes"><p>Press 1: the call ties log and day to one list, and line 2 changes that list. Press 2: line 3 moves log to a new list, which line 4 changes; nobody else sees it. Press 3: it prints [1.2, 0.8]. Demonstration: in the workspace, <code>uv run trace.py 1.1/snippets/s4.py</code> prints exactly these steps. Point at <code>day = [1.2, 0.8]</code> after the return: the call changed the caller's list. Show it after the lab's prediction step, not before. The lesson for tomorrow: a function that mutates its argument changes the caller's data.</p></aside>
 </section>
 
 <section class="slide" id="trace-table" data-lo="LO1" data-label="Trace table">
@@ -448,7 +448,7 @@ print(first, second, first is second)</code></pre>
       <li class="frag">A <dfn data-term="type checker|checker">type checker</dfn>, a tool, finds lines that break them</li>
     </ul>
   </div>
-  <aside class="notes"><p>The contract of session 2, made precise enough for a machine. Press 1: how to read the two hints. Ask before press 2: what happens if someone calls <code>parse_value(3)</code>? Press 2: Python ignores hints: <code>parse_value(3)</code> still runs and still crashes. Press 3: the tool that reads them. Hints are for the checker and for the reader.</p></aside>
+  <aside class="notes"><p>The contract of session 2, made precise enough for a machine. Press 1: how to read the two hints. Ask before press 2: what happens if someone calls <code>parse_value(3)</code>? Press 2: Python ignores hints: <code>parse_value(3)</code> still runs, and returns 3.0. Press 3: the tool that reads them. Hints are for the checker and for the reader.</p></aside>
 </section>
 
 <section class="slide" id="built-in-generics" data-lo="LO3" data-label="Collections">
@@ -492,7 +492,7 @@ return meter_id, day, round(value, 3)</code></pre>
   <h2>On code without hints, a clean report from the checker proves nothing</h2>
   <div class="cols cols-3">
     <div class="stat center frag"><div class="big">0</div><div class="lbl">issues on the supplied parser; 4 of 6 tests fail</div></div>
-    <div class="stat center frag"><div class="big">9</div><div class="lbl">strict errors, all "missing a type annotation"</div></div>
+    <div class="stat center frag"><div class="big">9</div><div class="lbl">strict errors, all about missing hints</div></div>
     <div class="stat center frag"><div class="big">9</div><div class="lbl">new errors after five signatures: real bugs</div></div>
   </div>
   <div class="callout tip mt frag"><b>Strict mode</b> refuses functions without hints. The labs use <code>mypy --strict</code>.</div>
@@ -544,12 +544,12 @@ parser.py:45: error: Incompatible return value type (got "str", expected "float 
     <div class="opts">
       <div class="opt" data-ok>Keep the result in a name, test <code>is None</code>, then multiply</div>
       <div class="opt" data-why="Silences the report and keeps the crash: an empty file still multiplies None at run time">Add <code># type: ignore</code>, since files are never empty</div>
-      <div class="opt" data-why="Changes the promise to fit the caller: the function still returns None for an empty file, now without warning anyone">Change the hint of <code>highest</code> to <code>-> float</code></div>
+      <div class="opt" data-why="Changes the promise to fit the caller: the function still returns None for an empty file, and the checker now reports its return line">Change the hint of <code>highest</code> to <code>-> float</code></div>
       <div class="opt" data-why="Treats zero as missing: a month whose highest reading is 0.0 would be handled as if there were no readings">Write <code>if not highest(lines)</code> and return early</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A value may be missing; only the caller knows what to do then.</div>
   </div>
-  <aside class="notes"><p>Answer: the first. The second and third are the two ways people make a checker quiet without making the code right; the lab's check refuses both. The fourth is the zero trap from the None slide.</p></aside>
+  <aside class="notes"><p>Answer: the first. The second makes the checker quiet, the third only moves its report to another line; neither makes the code right, and the lab's check refuses both. The fourth is the zero trap from the None slide.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-3" data-auto="lab" data-lab="1.3">
@@ -592,9 +592,9 @@ total = 0.0</code></pre>
   </div>
   <ul class="bullets mt frag">
     <li>For each line, list the names it <b>reads</b>; find where each is <b>bound</b></li>
-    <li>Too early, and Python says <code>NameError: name 'value' is not defined</code></li>
+    <li>Too early, and Python says <code>UnboundLocalError: cannot access local variable 'value'</code></li>
   </ul>
-  <aside class="notes"><p>Before each press ask: what does the next line need? Press 1: the conversion needs text. Press 2: the range test needs value. Press 3: the rule, and the error you get when a line comes too early. It is session 1 again: names are bound by assignment, by <code>def</code>, by parameters, by <code>for</code>. A NameError in the lab means an order mistake, and the message names the name.</p></aside>
+  <aside class="notes"><p>Before each press ask: what does the next line need? Press 1: the conversion needs text. Press 2: the range test needs value. Press 3: the rule, and the error you get when a line comes too early. It is session 1 again: names are bound by assignment, by <code>def</code>, by parameters, by <code>for</code>. An UnboundLocalError (a kind of NameError) in the lab means an order mistake, and the message names the name. If it says "name 'value' is not defined", no line of the function binds the name: a line was left out.</p></aside>
 </section>
 
 <section class="slide" id="indentation-is-structure" data-lo="LO1" data-label="Indentation">
@@ -683,16 +683,16 @@ except ValueError:
   <div class="kicker">Checkpoint</div>
   <h2>Where does the last line of the function go?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">Placed: <code>count = 0</code>, the <code>for</code> line, the <code>if</code> line, <code>count += 1</code>. Left: <code>return count</code>. A test gets 1 for 30 good rows.</p>
+    <p class="lead">Placed: <code>count = 0</code>, the <code>for</code> line, the <code>if</code> line, <code>count += 1</code>. Left: <code>return count</code>. A test gets 1 for a bad row, then 30 good.</p>
     <div class="opts">
       <div class="opt" data-why="Puts the result before the work: count is still 0 here and the loop below never runs">Before the loop</div>
       <div class="opt" data-why="Returns from inside the branch: the function ends at the first good row, which is the reported 1">Under <code>count += 1</code>, same depth</div>
-      <div class="opt" data-why="Returns from inside the loop: the function ends after the first row, whatever it is">Under the <code>if</code> line, same depth</div>
+      <div class="opt" data-why="Returns from inside the loop: the function ends after the first row, the bad one, and returns 0">Under the <code>if</code> line, same depth</div>
       <div class="opt" data-ok>After the loop, at the depth of <code>for</code></div>
     </div>
     <div class="callout tip why"><b>Why.</b> A result that needs every row is returned after the loop.</div>
   </div>
-  <aside class="notes"><p>Answer: the last option. The scenario describes the bug of the second option: ask which wrong position produces exactly 1 for 30 good rows, and which produces 0 or 1 depending on the first row (the third).</p></aside>
+  <aside class="notes"><p>Answer: the last option. The scenario describes the bug of the second option: it returns at the first good row, so 1. The third returns at the first row, which is bad here, so 0. With good rows only, both would return 1: that is why the test starts with a bad row.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">

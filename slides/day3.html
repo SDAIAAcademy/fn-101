@@ -218,7 +218,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
 
 <section class="slide" id="default-encoding-trap" data-lo="LO4" data-label="The default">
   <div class="kicker">The trap</div>
-  <h2><code>open(path)</code> without an encoding uses whatever the machine prefers</h2>
+  <h2>Before Python 3.15, <code>open(path)</code> without an encoding uses whatever the machine prefers</h2>
   <div class="cols cols-2">
     <pre class="code" data-file="decode.py"><code class="language-python">with open(path) as file:        # which encoding?
     return [json.loads(line) for line in file]</code></pre>
@@ -228,8 +228,8 @@ M-0580,2026-09-01,"0,361"</code></pre>
       <li class="frag">The same script and file work in one place, fail in the other</li>
     </ul>
   </div>
-  <div class="callout note mt frag"><b>This is changing.</b> Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Until then, name the encoding.</div>
-  <aside class="notes"><p>Press 1 and 2: two machines, two defaults. Press 3: so the same script works on one and fails on the other. The lab's first script names the laptop default explicitly, cp1252, so that every participant sees the same failure whatever their system. Press 4: the default is changing. Sources: PEP 686, "Make UTF-8 mode default", which lists Python 3.15 as its version.</p></aside>
+  <div class="callout note mt frag"><b>This has changed.</b> Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Older versions do not: name the encoding.</div>
+  <aside class="notes"><p>Press 1 and 2: two machines, two defaults. Press 3: so the same script works on one and fails on the other. The lab's first script names the laptop default explicitly, cp1252, so that every participant sees the same failure whatever their system. Press 4: the default has changed. Python 3.15 came out in October 2026, and many machines still run an older version. Sources: PEP 686, "Make UTF-8 mode default", and the python.org release page of Python 3.15.0.</p></aside>
 </section>
 
 <section class="slide" id="read-a-decode-error" data-lo="LO4" data-label="The error">
@@ -270,7 +270,7 @@ M-0580,2026-09-01,"0,361"</code></pre>
     <tr class="hl frag"><td>the encoding it was written in (Windows-1256)</td><td class="ar">الفاتورة مرتفعة جدا هذا الشهر، أرجو مراجعة قراءة العداد <span class="ltr">M-0365</span></td></tr>
   </table>
   <div class="callout tip mt frag"><b>Fail loudly, then report.</b> Decode strictly and list each failing line with its byte.</div>
-  <aside class="notes"><p>From the reference data of lab 3.2: line 12 is one of the seven lines written by an old terminal. Press 1: strict, the default: you are told. Press 2: ignore and replace: the words are gone. With "ignore" the complaint, a bill that is far too high, is gone and the line still parses as JSON: a ticket with an empty text and nobody the wiser. That is the worst outcome of the four. Press 3: what the customer wrote, read with the right table. Press 4: the rule.</p></aside>
+  <aside class="notes"><p>From the reference data of lab 3.2: line 12 is one of the seven lines written by an old terminal. Press 1: strict, the default: you are told. Press 2: ignore and replace: the words are gone. With "ignore" the complaint, a bill that is far too high, is gone and the line still parses as JSON: a ticket whose text is spaces, a stray letter and M-0365, and nobody the wiser. That is the worst outcome of the four. Press 3: what the customer wrote, read with the right table. Press 4: the rule.</p></aside>
 </section>
 
 <section class="slide" id="line-by-line-report" data-lo="LO4" data-label="Line by line">
@@ -296,7 +296,7 @@ for line_no, raw in enumerate(
   <div class="kicker">Checkpoint</div>
   <h2>The export fails on a few lines. What do you do?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a <code>UnicodeDecodeError</code>. The queue is needed by morning.</p>
+    <p class="lead">A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a <code>UnicodeDecodeError</code>. The queue, even a partial one, is needed by morning.</p>
     <div class="opts">
       <div class="opt" data-why="Trades a loud failure for a silent one: the tickets load with parts of their text deleted and nobody is told">Add <code>errors="ignore"</code> so the load finishes</div>
       <div class="opt" data-why="Guesses a table that raises nothing: the 50,000 good tickets would load as unreadable text">Read the whole file as Windows-1256, which never raises</div>
@@ -305,7 +305,7 @@ for line_no, raw in enumerate(
     </div>
     <div class="callout tip why"><b>Why.</b> The good lines are good. A report of the few bad ones lets the source repair them. Nothing is lost or invented.</div>
   </div>
-  <aside class="notes"><p>Answer: the last. The third option is not absurd, some pipelines must be all or nothing, but then the refusal still needs the per-line report to be useful to the sender.</p></aside>
+  <aside class="notes"><p>Answer: the last. The third option is not absurd, some pipelines must be all or nothing. This one need not be: a partial queue is wanted by morning. Where a load must be all or nothing, the refusal still needs the per-line report to be useful to the sender.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
@@ -333,11 +333,11 @@ for line_no, raw in enumerate(
   <h2>An exception travels up the call stack until some caller catches it</h2>
   <div class="cols cols-2">
     <div class="flow v">
-      <div class="step c-coral"><b>parse_value("N/A")</b>raises ValueError</div>
+      <div class="step c-coral"><b>to_number("N/A")</b>raises ValueError</div>
       <div class="arrow frag" data-frag="b">↓</div>
-      <div class="step c-cyan frag" data-frag="b"><b>parse_row(row)</b>no <code>try</code> and <code>except</code>: passes it on</div>
+      <div class="step c-cyan frag" data-frag="b"><b>read_row(row)</b>no <code>try</code> and <code>except</code>: passes it on</div>
       <div class="arrow frag" data-frag="c">↓</div>
-      <div class="step c-teal frag" data-frag="c"><b>load_readings(path)</b>its <code>try</code> and <code>except</code>, the <b>handler</b>: handles it, goes on</div>
+      <div class="step c-teal frag" data-frag="c"><b>read_file(path)</b>its <code>try</code> and <code>except</code>, the <b>handler</b>: handles it, goes on</div>
     </div>
     <ul class="bullets">
       <li class="frag" data-frag="d"><code>raise</code> stops the function at once</li>
@@ -346,7 +346,7 @@ for line_no, raw in enumerate(
       <li class="frag" data-frag="e">The place that <b>detects</b> need not be the place that <b>decides</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>Day 1's call-stack picture, with an error moving through it. Before each press ask: does this function catch it? Press 1: parse_row has no handler, so the exception passes on. Press 2: load_readings catches it and goes on. Press 3: the two rules of travel. Press 4: what happens when nobody catches it, and the design idea: parse_value knows the text is not a number; only the loop knows that the right response is to record the row and continue.</p></aside>
+  <aside class="notes"><p>Day 1's call-stack picture, with an error moving through it. Before each press ask: does this function catch it? Press 1: read_row has no handler, so the exception passes on. Press 2: read_file catches it and goes on. Press 3: the two rules of travel. Press 4: what happens when nobody catches it, and the design idea: to_number knows the text is not a number; only the loop knows that the right response is to record the row and continue.</p></aside>
 </section>
 
 <section class="slide" id="catch-specific" data-lo="LO4" data-label="Specific">
@@ -390,7 +390,7 @@ raise Rejected("BAD_PRIORITY",
       <li class="frag">The handler catches only <code>Rejected</code>; anything else is a bug</li>
     </ul>
   </div>
-  <aside class="notes"><p>Six lines of class are all the object-oriented programming this session needs: a kind of exception with two extra fields. The handler is the except block that catches it. Press 1: the reason code, a short fixed label such as BAD_PRIORITY. Press 2: the detail. <code>!r</code> shows the value with its quotes, which makes an empty text or a stray space visible in the log. Press 3: why catching only Rejected matters.</p></aside>
+  <aside class="notes"><p>Five lines of class are all the object-oriented programming this session needs: a kind of exception with two extra fields. The handler is the except block that catches it. Press 1: the reason code, a short fixed label such as BAD_PRIORITY. Press 2: the detail. <code>!r</code> shows the value with its quotes, which makes an empty text or a stray space visible in the log. Press 3: why catching only Rejected matters.</p></aside>
 </section>
 
 <section class="slide" id="raise-early-guards" data-lo="LO4" data-label="Guards">

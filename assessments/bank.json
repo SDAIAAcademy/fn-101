@@ -179,7 +179,7 @@
     {
       "id": "q-d1-parsons-nameerror",
       "type": "single",
-      "prompt": "You rebuild a function from scrambled lines and the test stops with NameError: name 'value' is not defined, pointing at the line 'if value > 200:'. What does this tell you about your order?",
+      "prompt": "You rebuild a function from scrambled lines and the test stops with UnboundLocalError: cannot access local variable 'value' where it is not associated with a value, pointing at the line 'if value > 200:'. What does this tell you about your order?",
       "options": [
         "A line is at the wrong indentation depth",
         "value is read before a line has bound it",
@@ -189,9 +189,9 @@
       "correct": [
         1
       ],
-      "explanation": "A NameError means the name was read before any line bound it: an order mistake, and the message names the name to look for.",
+      "explanation": "An UnboundLocalError, a kind of NameError, means that a line of the function binds the name but had not run when the name was read: an order mistake, and the message names the name to look for.",
       "misconceptions": [
-        "Confuses a NameError with an IndentationError",
+        "Confuses an UnboundLocalError with an IndentationError",
         "",
         "Guesses at the cause without using the message",
         "Blames the caller: a wrong argument gives a wrong value, not an unbound name"
@@ -295,7 +295,7 @@
     {
       "id": "q-d2-tuple-key",
       "type": "single",
-      "prompt": "To find repeated readings you want to remember each (meter, date) you have seen. A colleague writes seen.add([meter_id, date]) and gets TypeError: unhashable type: 'list'. What is the repair?",
+      "prompt": "To find repeated readings you want to remember each (meter, date) you have seen. A colleague writes seen.add([meter_id, date]) and gets TypeError: cannot use 'list' as a set element (unhashable type: 'list'). What is the repair?",
       "options": [
         "Use seen.append in place of seen.add",
         "Convert the set to a list so that it accepts lists",
@@ -1148,7 +1148,7 @@
       ],
       "explanation": "The checker is right: on the 3 empty days mean_reading returns None, and round(None, 1) raises TypeError. Narrowing with if result is None: ... else: ... handles both cases, and the checker then accepts line 10.",
       "misconceptions": [
-        "Hides the problem: the function still returns None on 3 days, and round(None) crashes",
+        "Moves the report to the return line: the function still returns None on 3 days, and round(None) crashes",
         "Silences a true report: the 3 empty days will still crash",
         "Hides the empty days instead of reporting them",
         ""
