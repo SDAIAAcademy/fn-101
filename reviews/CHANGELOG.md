@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Source: check of every question in the speaker notes (20 Dec 2026): a question is asked only where nothing on screen gives its answer. What the course teaches is unchanged: no slide text, lab, data, checkpoint key or bank item changed.
+
+- Day 1, `one-job-per-function`: the notes now give the answer to their question on the new tariff (one call to the compute step with 15, checked by hand), where they gave the slide's own kicker as the answer.
+
 ## 2027.3.0 (2026-12-15)
 
 Source: editorial pacing pass of the learning paths (15 Dec 2026): the course stands alone, no term before its introduction, ideas revealed at an even pace. What the course teaches is unchanged: no topic, lab, data, solution, checkpoint key or bank item changed.
