@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.5.0"
+version: "2027.6.0"
 lab: "1.4"
 language: "en"
 view: "trainee"
@@ -22,7 +22,7 @@ Rebuild two functions from their scrambled lines, leaving out the lines that do 
 
 - The folder `1.4` of the workspace: `warmup.py` and `validate.py` (scrambled), and a test file for each
 - Paper: number the lines there before you move anything in the editor
-- AI policy: off. This lab is practice for the supervised check
+- AI policy: off
 
 ### Order the warm-up on paper, then in the editor 6 min
 

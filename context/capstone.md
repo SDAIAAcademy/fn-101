@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "capstone"
 day: 5
 language: "en"
@@ -25,16 +25,9 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and
 
 *Capstone*
 
-- **The supervised check**: one hour, on paper and in a locked editor, no assistant
 - **Finishing the tool**: the brief, the public tests, the README; any tool is allowed
 - **Walkthroughs**: ten minutes each: run it, change it, read a traceback
 - **Review and closing**: what the tools showed, the follow-up task, what comes next
-
-#### [capstone#supervised-check] Trace, order, debug · 60 minutes
-
-*Supervised check · AI off*
-
-Ten snippets to trace on paper, one function to put in order, one defect to find with a log. Laptops closed for the first two parts; a locked editor for the third.
 
 #### [capstone#the-brief] One command that turns the work-order export into a report the maintenance planner can trust
 

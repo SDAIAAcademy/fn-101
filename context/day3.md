@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -615,7 +615,7 @@ def test_total_of_one_row():
 
 - An assistant finds a seeded defect in seconds; then you only learnt to ask
 - You need the six steps for the defect no assistant has seen
-- The supervised check has one debugging task
+- In the capstone walkthrough you read a traceback without an assistant
 
 - **After the attempt.** Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.
 

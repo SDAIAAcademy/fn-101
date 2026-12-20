@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -53,7 +53,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *How we work*
 
-- **AI off.** Drills, the first try at each debugging lab, the supervised check.
+- **AI off.** Drills, and the first try at each debugging lab.
 - **AI tutor.** The other labs. Hints and explanations, no code.
 - **AI full.** The capstone. You delegate, then explain and change the code live.
 
@@ -2004,7 +2004,7 @@ def test_total_of_one_row():
 
 - An assistant finds a seeded defect in seconds; then you only learnt to ask
 - You need the six steps for the defect no assistant has seen
-- The supervised check has one debugging task
+- In the capstone walkthrough you read a traceback without an assistant
 
 - **After the attempt.** Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.
 
@@ -2569,7 +2569,7 @@ Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2
 - The assistant group fell behind most on finding what was wrong
 - That skill checks what an assistant hands you
 
-- **Why this course works as it does.** Paper drills. First debugging attempts alone. A supervised check. A capstone you change live.
+- **Why this course works as it does.** Paper drills. First debugging attempts alone. A capstone you change live.
 
 #### [day4#how-you-use-it] How people used the assistant mattered, not only whether
 
@@ -2614,7 +2614,7 @@ Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2
 
 *How this course uses assistants*
 
-- **Off.** Drills, first attempts at labs 3.4 and 4.4, the supervised check.
+- **Off.** Drills, and first attempts at labs 3.4 and 4.4.
 - **Tutor.** The other labs: hints and explanations, no code.
 - **Full.** The capstone: any tool. Then you run it and change it live.
 
@@ -2673,16 +2673,9 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 10 min talk and
 
 *Capstone*
 
-- **The supervised check**: one hour, on paper and in a locked editor, no assistant
 - **Finishing the tool**: the brief, the public tests, the README; any tool is allowed
 - **Walkthroughs**: ten minutes each: run it, change it, read a traceback
 - **Review and closing**: what the tools showed, the follow-up task, what comes next
-
-#### [capstone#supervised-check] Trace, order, debug · 60 minutes
-
-*Supervised check · AI off*
-
-Ten snippets to trace on paper, one function to put in order, one defect to find with a log. Laptops closed for the first two parts; a locked editor for the third.
 
 #### [capstone#the-brief] One command that turns the work-order export into a report the maintenance planner can trust
 

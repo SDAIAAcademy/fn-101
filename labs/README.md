@@ -58,8 +58,8 @@ the default free model is not offered any more. Only the question and the source
 with `--file` are sent; data files are refused.
 
 The workspace holds an `AGENTS.md` that tells any coding assistant opened there to act as a
-tutor: hints, not code. Assistants are off for the drills, for the first attempt at labs 3.4
-and 4.4, and for the supervised check.
+tutor: hints, not code. Assistants are off for the drills and for the first attempt at labs
+3.4 and 4.4.
 
 ## Opening the notebook of lab 4.1
 

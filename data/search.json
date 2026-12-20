@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T12:28:26Z",
-    "version": "2027.5.0",
-    "commit": "24476dc"
+    "at": "2026-12-20T13:36:01Z",
+    "version": "2027.6.0",
+    "commit": "08ac9c2"
   },
   "lang": "en",
   "dir": "ltr",
@@ -33,7 +33,7 @@
       "n": 3,
       "session": 0,
       "title": "Three ways of working with an assistant, and every lab says which",
-      "text": "How we work Three ways of working with an assistant, and every lab says which AI off Drills, the first try at each debugging lab, the supervised check. AI tutor The other labs. Hints and explanations, no code. AI full The capstone. You delegate, then explain and change the code live.",
+      "text": "How we work Three ways of working with an assistant, and every lab says which AI off Drills, and the first try at each debugging lab. AI tutor The other labs. Hints and explanations, no code. AI full The capstone. You delegate, then explain and change the code live.",
       "href": "../slides/day1.html#ai-off-tutor-full"
     },
     {
@@ -1266,7 +1266,7 @@
       "n": 42,
       "session": 4,
       "title": "The first attempt at a debugging lab is yours alone",
-      "text": "How we work The first attempt at a debugging lab is yours alone An assistant finds a seeded defect in seconds; then you only learnt to ask You need the six steps for the defect no assistant has seen The supervised check has one debugging task After the attempt Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.",
+      "text": "How we work The first attempt at a debugging lab is yours alone An assistant finds a seeded defect in seconds; then you only learnt to ask You need the six steps for the defect no assistant has seen In the capstone walkthrough you read a traceback without an assistant After the attempt Still stuck? Tomorrow's tutor gives hints you turn into your own explanation.",
       "href": "../slides/day3.html#why-ai-off-here"
     },
     {
@@ -1644,7 +1644,7 @@
       "n": 38,
       "session": 4,
       "title": "The largest gap was on debugging questions",
-      "text": "The same study The largest gap was on debugging questions The quiz covered concepts, reading code and debugging The assistant group fell behind most on finding what was wrong That skill checks what an assistant hands you Why this course works as it does Paper drills. First debugging attempts alone. A supervised check. A capstone you change live.",
+      "text": "The same study The largest gap was on debugging questions The quiz covered concepts, reading code and debugging The assistant group fell behind most on finding what was wrong That skill checks what an assistant hands you Why this course works as it does Paper drills. First debugging attempts alone. A capstone you change live.",
       "href": "../slides/day4.html#where-the-gap-is"
     },
     {
@@ -1689,7 +1689,7 @@
       "n": 43,
       "session": 4,
       "title": "Three modes, each with a reason",
-      "text": "How this course uses assistants Three modes, each with a reason Off Drills, first attempts at labs 3.4 and 4.4, the supervised check. Tutor The other labs: hints and explanations, no code. Full The capstone: any tool. Then you run it and change it live. What all three protect. That the person who signs the work can explain it.",
+      "text": "How this course uses assistants Three modes, each with a reason Off Drills, and first attempts at labs 3.4 and 4.4. Tutor The other labs: hints and explanations, no code. Full The capstone: any tool. Then you run it and change it live. What all three protect. That the person who signs the work can explain it.",
       "href": "../slides/day4.html#three-modes"
     },
     {
@@ -1743,22 +1743,13 @@
       "n": 2,
       "session": 0,
       "title": "How the day runs",
-      "text": "Capstone How the day runs The supervised check one hour, on paper and in a locked editor, no assistant Finishing the tool the brief, the public tests, the README; any tool is allowed Walkthroughs ten minutes each: run it, change it, read a traceback Review and closing what the tools showed, the follow-up task, what comes next",
+      "text": "Capstone How the day runs Finishing the tool the brief, the public tests, the README; any tool is allowed Walkthroughs ten minutes each: run it, change it, read a traceback Review and closing what the tools showed, the follow-up task, what comes next",
       "href": "../slides/capstone.html#agenda"
     },
     {
       "deck": "capstone",
-      "id": "supervised-check",
-      "n": 3,
-      "session": 0,
-      "title": "Trace, order, debug · 60 minutes",
-      "text": "Supervised check · AI off Trace, order, debug · 60 minutes Ten snippets to trace on paper, one function to put in order, one defect to find with a log. Laptops closed for the first two parts; a locked editor for the third.",
-      "href": "../slides/capstone.html#supervised-check"
-    },
-    {
-      "deck": "capstone",
       "id": "the-brief",
-      "n": 4,
+      "n": 3,
       "session": 0,
       "title": "One command that turns the work-order export into a report the maintenance planner can trust",
       "text": "The capstone One command that turns the work-order export into a report the maintenance planner can trust In: 505 work orders (CSV) and the crews (JSON Lines), with planted problems Rules: eight reasons to reject a row, applied in a fixed order Out: a report for a person, a summary for a program, a rejection log Always: accepted plus rejected equals the rows; two runs, the same bytes; nothing from the notes in any output python -m workorders report \\ --orders data/work_orders.csv \\ --crews data/crews.jsonl \\ --as-of 2026-10-31 --out out",
@@ -1767,7 +1758,7 @@
     {
       "deck": "capstone",
       "id": "rubric",
-      "n": 5,
+      "n": 4,
       "session": 0,
       "title": "The rubric",
       "text": "How your work is scored The rubric Your repository is the project folder and its saved history; a fresh clone is a new copy of it, as the assessor gets it. Correctness on hidden tests 30% Validation and errors 20% Structure and types 20% Reproducibility 15% README 15% The hidden tests run your command on files you have not seen. Other rows, the same rules. The public sample shows their shape.",
@@ -1776,7 +1767,7 @@
     {
       "deck": "capstone",
       "id": "format",
-      "n": 6,
+      "n": 5,
       "session": 0,
       "title": "10 minutes each, questions included",
       "text": "The walkthrough · no assistant 10 minutes each, questions included 1 · Run it From a fresh clone: the one command, then the report. About three minutes. 2 · Change it The assessor asks for one small change. You make it live, with a test. About four minutes. 3 · Read a traceback Produced from your code, chosen by the assessor. From the last line up: what, where, what you would check first. While you wait. Read a neighbour's README and run their command. Write one thing that is clear and one question.",
@@ -1785,7 +1776,7 @@
     {
       "deck": "capstone",
       "id": "running-order",
-      "n": 7,
+      "n": 6,
       "session": 0,
       "title": "Who presents when",
       "text": "Running order Who presents when # Participant Repository 1 2 3 4 5 6 7 8",
@@ -1794,7 +1785,7 @@
     {
       "deck": "capstone",
       "id": "final-prep",
-      "n": 8,
+      "n": 7,
       "session": 0,
       "title": "Final prep · 20 minutes",
       "text": "Before the first walkthrough Final prep · 20 minutes Clone your own repository into a new folder and run the command there. Run the public tests. Read your README as a stranger would.",
@@ -1803,7 +1794,7 @@
     {
       "deck": "capstone",
       "id": "now-presenting",
-      "n": 9,
+      "n": 8,
       "session": 0,
       "title": "Run, change, traceback",
       "text": "Now presenting Run, change, traceback",
@@ -1812,7 +1803,7 @@
     {
       "deck": "capstone",
       "id": "review",
-      "n": 10,
+      "n": 9,
       "session": 0,
       "title": "What the tools showed",
       "text": "Trainer review What the tools showed Strongest patterns What several repositories got right. Common gaps What most tools would fix next. One surprise Something nobody expected.",
@@ -1821,7 +1812,7 @@
     {
       "deck": "capstone",
       "id": "what-next",
-      "n": 11,
+      "n": 10,
       "session": 0,
       "title": "Keep going",
       "text": "After the course Keep going The follow-up task: one new validation rule for readcheck, with tests, reviewed by a peer. It is tracked: labs/followup/ Your tool stays yours: keep it reproducible, and add the next rule you named in \"what the tool does not check\" Next Academy courses: FN-102 for version control, FN-104 for databases with SQL and for Arabic text normalisation, then the AI Engineering or the Data Science track",
@@ -1830,7 +1821,7 @@
     {
       "deck": "capstone",
       "id": "thanks",
-      "n": 12,
+      "n": 11,
       "session": 0,
       "title": "Thank you",
       "text": "SDAIA Academy Thank you Python for Data and AI Work",

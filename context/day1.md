@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -37,7 +37,7 @@ Data & AI Foundations Track · 4 teaching days + capstone day · 4 sessions · 4
 
 *How we work*
 
-- **AI off.** Drills, the first try at each debugging lab, the supervised check.
+- **AI off.** Drills, and the first try at each debugging lab.
 - **AI tutor.** The other labs. Hints and explanations, no code.
 - **AI full.** The capstone. You delegate, then explain and change the code live.
 

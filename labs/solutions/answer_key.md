@@ -52,20 +52,12 @@ same on every machine. Each lab page has its own trainer's notes with the common
 
 | Outcome | Evidence in the course | Where |
 |---|---|---|
-| LO1 | a trace sheet, eight of ten right | drills 1 and 2 (ten snippets), lab 1.1, and the supervised check |
+| LO1 | a trace sheet, eight of ten right | drills 1 and 2 (ten snippets) and lab 1.1 |
 | LO2 | a choice and a reason for four tasks, three of four matching | `homes.md` of lab 4.1: notebook, script, module, notebook |
 | LO3 | a module that passes the tests and a strict type check | labs 1.3, 1.4 and 2.1 to 2.4 |
 | LO4 | a rejection log that accounts for every line | labs 3.2 and 3.3 |
 | LO5 | a log and a regression test per defect | labs 3.4 (A and B, AI off) and 4.4 (C, AI off for the first step) |
 | LO6 | one command, the same report on two runs | lab 4.2 |
-
-## The supervised AI-off check
-
-The check is one hour, in the room, on paper and in a locked editor: ten unseen snippets to
-trace (eight right is the mark for LO1), one Parsons problem, and one debugging task with a
-log. Its items are not in this repository. The four drill sheets and lab 3.4 show the format;
-write the items in the same shapes with other content, and keep them with the Academy's exam
-files.
 
 ## The follow-up task: an outline, not a solution
 

@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.5.0"
+version: "2027.6.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -533,7 +533,7 @@ Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2
 - The assistant group fell behind most on finding what was wrong
 - That skill checks what an assistant hands you
 
-- **Why this course works as it does.** Paper drills. First debugging attempts alone. A supervised check. A capstone you change live.
+- **Why this course works as it does.** Paper drills. First debugging attempts alone. A capstone you change live.
 
 #### [day4#how-you-use-it] How people used the assistant mattered, not only whether
 
@@ -578,7 +578,7 @@ Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2
 
 *How this course uses assistants*
 
-- **Off.** Drills, first attempts at labs 3.4 and 4.4, the supervised check.
+- **Off.** Drills, and first attempts at labs 3.4 and 4.4.
 - **Tutor.** The other labs: hints and explanations, no code.
 - **Full.** The capstone: any tool. Then you run it and change it live.
 
