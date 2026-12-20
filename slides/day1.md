@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -522,7 +522,7 @@ After the test, the checker knows `value` is a `float`: narrowing.
 *Code without hints*
 
 - **0** issues on the supplied parser; 4 of 6 tests fail
-- **9** strict errors, all "missing a type annotation"
+- **9** strict errors, all about missing hints
 - **9** new errors after five signatures: real bugs
 
 > **Strict mode** refuses functions without hints. The labs use `mypy --strict`.
@@ -626,7 +626,7 @@ total = 0.0
 3. **if value < 0 or value > 200:** needs `value`
 
 - For each line, list the names it **reads**; find where each is **bound**
-- Too early, and Python says `NameError: name 'value' is not defined`
+- Too early, and Python says `UnboundLocalError: cannot access local variable 'value'`
 
 #### [day1#indentation-is-structure] Indentation says what belongs to what, and one level changes the answer
 
@@ -712,7 +712,7 @@ except ValueError:
 
 *Checkpoint*
 
-**Question:** Placed: `count = 0`, the `for` line, the `if` line, `count += 1`. Left: `return count`. A test gets 1 for 30 good rows.
+**Question:** Placed: `count = 0`, the `for` line, the `if` line, `count += 1`. Left: `return count`. A test gets 1 for a bad row, then 30 good.
 
 - A. Before the loop
 - B. Under `count += 1`, same depth

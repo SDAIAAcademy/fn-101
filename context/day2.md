@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -69,7 +69,7 @@ Course map: Day 2 of 4, session 1 of 4
 # file: index.py
 district_of = {
     "M-0001": "D-05",
-    "M-0002": "D-06",
+    "M-0002": "D-04",
 }
 print(district_of["M-0002"])
 print("M-9001" in district_of)
@@ -154,7 +154,8 @@ for reading in readings:
 ```python
 # file: at a prompt
 >>> {["M-0001", "2026-09-01"]: 0.7}
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'list' as a dict key
+    (unhashable type: 'list')
 >>> {("M-0001", "2026-09-01"): 0.7}
 {('M-0001', '2026-09-01'): 0.7}
 ```
@@ -246,7 +247,7 @@ print("M-9001" in known)      # False
 - **12 meters sent nothing.** Registered, no row in September. Perhaps a dead meter or an empty house. A question for **the field team**.
 - **5 ids are unknown.** M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in **the data**: no one to bill.
 
-> **A check that finds something says who acts on it.** `readcheck` rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.
+> **A check that finds something says who acts on it.** `readcheck` rejects the 20 rows as UNKNOWN_METER. The report of lab 2.2 lists the silent meters for the field team.
 
 #### [day2#dedup-and-order] A set drops repeats and forgets order: sort before you show it
 
@@ -409,7 +410,7 @@ def read_values(path):
 
 - Both give **137,769.165** cubic metres
 - Ten times the file: ten times the list's memory; the stream stays at 160 KiB
-- A year of hourly readings does not fit in a list on a laptop. It fits in a stream
+- A year of hourly readings: about 1.8 GiB as a list, 160 KiB as a stream
 
 #### [day2#one-pass-only] A generator can be walked once. Then it is empty.
 
@@ -503,7 +504,7 @@ if ticket["opened"] < "2026-09-01":
 - Line 3 compares dates as text: right only while every file writes year-month-day
 - The checker sees `dict[str, str]` and cannot help
 
-#### [day2#dataclass-basics] A data class is a record with named, typed fields, written in six lines
+#### [day2#dataclass-basics] A data class is a record with named, typed fields, one line per field
 
 *Records with names*
 

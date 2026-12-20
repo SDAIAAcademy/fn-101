@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -242,7 +242,7 @@ Course map: Day 3 of 4, session 2 of 4
 - Older systems wrote one byte per Arabic letter (Windows-1256)
 - Read with the encoding the file was written in. Write UTF-8
 
-#### [day3#default-encoding-trap] open(path) without an encoding uses whatever the machine prefers
+#### [day3#default-encoding-trap] Before Python 3.15, open(path) without an encoding uses whatever the machine prefers
 
 *The trap*
 
@@ -256,7 +256,7 @@ with open(path) as file:        # which encoding?
 - Most servers and cloud notebooks: UTF-8
 - The same script and file work in one place, fail in the other
 
-> **This is changing.** Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Until then, name the encoding.
+> **This has changed.** Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Older versions do not: name the encoding.
 
 #### [day3#read-a-decode-error] A decode error says which table, which byte and where. Use all three.
 
@@ -322,7 +322,7 @@ The 7 fail at Arabic letters written in Windows-1256.
 
 *Checkpoint*
 
-**Question:** A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a `UnicodeDecodeError`. The queue is needed by morning.
+**Question:** A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a `UnicodeDecodeError`. The queue, even a partial one, is needed by morning.
 
 - A. Add `errors="ignore"` so the load finishes
 - B. Read the whole file as Windows-1256, which never raises
@@ -369,9 +369,9 @@ Course map: Day 3 of 4, session 3 of 4
 
 *Exceptions*
 
-1. **parse_value("N/A")** raises ValueError
-2. **parse_row(row)** no `try` and `except`: passes it on
-3. **load_readings(path)** its `try` and `except`, the **handler**: handles it, goes on
+1. **to_number("N/A")** raises ValueError
+2. **read_row(row)** no `try` and `except`: passes it on
+3. **read_file(path)** its `try` and `except`, the **handler**: handles it, goes on
 
 - `raise` stops the function at once
 - Each caller handles it or is stopped too

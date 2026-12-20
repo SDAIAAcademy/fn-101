@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -538,7 +538,7 @@ After the test, the checker knows `value` is a `float`: narrowing.
 *Code without hints*
 
 - **0** issues on the supplied parser; 4 of 6 tests fail
-- **9** strict errors, all "missing a type annotation"
+- **9** strict errors, all about missing hints
 - **9** new errors after five signatures: real bugs
 
 > **Strict mode** refuses functions without hints. The labs use `mypy --strict`.
@@ -642,7 +642,7 @@ total = 0.0
 3. **if value < 0 or value > 200:** needs `value`
 
 - For each line, list the names it **reads**; find where each is **bound**
-- Too early, and Python says `NameError: name 'value' is not defined`
+- Too early, and Python says `UnboundLocalError: cannot access local variable 'value'`
 
 #### [day1#indentation-is-structure] Indentation says what belongs to what, and one level changes the answer
 
@@ -728,7 +728,7 @@ except ValueError:
 
 *Checkpoint*
 
-**Question:** Placed: `count = 0`, the `for` line, the `if` line, `count += 1`. Left: `return count`. A test gets 1 for 30 good rows.
+**Question:** Placed: `count = 0`, the `for` line, the `if` line, `count += 1`. Left: `return count`. A test gets 1 for a bad row, then 30 good.
 
 - A. Before the loop
 - B. Under `count += 1`, same depth
@@ -821,7 +821,7 @@ Course map: Day 2 of 4, session 1 of 4
 # file: index.py
 district_of = {
     "M-0001": "D-05",
-    "M-0002": "D-06",
+    "M-0002": "D-04",
 }
 print(district_of["M-0002"])
 print("M-9001" in district_of)
@@ -906,7 +906,8 @@ for reading in readings:
 ```python
 # file: at a prompt
 >>> {["M-0001", "2026-09-01"]: 0.7}
-TypeError: unhashable type: 'list'
+TypeError: cannot use 'list' as a dict key
+    (unhashable type: 'list')
 >>> {("M-0001", "2026-09-01"): 0.7}
 {('M-0001', '2026-09-01'): 0.7}
 ```
@@ -998,7 +999,7 @@ print("M-9001" in known)      # False
 - **12 meters sent nothing.** Registered, no row in September. Perhaps a dead meter or an empty house. A question for **the field team**.
 - **5 ids are unknown.** M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in **the data**: no one to bill.
 
-> **A check that finds something says who acts on it.** `readcheck` rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.
+> **A check that finds something says who acts on it.** `readcheck` rejects the 20 rows as UNKNOWN_METER. The report of lab 2.2 lists the silent meters for the field team.
 
 #### [day2#dedup-and-order] A set drops repeats and forgets order: sort before you show it
 
@@ -1161,7 +1162,7 @@ def read_values(path):
 
 - Both give **137,769.165** cubic metres
 - Ten times the file: ten times the list's memory; the stream stays at 160 KiB
-- A year of hourly readings does not fit in a list on a laptop. It fits in a stream
+- A year of hourly readings: about 1.8 GiB as a list, 160 KiB as a stream
 
 #### [day2#one-pass-only] A generator can be walked once. Then it is empty.
 
@@ -1255,7 +1256,7 @@ if ticket["opened"] < "2026-09-01":
 - Line 3 compares dates as text: right only while every file writes year-month-day
 - The checker sees `dict[str, str]` and cannot help
 
-#### [day2#dataclass-basics] A data class is a record with named, typed fields, written in six lines
+#### [day2#dataclass-basics] A data class is a record with named, typed fields, one line per field
 
 *Records with names*
 
@@ -1630,7 +1631,7 @@ Course map: Day 3 of 4, session 2 of 4
 - Older systems wrote one byte per Arabic letter (Windows-1256)
 - Read with the encoding the file was written in. Write UTF-8
 
-#### [day3#default-encoding-trap] open(path) without an encoding uses whatever the machine prefers
+#### [day3#default-encoding-trap] Before Python 3.15, open(path) without an encoding uses whatever the machine prefers
 
 *The trap*
 
@@ -1644,7 +1645,7 @@ with open(path) as file:        # which encoding?
 - Most servers and cloud notebooks: UTF-8
 - The same script and file work in one place, fail in the other
 
-> **This is changing.** Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Until then, name the encoding.
+> **This has changed.** Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Older versions do not: name the encoding.
 
 #### [day3#read-a-decode-error] A decode error says which table, which byte and where. Use all three.
 
@@ -1710,7 +1711,7 @@ The 7 fail at Arabic letters written in Windows-1256.
 
 *Checkpoint*
 
-**Question:** A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a `UnicodeDecodeError`. The queue is needed by morning.
+**Question:** A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a `UnicodeDecodeError`. The queue, even a partial one, is needed by morning.
 
 - A. Add `errors="ignore"` so the load finishes
 - B. Read the whole file as Windows-1256, which never raises
@@ -1757,9 +1758,9 @@ Course map: Day 3 of 4, session 3 of 4
 
 *Exceptions*
 
-1. **parse_value("N/A")** raises ValueError
-2. **parse_row(row)** no `try` and `except`: passes it on
-3. **load_readings(path)** its `try` and `except`, the **handler**: handles it, goes on
+1. **to_number("N/A")** raises ValueError
+2. **read_row(row)** no `try` and `except`: passes it on
+3. **read_file(path)** its `try` and `except`, the **handler**: handles it, goes on
 
 - `raise` stops the function at once
 - Each caller handles it or is stopped too
@@ -2623,7 +2624,7 @@ Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2
 
 *Checkpoint*
 
-**Question:** You are learning. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.
+**Question:** You are learning to debug. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.
 
 - A. Paste the package and ask for the corrected file
 - B. Paste the package, ask which line is wrong, fix it yourself

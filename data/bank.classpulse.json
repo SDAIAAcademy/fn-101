@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 19
     },
     {
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 30
     },
     {
@@ -129,20 +129,20 @@
       "misconceptions": [
         "",
         "Silences the report and keeps the crash: an empty file still multiplies None at run time",
-        "Changes the promise to fit the caller: the function still returns None for an empty file, now without warning anyone",
+        "Changes the promise to fit the caller: the function still returns None for an empty file, and the checker now reports its return line",
         "Treats zero as missing: a month whose highest reading is 0.0 would be handled as if there were no readings"
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 40
     },
     {
       "id": "check-parsons-order-q1",
       "type": "single",
-      "prompt": "Placed: count = 0, the for line, the if line, count += 1. Left: return count. A test gets 1 for 30 good rows.",
+      "prompt": "Placed: count = 0, the for line, the if line, count += 1. Left: return count. A test gets 1 for a bad row, then 30 good.",
       "options": [
         "Before the loop",
         "Under count += 1, same depth",
@@ -165,14 +165,14 @@
       "misconceptions": [
         "Puts the result before the work: count is still 0 here and the loop below never runs",
         "Returns from inside the branch: the function ends at the first good row, which is the reported 1",
-        "Returns from inside the loop: the function ends after the first row, whatever it is",
+        "Returns from inside the loop: the function ends after the first row, the bad one, and returns 0",
         ""
       ],
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 50
     },
     {
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 13
     },
     {
@@ -279,8 +279,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 22
     },
     {
@@ -315,8 +315,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 32
     },
     {
@@ -351,8 +351,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 42
     },
     {
@@ -387,8 +387,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 3
     },
     {
@@ -423,14 +423,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 13
     },
     {
       "id": "check-decode-choice-q1",
       "type": "single",
-      "prompt": "A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a UnicodeDecodeError. The queue is needed by morning.",
+      "prompt": "A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a UnicodeDecodeError. The queue, even a partial one, is needed by morning.",
       "options": [
         "Add errors=\"ignore\" so the load finishes",
         "Read the whole file as Windows-1256, which never raises",
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 23
     },
     {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 33
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 43
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 3
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 13
     },
     {
@@ -639,8 +639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 23
     },
     {
@@ -675,14 +675,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 33
     },
     {
       "id": "check-hint-or-answer-q1",
       "type": "single",
-      "prompt": "You are learning. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.",
+      "prompt": "You are learning to debug. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.",
       "options": [
         "Paste the package and ask for the corrected file",
         "Paste the package, ask which line is wrong, fix it yourself",
@@ -711,8 +711,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000,
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000,
       "slide": 44
     },
     {
@@ -747,8 +747,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-shallow-copy",
@@ -782,8 +782,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-scope-local",
@@ -817,8 +817,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-print-vs-return",
@@ -852,8 +852,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-checker-clean",
@@ -887,8 +887,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-none-zero",
@@ -922,13 +922,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-parsons-nameerror",
       "type": "single",
-      "prompt": "You rebuild a function from scrambled lines and the test stops with NameError: name 'value' is not defined, pointing at the line 'if value > 200:'. What does this tell you about your order?",
+      "prompt": "You rebuild a function from scrambled lines and the test stops with UnboundLocalError: cannot access local variable 'value' where it is not associated with a value, pointing at the line 'if value > 200:'. What does this tell you about your order?",
       "options": [
         "A line is at the wrong indentation depth",
         "value is read before a line has bound it",
@@ -947,9 +947,9 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A NameError means the name was read before any line bound it: an order mistake, and the message names the name to look for.",
+      "explanation": "An UnboundLocalError, a kind of NameError, means that a line of the function binds the name but had not run when the name was read: an order mistake, and the message names the name to look for.",
       "misconceptions": [
-        "Confuses a NameError with an IndentationError",
+        "Confuses an UnboundLocalError with an IndentationError",
         "",
         "Guesses at the cause without using the message",
         "Blames the caller: a wrong argument gives a wrong value, not an unbound name"
@@ -957,8 +957,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-count-keyerror",
@@ -992,8 +992,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-join-choice",
@@ -1027,8 +1027,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-set-order",
@@ -1062,13 +1062,13 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-tuple-key",
       "type": "single",
-      "prompt": "To find repeated readings you want to remember each (meter, date) you have seen. A colleague writes seen.add([meter_id, date]) and gets TypeError: unhashable type: 'list'. What is the repair?",
+      "prompt": "To find repeated readings you want to remember each (meter, date) you have seen. A colleague writes seen.add([meter_id, date]) and gets TypeError: cannot use 'list' as a set element (unhashable type: 'list'). What is the repair?",
       "options": [
         "Use seen.append in place of seen.add",
         "Convert the set to a list so that it accepts lists",
@@ -1097,8 +1097,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-generator-or-list",
@@ -1132,8 +1132,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-lazy-call",
@@ -1167,8 +1167,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-frozen",
@@ -1202,8 +1202,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-csv-text",
@@ -1237,8 +1237,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-json-reproducible",
@@ -1272,8 +1272,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-decode-error-read",
@@ -1307,8 +1307,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-mojibake",
@@ -1342,8 +1342,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-rejection-accounting",
@@ -1377,8 +1377,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-try-placement",
@@ -1412,8 +1412,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-traceback-frame",
@@ -1447,8 +1447,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-regression-proof",
@@ -1482,8 +1482,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-execution-counts",
@@ -1517,8 +1517,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-works-in-my-kernel",
@@ -1552,8 +1552,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-choose-home",
@@ -1587,8 +1587,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-exit-code",
@@ -1622,8 +1622,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-same-bytes",
@@ -1657,8 +1657,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-log-not-print",
@@ -1692,8 +1692,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-boundary-test",
@@ -1727,8 +1727,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-passing-proves",
@@ -1762,8 +1762,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-hint-not-answer",
@@ -1797,8 +1797,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-paste-data",
@@ -1832,8 +1832,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-trace-nested-share",
@@ -1867,8 +1867,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-trace-scope",
@@ -1902,8 +1902,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-home-explore",
@@ -1937,8 +1937,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-home-notebook-in-production",
@@ -1972,8 +1972,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-cli-argument-default",
@@ -2007,8 +2007,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-dict-copy-shared-list",
@@ -2042,8 +2042,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-print-no-return-bill",
@@ -2077,8 +2077,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-optional-round",
@@ -2104,7 +2104,7 @@
       "displayMode": "full",
       "explanation": "The checker is right: on the 3 empty days mean_reading returns None, and round(None, 1) raises TypeError. Narrowing with if result is None: ... else: ... handles both cases, and the checker then accepts line 10.",
       "misconceptions": [
-        "Hides the problem: the function still returns None on 3 days, and round(None) crashes",
+        "Moves the report to the return line: the function still returns None on 3 days, and round(None) crashes",
         "Silences a true report: the 3 empty days will still crash",
         "Hides the empty days instead of reporting them",
         ""
@@ -2112,8 +2112,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d1-parsons-sum",
@@ -2147,8 +2147,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-count-get",
@@ -2182,8 +2182,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-index-not-nested-loop",
@@ -2217,8 +2217,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-set-differences",
@@ -2252,8 +2252,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-stream-not-list",
@@ -2287,8 +2287,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-sort-tuple-key",
@@ -2322,8 +2322,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-open-two-arguments",
@@ -2358,8 +2358,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-utf8-bytes-arabic",
@@ -2393,8 +2393,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-undo-wrong-table",
@@ -2428,8 +2428,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-swallowed-lines-case",
@@ -2463,8 +2463,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d3-shrink-by-halves",
@@ -2498,8 +2498,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-run-all-nameerror",
@@ -2533,8 +2533,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-import-runs-top-level",
@@ -2568,8 +2568,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-boundary-two",
@@ -2604,8 +2604,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-tests-catch-wrong-versions",
@@ -2639,8 +2639,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d4-assistant-explain-case",
@@ -2674,8 +2674,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     },
     {
       "id": "q-d2-set-comprehension",
@@ -2709,8 +2709,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797733585000,
-      "updatedAt": 1797733585000
+      "createdAt": 1797769706000,
+      "updatedAt": 1797769706000
     }
   ]
 }

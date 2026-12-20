@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T02:26:25Z",
-    "version": "2027.4.0",
-    "commit": "35bd7c1"
+    "at": "2026-12-20T12:28:26Z",
+    "version": "2027.5.0",
+    "commit": "24476dc"
   },
   "lang": "en",
   "dir": "ltr",
@@ -330,7 +330,7 @@
       "n": 36,
       "session": 3,
       "title": "On code without hints, a clean report from the checker proves nothing",
-      "text": "Code without hints On code without hints, a clean report from the checker proves nothing 0 issues on the supplied parser; 4 of 6 tests fail 9 strict errors, all \"missing a type annotation\" 9 new errors after five signatures: real bugs Strict mode refuses functions without hints. The labs use mypy --strict.",
+      "text": "Code without hints On code without hints, a clean report from the checker proves nothing 0 issues on the supplied parser; 4 of 6 tests fail 9 strict errors, all about missing hints 9 new errors after five signatures: real bugs Strict mode refuses functions without hints. The labs use mypy --strict.",
       "href": "../slides/day1.html#checker-reads-annotated-only"
     },
     {
@@ -402,7 +402,7 @@
       "n": 44,
       "session": 4,
       "title": "A line can run only after the lines that bind the names it reads",
-      "text": "Rule 1: order A line can run only after the lines that bind the names it reads text = row[…].strip() needs row, a parameter → value = float(text) needs text → if value < 0 or value > 200: needs value For each line, list the names it reads; find where each is bound Too early, and Python says NameError: name 'value' is not defined",
+      "text": "Rule 1: order A line can run only after the lines that bind the names it reads text = row[…].strip() needs row, a parameter → value = float(text) needs text → if value < 0 or value > 200: needs value For each line, list the names it reads; find where each is bound Too early, and Python says UnboundLocalError: cannot access local variable 'value'",
       "href": "../slides/day1.html#bind-before-use"
     },
     {
@@ -456,7 +456,7 @@
       "n": 50,
       "session": 4,
       "title": "Where does the last line of the function go?",
-      "text": "Checkpoint Where does the last line of the function go? Placed: count = 0, the for line, the if line, count += 1. Left: return count. A test gets 1 for 30 good rows. Before the loop Under count += 1, same depth Under the if line, same depth After the loop, at the depth of for",
+      "text": "Checkpoint Where does the last line of the function go? Placed: count = 0, the for line, the if line, count += 1. Left: return count. A test gets 1 for a bad row, then 30 good. Before the loop Under count += 1, same depth Under the if line, same depth After the loop, at the depth of for",
       "href": "../slides/day1.html#check-parsons-order"
     },
     {
@@ -537,7 +537,7 @@
       "n": 6,
       "session": 1,
       "title": "A dictionary answers \"what belongs to this key?\" in one step",
-      "text": "Dictionaries A dictionary answers \"what belongs to this key?\" in one step district_of = { \"M-0001\": \"D-05\", \"M-0002\": \"D-06\", } print(district_of[\"M-0002\"]) print(\"M-9001\" in district_of) Each key appears once and leads to one value A lookup does not search: it goes straight there in asks whether a key exists That is an index, like the back of a book. You do not read the book to find a word; you look it up.",
+      "text": "Dictionaries A dictionary answers \"what belongs to this key?\" in one step district_of = { \"M-0001\": \"D-05\", \"M-0002\": \"D-04\", } print(district_of[\"M-0002\"]) print(\"M-9001\" in district_of) Each key appears once and leads to one value A lookup does not search: it goes straight there in asks whether a key exists That is an index, like the back of a book. You do not read the book to find a word; you look it up.",
       "href": "../slides/day2.html#dict-is-an-index"
     },
     {
@@ -582,7 +582,7 @@
       "n": 11,
       "session": 1,
       "title": "The key itself says where its value is stored",
-      "text": "Why one step The key itself says where its value is stored Python turns the key into a number, its hash: an address Finding a key costs the same in 600 entries or 600,000 The price: a key must never change. Lists cannot be keys >>> {[\"M-0001\", \"2026-09-01\"]: 0.7} TypeError: unhashable type: 'list' >>> {(\"M-0001\", \"2026-09-01\"): 0.7} {('M-0001', '2026-09-01'): 0.7}",
+      "text": "Why one step The key itself says where its value is stored Python turns the key into a number, its hash: an address Finding a key costs the same in 600 entries or 600,000 The price: a key must never change. Lists cannot be keys >>> {[\"M-0001\", \"2026-09-01\"]: 0.7} TypeError: cannot use 'list' as a dict key (unhashable type: 'list') >>> {(\"M-0001\", \"2026-09-01\"): 0.7} {('M-0001', '2026-09-01'): 0.7}",
       "href": "../slides/day2.html#why-lookup-is-fast"
     },
     {
@@ -645,7 +645,7 @@
       "n": 18,
       "session": 2,
       "title": "The same operator, two different problems, two different owners",
-      "text": "What the two differences mean The same operator, two different problems, two different owners 12 meters sent nothing Registered, no row in September. Perhaps a dead meter or an empty house. A question for the field team. 5 ids are unknown M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in the data: no one to bill. A check that finds something says who acts on it. readcheck rejects the 20 rows as UNKNOWN_METER and lists the silent meters for the field team.",
+      "text": "What the two differences mean The same operator, two different problems, two different owners 12 meters sent nothing Registered, no row in September. Perhaps a dead meter or an empty house. A question for the field team. 5 ids are unknown M-9001 to M-9005, 20 rows. Perhaps a mistyped id. A problem in the data: no one to bill. A check that finds something says who acts on it. readcheck rejects the 20 rows as UNKNOWN_METER. The report of lab 2.2 lists the silent meters for the field team.",
       "href": "../slides/day2.html#two-findings-two-owners"
     },
     {
@@ -744,7 +744,7 @@
       "n": 29,
       "session": 3,
       "title": "The same total of 100,000 rows: how much memory does each way need?",
-      "text": "Memory The same total of 100,000 rows: how much memory does each way need? List of all rows 35,900 KiB Stream, one row at a time 160 KiB Both give 137,769.165 cubic metres Ten times the file: ten times the list's memory; the stream stays at 160 KiB A year of hourly readings does not fit in a list on a laptop. It fits in a stream",
+      "text": "Memory The same total of 100,000 rows: how much memory does each way need? List of all rows 35,900 KiB Stream, one row at a time 160 KiB Both give 137,769.165 cubic metres Ten times the file: ten times the list's memory; the stream stays at 160 KiB A year of hourly readings: about 1.8 GiB as a list, 160 KiB as a stream",
       "href": "../slides/day2.html#memory-list-vs-stream"
     },
     {
@@ -806,8 +806,8 @@
       "id": "dataclass-basics",
       "n": 36,
       "session": 4,
-      "title": "A data class is a record with named, typed fields, written in six lines",
-      "text": "Records with names A data class is a record with named, typed fields, written in six lines @dataclass(frozen=True) class Ticket: ticket_id: str opened: date district: str priority: str status: str text: str The @dataclass line writes the code that builds one, a printout and == Ticket(ticket_id=\"T-20001\", opened=…) builds one; t.priority reads a field A misspelt field: the checker reports it before the run",
+      "title": "A data class is a record with named, typed fields, one line per field",
+      "text": "Records with names A data class is a record with named, typed fields, one line per field @dataclass(frozen=True) class Ticket: ticket_id: str opened: date district: str priority: str status: str text: str The @dataclass line writes the code that builds one, a printout and == Ticket(ticket_id=\"T-20001\", opened=…) builds one; t.priority reads a field A misspelt field: the checker reports it before the run",
       "href": "../slides/day2.html#dataclass-basics"
     },
     {
@@ -1049,8 +1049,8 @@
       "id": "default-encoding-trap",
       "n": 18,
       "session": 2,
-      "title": "open(path) without an encoding uses whatever the machine prefers",
-      "text": "The trap open(path) without an encoding uses whatever the machine prefers with open(path) as file: # which encoding? return [json.loads(line) for line in file] Many Windows laptops: a one-byte Western table (cp1252) Most servers and cloud notebooks: UTF-8 The same script and file work in one place, fail in the other This is changing. Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Until then, name the encoding.",
+      "title": "Before Python 3.15, open(path) without an encoding uses whatever the machine prefers",
+      "text": "The trap Before Python 3.15, open(path) without an encoding uses whatever the machine prefers with open(path) as file: # which encoding? return [json.loads(line) for line in file] Many Windows laptops: a one-byte Western table (cp1252) Most servers and cloud notebooks: UTF-8 The same script and file work in one place, fail in the other This has changed. Python 3.15 makes UTF-8 the default (Python Enhancement Proposal 686). Older versions do not: name the encoding.",
       "href": "../slides/day3.html#default-encoding-trap"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 23,
       "session": 2,
       "title": "The export fails on a few lines. What do you do?",
-      "text": "Checkpoint The export fails on a few lines. What do you do? A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a UnicodeDecodeError. The queue is needed by morning. Add errors=\"ignore\" so the load finishes Read the whole file as Windows-1256, which never raises Refuse the file until the sender fixes it Load the lines that decode; report the rest by line and byte",
+      "text": "Checkpoint The export fails on a few lines. What do you do? A nightly file of 50,000 tickets is declared UTF-8. Tonight the load stops with a UnicodeDecodeError. The queue, even a partial one, is needed by morning. Add errors=\"ignore\" so the load finishes Read the whole file as Windows-1256, which never raises Refuse the file until the sender fixes it Load the lines that decode; report the rest by line and byte",
       "href": "../slides/day3.html#check-decode-choice"
     },
     {
@@ -1131,7 +1131,7 @@
       "n": 27,
       "session": 3,
       "title": "An exception travels up the call stack until some caller catches it",
-      "text": "Exceptions An exception travels up the call stack until some caller catches it parse_value(\"N/A\") raises ValueError ↓ parse_row(row) no try and except: passes it on ↓ load_readings(path) its try and except, the handler: handles it, goes on raise stops the function at once Each caller handles it or is stopped too If nobody handles it, the program prints the traceback The place that detects need not be the place that decides",
+      "text": "Exceptions An exception travels up the call stack until some caller catches it to_number(\"N/A\") raises ValueError ↓ read_row(row) no try and except: passes it on ↓ read_file(path) its try and except, the handler: handles it, goes on raise stops the function at once Each caller handles it or is stopped too If nobody handles it, the program prints the traceback The place that detects need not be the place that decides",
       "href": "../slides/day3.html#exceptions-travel"
     },
     {
@@ -1698,7 +1698,7 @@
       "n": 44,
       "session": 4,
       "title": "What do you do next?",
-      "text": "Checkpoint What do you do next? You are learning. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open. Paste the package and ask for the corrected file Paste the package, ask which line is wrong, fix it yourself Shrink it, write a first guess, then ask for one hint Close the assistant and never use it for debugging",
+      "text": "Checkpoint What do you do next? You are learning to debug. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open. Paste the package and ask for the corrected file Paste the package, ask which line is wrong, fix it yourself Shrink it, write a first guess, then ask for one hint Close the assistant and never use it for debugging",
       "href": "../slides/day4.html#check-hint-or-answer"
     },
     {

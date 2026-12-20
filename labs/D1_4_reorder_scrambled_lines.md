@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 lab: "1.4"
 language: "en"
 view: "trainee"
@@ -56,7 +56,7 @@ Two pairs of lines look alike. Decide between them by asking what each would do 
 uv run pytest test_validate.py
 ```
 
-Read the first failing test, not the last. An `IndentationError` or a `NameError` points at a line: the first means a line sits at the wrong depth, the second that a line runs before the one that binds its name.
+Read the first failing test, not the last. An `IndentationError` or an `UnboundLocalError` (a kind of `NameError`) points at a line: the first means a line sits at the wrong depth, the second that a line runs before the one that binds its name.
 
 ### Say why each distractor is wrong; check 4 min
 

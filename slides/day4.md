@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -588,7 +588,7 @@ Source: Anthropic, "How AI assistance impacts the formation of coding skills" (2
 
 *Checkpoint*
 
-**Question:** You are learning. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.
+**Question:** You are learning to debug. A report shows the same count for every district. You reproduced it; the cause is unknown. An assistant is open.
 
 - A. Paste the package and ask for the corrected file
 - B. Paste the package, ask which line is wrong, fix it yourself

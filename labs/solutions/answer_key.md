@@ -44,7 +44,7 @@ same on every machine. Each lab page has its own trainer's notes with the common
 
 | | Where | The defect | The symptom | The fix |
 |---|---|---|---|---|
-| A | `load_readings`, `readcheck/readings.py` | a mutable default argument, `seen = set()` | a second load in one process accepts 0 rows and rejects 17,690 as DUPLICATE | default `None`, a new set inside the function |
+| A | `load_readings`, `readcheck/readings.py` | a mutable default argument, `seen = set()` | a second load in one process accepts 0 rows and rejects 17,690, 17,591 of them as DUPLICATE | default `None`, a new set inside the function |
 | B | `median`, `readcheck/anomalies.py` | the values are not sorted | the report shows 0.653 as the median of M-0012; it is 0.696 | `sorted(values)` |
 | C | `anomalies_by_district`, `readcheck/report.py` | `dict.fromkeys(districts, [])`: one list for all keys | every district shows 18 anomalies | a comprehension that makes a list per district |
 

@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.4.0"
+version: "2027.5.0"
 lab: "4.3"
 language: "en"
 view: "trainee"
@@ -79,5 +79,5 @@ Rewrite your examples as one table with `pytest.mark.parametrize`: one row per c
 ## Check yourself
 
 1. All your tests pass. What have you proved, and what have you not?
-2. Which of the four wrong versions would a test with the history 1.0, 1.0, 1.0 alone never catch, and why?
+2. Which two of the four wrong versions would a test with the history 1.0, 1.0, 1.0 alone never catch, and why?
 3. Why is a history of 30 real readings from the month file a poor test input?

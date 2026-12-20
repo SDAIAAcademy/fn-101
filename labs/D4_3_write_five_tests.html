@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab 4.3 · Pin the anomaly rule down with tests · Python for Data and AI Work</title>
-<meta name="generator" content="SDAIA Academy engine 1.1.1">
+<meta name="generator" content="SDAIA Academy engine 1.1.2">
 <link rel="icon" href="../_engine/icon.svg">
 <link rel="alternate" type="text/markdown" href="D4_3_write_five_tests.md">
 <link rel="describedby" href="../llms.txt">
@@ -76,20 +76,20 @@ uv run pytest test_anomalies.py</code></pre>
   <h2>Check yourself</h2>
   <ol class="checks">
     <li>All your tests pass. What have you proved, and what have you not?</li>
-    <li>Which of the four wrong versions would a test with the history 1.0, 1.0, 1.0 alone never catch, and why?</li>
+    <li>Which two of the four wrong versions would a test with the history 1.0, 1.0, 1.0 alone never catch, and why?</li>
     <li>Why is a history of 30 real readings from the month file a poor test input?</li>
   </ol>
 
   <details class="instructor">
     <summary>For the trainer</summary>
     <p>The four planted versions, in <code>VARIANTS</code> of <code>labs/kit/labtool.py</code>: the boundary counts as an anomaly (<code>&gt;=</code> for <code>&gt;</code>); no history counts as an anomaly; the mean is used in place of the median; the factor argument is ignored. The check wants at least six tests in the file (the supplied one and five), all passing on the real rule, and at least one failing for each version. The reference file has seven tests and catches all four.</p>
-    <p>Common errors: a boundary test with a history whose median is not a round number, so that floating point decides the answer (keep the median at 1.0 or 2.0); a "median" test with a symmetric history, where the mean and the median agree and the third version survives; testing only <code>True</code> results, so the second version survives; asserting <code>== True</code> on a truthy value. Do not show the four versions before the check runs: the lab is the step from "my tests pass" to "my tests would notice". Answers: that the rule gives the expected answer on these examples, not that it is right everywhere; the mean in place of the median, since both are 1.0 there; nobody can see by eye what the answer should be, so the test proves nothing a reader can check. Reference: <code>labs/solutions/4.3/test_anomalies.py</code>.</p>
+    <p>Common errors: a boundary test with a history whose median is not a round number, so that floating point decides the answer (keep the median at 1.0 or 2.0); a "median" test with a symmetric history, where the mean and the median agree and the third version survives; testing only <code>True</code> results, so the second version survives; asserting <code>== True</code> on a truthy value. Do not show the four versions before the check runs: the lab is the step from "my tests pass" to "my tests would notice". Answers: that the rule gives the expected answer on these examples, not that it is right everywhere; the mean in place of the median, since both are 1.0 there, and no history counting as an anomaly, since this history is not empty; nobody can see by eye what the answer should be, so the test proves nothing a reader can check. Reference: <code>labs/solutions/4.3/test_anomalies.py</code>.</p>
   </details>
 </article>
 <nav class="pager"><a href="D4_2_move_supplied_notebook.html" rel="prev">← Previous lab</a><a href="D4_4_get_hints_from.html" rel="next">Next lab →</a></nav>
 </main>
-<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Python for Data and AI Work<br><span class="muted">Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit 35bd7c1</span></div></footer>
-<script type="application/json" id="academy-data">{"v":1,"engine":"1.1.1","build":{"at":"2026-12-20T02:26:25Z","version":"2027.4.0","commit":"35bd7c1"},"course":{"id":"fn-101","code":"FN-101","title":"Python for Data and AI Work","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-101/","repo":"SDAIAAcademy/fn-101","home":"../index.html"},"lab":{"id":"4.3","title":"Pin the anomaly rule down with tests","summary":"Write five tests for the anomaly rule, including empty and boundary inputs.","minutes":25,"day":4,"unit":"Day 4","session":3,"deck":"../slides/day4.html#lab-4-3","prev":"D4_2_move_supplied_notebook.html","next":"D4_4_get_hints_from.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · Python for Data and AI Work<br><span class="muted">Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit 24476dc</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.1.2","build":{"at":"2026-12-20T12:28:26Z","version":"2027.5.0","commit":"24476dc"},"course":{"id":"fn-101","code":"FN-101","title":"Python for Data and AI Work","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-101/","repo":"SDAIAAcademy/fn-101","home":"../index.html"},"lab":{"id":"4.3","title":"Pin the anomaly rule down with tests","summary":"Write five tests for the anomaly rule, including empty and boundary inputs.","minutes":25,"day":4,"unit":"Day 4","session":3,"deck":"../slides/day4.html#lab-4-3","prev":"D4_2_move_supplied_notebook.html","next":"D4_4_get_hints_from.html","alt":{}},"ai":{"context":{"course":"../context/course.md","courseJs":"../context/course.js","day":null,"llms":"../llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
 <script src="../_engine/academy.js"></script>
 </body>
 </html>
