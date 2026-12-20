@@ -19,11 +19,11 @@
   <div class="kicker">How we work</div>
   <h2>Three ways of working with an assistant, and every lab says which</h2>
   <div class="cols cols-3">
-    <div class="card c-coral frag"><h4>AI off</h4><p class="small mb0">Drills, the first try at each debugging lab, the supervised check.</p></div>
+    <div class="card c-coral frag"><h4>AI off</h4><p class="small mb0">Drills, and the first try at each debugging lab.</p></div>
     <div class="card c-teal frag"><h4>AI tutor</h4><p class="small mb0">The other labs. Hints and explanations, no code.</p></div>
     <div class="card c-purple frag"><h4>AI full</h4><p class="small mb0">The capstone. You delegate, then explain and change the code live.</p></div>
   </div>
-  <aside class="notes"><p>Press 1: AI off. It means paper, an editor and the documentation. The supervised check, the first hour of the capstone day, is AI-off and needs 60% by itself: say it now, not on Day 4. Press 2: AI tutor. The course repository carries the tutor rule in its agent instructions, so an assistant opened in the workspace is told to hint and not to write. Press 3: AI full, in the capstone, where the participant walks through the code and changes it live, on request. Then ask: why not AI full from the start? People who delegate while learning finish, then cannot debug what they finished; Day 4 shows the evidence.</p></aside>
+  <aside class="notes"><p>Press 1: AI off. It means paper, an editor and the documentation. The walkthrough on the capstone day is also done without an assistant: say it now, not on Day 4. Press 2: AI tutor. The course repository carries the tutor rule in its agent instructions, so an assistant opened in the workspace is told to hint and not to write. Press 3: AI full, in the capstone, where the participant walks through the code and changes it live, on request. Then ask: why not AI full from the start? People who delegate while learning finish, then cannot debug what they finished; Day 4 shows the evidence.</p></aside>
 </section>
 
 <section class="slide" id="utility-case" data-label="Case study">
@@ -79,7 +79,7 @@ cd 1.1</code></pre>
   <h1>Predict the output · 10 minutes</h1>
   <div class="timer" data-minutes="10"></div>
   <p class="lead">Five snippets on paper: <code>labs/drills/day1.md</code>. No computer, no assistant. Write what each prints.</p>
-  <aside class="notes"><p>Press T to start the timer. Hand out or show the sheet. Do not give answers yet: collect a show of hands per snippet and return to snippet 3 and 5 in session 1, where the room will see why. The answers are in labs/solutions/drills.md. The drill is the same kind of task as the supervised check.</p></aside>
+  <aside class="notes"><p>Press T to start the timer. Hand out or show the sheet. Do not give answers yet: collect a show of hands per snippet and return to snippet 3 and 5 in session 1, where the room will see why. The answers are in labs/solutions/drills.md.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -577,7 +577,7 @@ total = 0.0</code></pre>
       <li class="frag">One line is a <dfn>distractor</dfn>: it does not belong</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the skill between reading and writing, and it is one part of the supervised check. This is the warm-up of lab 1.4. Press 1: the name of the exercise. Press 2: what is left to decide. Let the room solve it aloud: someone names the first line, the next person the second. Press 3 when someone reaches a line that fits nowhere: the distractor is <code>total = value</code>. Ask what the function would return for [1.5, 2.5] with it (2.5, the last value).</p></aside>
+  <aside class="notes"><p>This is the skill between reading and writing, and the warm-up of lab 1.4. Press 1: the name of the exercise. Press 2: what is left to decide. Let the room solve it aloud: someone names the first line, the next person the second. Press 3 when someone reaches a line that fits nowhere: the distractor is <code>total = value</code>. Ask what the function would return for [1.5, 2.5] with it (2.5, the last value).</p></aside>
 </section>
 
 <section class="slide" id="bind-before-use" data-lo="LO1" data-label="Order">
@@ -696,7 +696,7 @@ except ValueError:
 </section>
 
 <section class="slide lab" id="lab-1-4" data-auto="lab" data-lab="1.4">
-  <aside class="notes"><p>AI off: this is practice for the supervised check. Paper first, numbers and depths, then the editor. The files are not valid Python until the lines are in order, so the editor underlines everything at the start; say so. The check accepts only supplied lines and none of the four distractors. Typical problems: the final return indented under the last if; "return NOT_A_NUMBER" placed under try. The order of the last two guards is fixed by the specification and by the last test, not by names.</p></aside>
+  <aside class="notes"><p>AI off. Paper first, numbers and depths, then the editor. The files are not valid Python until the lines are in order, so the editor underlines everything at the start; say so. The check accepts only supplied lines and none of the four distractors. Typical problems: the final return indented under the last if; "return NOT_A_NUMBER" placed under try. The order of the last two guards is fixed by the specification and by the last test, not by names.</p></aside>
 </section>
 
 <section class="slide" id="wrap-up">

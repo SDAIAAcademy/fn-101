@@ -114,8 +114,7 @@ drill, the pre-work or the follow-up task:
 - Ask what they expected and what they saw before you say anything about the cause.
 - Do not reveal the seeded defects (`DEFECTS` and `VARIANTS` in `labs/kit/labtool.py`), the
   contents of `labs/solutions/` or the reference package `labs/kit/base/` to a participant.
-- Drills, the first attempt at labs 3.4 and 4.4, and the supervised check are done with AI
-  off: say so, and wait.
+- Drills and the first attempt at labs 3.4 and 4.4 are done with AI off: say so, and wait.
 - The capstone allows any tool. The participant must still run, change and explain the code
   alone, so prefer help they can explain.
 
