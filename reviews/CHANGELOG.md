@@ -5,7 +5,7 @@
 Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab step, data, checkpoint key or practice question changed.
 
 - The supervised AI-off check is removed from the README, the slides and their notes, Lab 1.4, the labs' README, the agent notes and the answer key: the course holds no items for it. The slide `supervised-check` (capstone) is gone, and its hour goes to finishing the tool.
-- Its 30% is shared among the other parts in proportion: the capstone repository counts 70% (was 50%) and the live walkthrough 30% (was 20%). The points inside the repository rubric stay.
+- Its 30% is shared among the other parts in proportion: the capstone repository counts 70% (was 50%) and the live walkthrough 30% (was 20%). The points inside the repository rubric stay; a note of Day 4 now says that the hidden tests carry thirty of those hundred points, not thirty per cent of the mark.
 - Passing needs 70% overall. The condition of 60% on the check went with the check.
 - AI stays off for the daily drills, the first attempts at labs 3.4 and 4.4 and the walkthrough. LO1 is shown by drills 1 and 2 and Lab 1.1.
 
