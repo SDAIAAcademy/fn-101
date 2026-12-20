@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.3.0"
+version: "2027.4.0"
 lab: "3.2"
 language: "en"
 view: "trainee"

@@ -1,6 +1,6 @@
 # Python for Data and AI Work
 
-> Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns. SDAIA Academy course FN-101, version 2027.3.0, in English.
+> Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns. SDAIA Academy course FN-101, version 2027.4.0, in English.
 
 Each slide is a heading such as "#### [day1#slide-id] Title": cite slides by that id, and each citation is a link (slides/day1.html#slide-id). These files are what a trainee sees: no speaker notes and no answer keys.
 

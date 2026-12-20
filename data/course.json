@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T22:24:29Z",
-    "version": "2027.3.0",
-    "commit": "6247fd4"
+    "at": "2026-12-20T02:26:25Z",
+    "version": "2027.4.0",
+    "commit": "35bd7c1"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-101",
     "code": "FN-101",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Python for Data and AI Work",
     "tagline": "Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns",
     "description": "Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.",

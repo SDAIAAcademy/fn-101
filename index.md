@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.3.0"
+version: "2027.4.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-101/index.html"
@@ -216,4 +216,4 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 SDAIA Academy · Data & AI Foundations Track · Python for Data and AI Work
 
-Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit 6247fd4
+Course version 2027.4.0 · engine 1.1.1 · built 2026-12-20 · commit 35bd7c1
