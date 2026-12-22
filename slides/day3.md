@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.6.1"
+version: "2027.7.0"
 deck: "day3"
 day: 3
 language: "en"
