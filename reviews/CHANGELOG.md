@@ -2,7 +2,7 @@
 
 ## 2027.7.0 (2026-12-22)
 
-Source: the Director's answers of 22 Dec 2026. No outcome, lab, data, checkpoint key or practice question changed.
+No outcome, lab, data, checkpoint key or practice question changed.
 
 - Passing needs 70% overall, with at least 60% on the capstone repository (it was 70% overall alone). The README and the notes of the capstone agenda say so. The 60% is counted on the repository's own marks, not on the walkthrough.
 
