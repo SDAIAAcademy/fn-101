@@ -47,7 +47,7 @@ Participants write Python the way data and AI work needs it: small typed functio
 - **Each day** opens with a ten-minute drill done on paper with AI off (`labs/drills/`), then four sessions of about 25 minutes of concepts and a 25-minute lab.
 - **Every lab** starts from its own supplied folder in the lab workspace and has a check that runs the participant's code; `labs/README.md` says how to build the workspace.
 - **AI policy.** AI off for the daily drills and the first attempt at each debugging lab. AI tutor in the other labs: the repository's agent instructions tell an assistant to give hints, not code. AI full in the capstone, which the participant walks through and changes live.
-- **Assessment.** The capstone repository for 70% and the live walkthrough for 30%. Passing needs 70% overall.
+- **Assessment.** The capstone repository for 70% and the live walkthrough for 30%. Passing needs 70% overall, with at least 60% on the capstone repository.
 - **Follow-up** (`labs/followup/`): one new validation rule with tests, reviewed by a peer.
 - **Left to other courses:** Arabic text normalisation and SQL (FN-104), version control (FN-102).
 
