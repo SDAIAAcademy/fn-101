@@ -1,7 +1,8 @@
 # Entry quiz
 
-Ten questions, fifteen minutes, without running anything and without an assistant. Eight right
-answers mean you are ready for Day 1. With fewer, do the sheet of the questions you missed again,
+Thirteen questions, twenty minutes, without running anything and without an assistant. Eleven right
+answers, with questions 11, 12 and 13 among them, mean you are ready for Day 1. Otherwise, do the
+sheet of the questions you missed again (sheet 4 for question 11, sheet 5 for 12, sheet 6 for 13),
 and tell your trainer before the course starts: nobody is turned away for the result.
 
 **1.** What does `print(7 // 2, 7 % 2)` print?
@@ -73,3 +74,24 @@ and tell your trainer before the course starts: nobody is turned away for the re
 - B. 2
 - C. 2 4 6
 - D. 0
+
+**11.** `row = {"meter_id": "M-0042", "m3": 0.742}`. What is `row["m3"]`?
+
+- A. "m3"
+- B. "M-0042"
+- C. an error
+- D. 0.742
+
+**12.** The body of `def double(x):` is one line, `return x * 2`. What does `print(double(4) + 1)` print?
+
+- A. 8
+- B. 9
+- C. 10
+- D. nothing: the function has no print
+
+**13.** After `items = [1, 2]` and `items.append(5)`, what is `items`?
+
+- A. [1, 2, 5]
+- B. [5]
+- C. [1, 2]
+- D. [1, 7]

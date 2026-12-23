@@ -1,5 +1,13 @@
 # Changes
 
+## 2027.8.0 (2026-12-23)
+
+No outcome, slide text, day lab, data, checkpoint key or practice question changed.
+
+- The pre-work gains three sheets for what Day 1 uses from its first drill: dictionaries, functions (`def`, arguments, `return`) and method calls (`text.strip()`, `items.append(x)`). Each has a short explanation, an example and three exercises, with answers in `labs/solutions/prework.md`.
+- The entry quiz has thirteen questions in twenty minutes (it had ten in fifteen), one new question for each new sheet. Eleven right answers, with the three new ones among them, let a participant skip the sheets.
+- The pre-work takes about four hours (it was about three). The prerequisites, the README and the notes of the Day 1 refresher name the new topics.
+
 ## 2027.7.0 (2026-12-22)
 
 No outcome, lab, data, checkpoint key or practice question changed.

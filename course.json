@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-101",
   "code": "FN-101",
-  "version": "2027.7.0",
+  "version": "2027.8.0",
   "lang": "en",
   "title": {
     "en": "Python for Data and AI Work",
@@ -19,7 +19,7 @@
   "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
     "Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path",
-    "Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops"
+    "Has written and run a short program in any language, or completed the guided pre-work on values, conditions, loops, dictionaries, functions and method calls"
   ],
   "site": {
     "url": "https://sdaiaacademy.github.io/fn-101/",
