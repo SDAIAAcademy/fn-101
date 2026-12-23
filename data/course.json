@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:29:58Z",
-    "version": "2027.7.0",
-    "commit": "77ceaeb"
+    "at": "2026-12-23T06:58:31Z",
+    "version": "2027.8.0",
+    "commit": "44a8ae0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-101",
     "code": "FN-101",
-    "version": "2027.7.0",
+    "version": "2027.8.0",
     "title": "Python for Data and AI Work",
     "tagline": "Read, trace and debug Python by hand, then write small typed functions that grow into a command-line tool that reruns",
     "description": "Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.",
@@ -29,7 +29,7 @@
     "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
     "prerequisites": [
       "Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path",
-      "Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops"
+      "Has written and run a short program in any language, or completed the guided pre-work on values, conditions, loops, dictionaries, functions and method calls"
     ],
     "url": "https://sdaiaacademy.github.io/fn-101/",
     "repo": "SDAIAAcademy/fn-101",

@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.7.0"
+version: "2027.8.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -15,7 +15,7 @@ Read, trace and debug Python by hand, then write small typed functions that grow
 Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.
 
 - **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
-- **Prerequisites:** Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path; Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops
+- **Prerequisites:** Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path; Has written and run a short program in any language, or completed the guided pre-work on values, conditions, loops, dictionaries, functions and method calls
 - **Case study:** A regional water utility: A fictional utility with 600 meters in six districts. Its metering team checks a month of daily readings (a CSV file with missing, repeated, out-of-range and unknown-meter rows) and its customer care team works a queue of service tickets in Arabic and English (JSON Lines). Every lab works on these files and the labs grow into readcheck, a command-line tool that validates the readings, flags anomalies and writes a report; all data is synthetic and the same on every machine.
 
 ## Outcomes

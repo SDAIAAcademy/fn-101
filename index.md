@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.7.0"
+version: "2027.8.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-101/index.html"
@@ -166,7 +166,7 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 ## Prerequisites
 
 - Productivity (https://sdaiaacademy.github.io/productivity/), the course that starts every learning path
-- Has written and run a short program in any language, or completed the guided pre-work on values, conditions and loops
+- Has written and run a short program in any language, or completed the guided pre-work on values, conditions, loops, dictionaries, functions and method calls
 
 ## Sources
 
@@ -216,4 +216,4 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 SDAIA Academy · Data & AI Foundations Track · Python for Data and AI Work
 
-Course version 2027.7.0 · engine 1.1.2 · built 2026-12-22 · commit 77ceaeb
+Course version 2027.8.0 · engine 1.1.2 · built 2026-12-23 · commit 44a8ae0

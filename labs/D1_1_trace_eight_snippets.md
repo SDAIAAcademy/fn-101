@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.7.0"
+version: "2027.8.0"
 lab: "1.1"
 language: "en"
 view: "trainee"
@@ -51,6 +51,8 @@ s7: first printed line / second printed line
 ```
 
 The first line above is the answer to `s1`, as a model of the form. Snippet 7 prints two lines: write both on one line with ` / ` between them.
+
+Two forms may be new to you. In snippet 7, `[[0] * 2 for _ in range(3)]` builds a list in one line: it works out `[0] * 2`, which is `[0, 0]`, on each of three turns. In snippet 8, `tags=[]` gives the parameter a default: the value used when the call gives none.
 
 ### Step through each wrong one in a visualiser 7 min
 

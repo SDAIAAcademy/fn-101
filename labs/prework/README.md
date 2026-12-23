@@ -1,10 +1,11 @@
-# Pre-work: values, conditions and loops
+# Pre-work: from values to functions
 
-For anyone who has not yet written and run a short program. About three hours, at your own
+For anyone who has not yet written and run a short program. About three and a half hours, at your own
 pace, in the week before the course. If you have programmed in any language, do the entry
-quiz first: eight of ten right and you may skip the sheets.
+quiz first: with eleven of thirteen right, questions 11, 12 and 13 among them, you may skip the
+sheets.
 
-## Set up once
+## Set up once (about half an hour)
 
 1. Install uv, the tool the course uses to run Python: follow https://docs.astral.sh/uv/
    for your system. Nothing else needs installing; uv fetches Python itself.
@@ -14,13 +15,21 @@ quiz first: eight of ten right and you may skip the sheets.
 If step 3 fails on your work laptop, write down the message and send it to your trainer
 before the course: it is the same setup the labs use.
 
-## The three sheets
+## The six sheets
 
 | Sheet | What it practises |
 |---|---|
 | [`1_values.md`](1_values.md) | numbers and text, names, arithmetic, turning text into a number |
 | [`2_conditions.md`](2_conditions.md) | `if`, `elif`, `else`, comparisons, `and`, `or`, `not` |
 | [`3_loops.md`](3_loops.md) | `for` over a list, `range`, a running total, `while`, positions in a list |
+| [`4_dictionaries.md`](4_dictionaries.md) | values found by a key, `in`, a list of dictionaries |
+| [`5_functions.md`](5_functions.md) | `def`, parameters, calls and arguments, `return` |
+| [`6_methods.md`](6_methods.md) | calls with a dot on text and lists: `text.strip()`, `items.append(x)` |
+
+Do the sheets in order. Allow about twenty minutes for each of sheets 1 to 3 and half an hour for
+each of sheets 4 to 6, which start with a short explanation and an example: read them, run the
+example, then do the exercises. The last exercise
+of each of these sheets asks you to write a few lines yourself.
 
 For each snippet: **predict first**, on paper, what it prints. Then put it in `try.py`, run it
 and compare. When your prediction was wrong, do not move on: find the line you misread. This
@@ -31,7 +40,7 @@ wrong, and repair it.
 
 ## The entry quiz
 
-[`entry_quiz.md`](entry_quiz.md): ten questions, fifteen minutes, nothing run and no
+[`entry_quiz.md`](entry_quiz.md): thirteen questions, twenty minutes, nothing run and no
 assistant. Bring your answers to the first morning. The result decides nothing about your
 place in the course; it tells you and your trainer where to look in the first hour.
 
