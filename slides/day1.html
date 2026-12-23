@@ -79,7 +79,7 @@ cd 1.1</code></pre>
   <h1>Predict the output · 10 minutes</h1>
   <div class="timer" data-minutes="10"></div>
   <p class="lead">Five snippets on paper: <code>labs/drills/day1.md</code>. No computer, no assistant. Write what each prints.</p>
-  <aside class="notes"><p>Press T to start the timer. Hand out or show the sheet. Do not give answers yet: collect a show of hands per snippet and return to snippet 3 and 5 in session 1, where the room will see why. The answers are in labs/solutions/drills.md.</p></aside>
+  <aside class="notes"><p>Press T to start the timer. Hand out or show the sheet. Say first: <code>+</code> between two lists joins them, as it joins text, and <code>y[0] = 99</code> puts 99 in the first place of the list. Do not give answers yet: collect a show of hands per snippet and return to snippet 3 and 5 in session 1, where the room will see why. The answers are in labs/solutions/drills.md.</p></aside>
 </section>
 
 <section class="slide" id="agenda" data-auto="agenda"></section>
@@ -149,7 +149,7 @@ print(a, len(b))</code></pre>
 y = x
 y = y + 5
 print(x, y)          # 10 15</code></pre>
-  <aside class="notes"><p>Press 1: the immutable kinds. Examples of a change that makes a new object: y = y + 5, name.upper(). The tuple, a fixed group of values, is named properly in session 3. Press 2: the mutable kinds, which the rest of the session is about. Press 3: snippet 2, the same shape as snippet 1 and the opposite result. The difference is not the type of the name, names have no type; it is that line 3 rebinds. With an immutable value rebinding is the only thing a line can do.</p></aside>
+  <aside class="notes"><p>Press 1: the immutable kinds. Say that <code>None</code> is Python's value for "nothing here". Examples of a change that makes a new object: y = y + 5, name.upper(). The tuple, a fixed group of values, is named properly in session 3. Press 2: the mutable kinds, which the rest of the session is about. Press 3: snippet 2 (Python skips what follows a <code>#</code>: it is a comment for the reader), the same shape as snippet 1 and the opposite result. The difference is not the type of the name, names have no type; it is that line 3 rebinds. With an immutable value rebinding is the only thing a line can do.</p></aside>
 </section>
 
 <section class="slide" id="copies-are-shallow" data-lo="LO1" data-label="Copies">
@@ -384,7 +384,7 @@ if __name__ == "__main__":
       <li class="frag" data-frag="imp">Tests import it, so they print no bill</li>
     </ul>
   </div>
-  <aside class="notes"><p>Press 1: what happens when the file is run. Press 2: what happens when it is imported, which is how the tests use it. The lab's check imports the file and expects no output. This two-line idiom is the seed of Day 4, session 2, where the script becomes a command with arguments.</p></aside>
+  <aside class="notes"><p>Say first: <code>import</code> runs another file once and lets this one use its functions. Press 1: what happens when the file is run. Press 2: what happens when it is imported, which is how the tests use it. The lab's check imports the file and expects no output. This two-line idiom is the seed of Day 4, session 2, where the script becomes a command with arguments.</p></aside>
 </section>
 
 <section class="slide" id="default-argument-trap" data-lo="LO1" data-label="Defaults">
@@ -422,7 +422,7 @@ print(first, second, first is second)</code></pre>
     </div>
     <div class="callout tip why"><b>Why.</b> Rows in through the parameter, a number out through <code>return</code>: <code>assert count_missing([{"consumption_m3": ""}]) == 1</code>.</div>
   </div>
-  <aside class="notes"><p>Answer: the third. Each wrong option breaks one half of the contract: a hidden input, no output, a hidden output. Ask which of the three the forty-line script has (all of them).</p></aside>
+  <aside class="notes"><p>Say first: <code>assert</code> stops with an error when what follows it is not true. Answer: the third. Each wrong option breaks one half of the contract: a hidden input, no output, a hidden output. Ask which of the three the forty-line script has (all of them).</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-2" data-auto="lab" data-lab="1.2">

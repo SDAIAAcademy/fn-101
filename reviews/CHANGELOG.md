@@ -2,11 +2,12 @@
 
 ## 2027.8.0 (2026-12-23)
 
-No outcome, slide text, day lab, data, checkpoint key or practice question changed.
+No outcome, slide text, lab task, data, checkpoint key or practice question changed.
 
 - The pre-work gains three sheets for what Day 1 uses from its first drill: dictionaries, functions (`def`, arguments, `return`) and method calls (`text.strip()`, `items.append(x)`). Each has a short explanation, an example and three exercises, with answers in `labs/solutions/prework.md`.
 - The entry quiz has thirteen questions in twenty minutes (it had ten in fifteen), one new question for each new sheet. Eleven right answers, with the three new ones among them, let a participant skip the sheets.
-- The pre-work takes about four hours (it was about three). The prerequisites, the README and the notes of the Day 1 refresher name the new topics.
+- The pre-work takes about three and a half hours: half an hour to set up, twenty minutes for each of sheets 1 to 3, half an hour for each of sheets 4 to 6, and the quiz. With the follow-up task it stays within the six self-study hours. The prerequisites, the README and the notes of the Day 1 refresher name the new topics.
+- Python words that Day 1 uses before it teaches them now have a line where they first appear: the list built in one line and the default value (Lab 1.1); `import`, `open`, `continue`, `try`, `assert`, f-strings and `\n` (Lab 1.2); joining lists, `None`, comments, `import` and `assert` (trainer notes).
 
 ## 2027.7.0 (2026-12-22)
 

@@ -16,7 +16,7 @@ Every output below was produced by running the snippet. Check your sheet only af
 
 **6.** `6`. A name can be bound again; += is short for the line above it.
 
-**7.** `error: TypeError: can only concatenate str (not "int") to str`. Text and a number cannot be joined with +. Write str(price), or an f-string.
+**7.** `error: TypeError: can only concatenate str (not "int") to str`. Text and a number cannot be joined with +. Write "total: " + str(price): str turns the number into text.
 
 ## Pre-work 2: Conditions
 

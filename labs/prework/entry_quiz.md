@@ -1,8 +1,8 @@
 # Entry quiz
 
 Thirteen questions, twenty minutes, without running anything and without an assistant. Eleven right
-answers, with questions 11, 12 and 13 among them, mean you are ready for Day 1. Otherwise, do the
-sheet of the questions you missed again (sheet 4 for question 11, sheet 5 for 12, sheet 6 for 13),
+answers, with questions 11, 12 and 13 among them, mean you are ready for Day 1. Otherwise, work
+through the sheets of the questions you missed (sheet 4 for question 11, 5 for 12, 6 for 13),
 and tell your trainer before the course starts: nobody is turned away for the result.
 
 **1.** What does `print(7 // 2, 7 % 2)` print?

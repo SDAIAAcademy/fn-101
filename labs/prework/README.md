@@ -1,11 +1,11 @@
 # Pre-work: from values to functions
 
-For anyone who has not yet written and run a short program. About four hours, at your own
+For anyone who has not yet written and run a short program. About three and a half hours, at your own
 pace, in the week before the course. If you have programmed in any language, do the entry
 quiz first: with eleven of thirteen right, questions 11, 12 and 13 among them, you may skip the
 sheets.
 
-## Set up once
+## Set up once (about half an hour)
 
 1. Install uv, the tool the course uses to run Python: follow https://docs.astral.sh/uv/
    for your system. Nothing else needs installing; uv fetches Python itself.
@@ -26,8 +26,9 @@ before the course: it is the same setup the labs use.
 | [`5_functions.md`](5_functions.md) | `def`, parameters, calls and arguments, `return` |
 | [`6_methods.md`](6_methods.md) | calls with a dot on text and lists: `text.strip()`, `items.append(x)` |
 
-Allow about half an hour for each sheet and do them in order. Sheets 4 to 6 start with a short
-explanation and an example: read them, run the example, then do the exercises. The last exercise
+Do the sheets in order. Allow about twenty minutes for each of sheets 1 to 3 and half an hour for
+each of sheets 4 to 6, which start with a short explanation and an example: read them, run the
+example, then do the exercises. The last exercise
 of each of these sheets asks you to write a few lines yourself.
 
 For each snippet: **predict first**, on paper, what it prints. Then put it in `try.py`, run it

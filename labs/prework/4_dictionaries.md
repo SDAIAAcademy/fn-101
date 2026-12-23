@@ -3,7 +3,8 @@
 A list finds a value by its position. A **dictionary** finds a value by a name that you choose, its
 **key**. You write it in braces, as pairs of a key and a value with a colon between them. Square
 brackets with a key read the value. With `=` after them, they change the value, or add the key if
-it is new. `in` asks whether a key is there; on a list, it asks whether a value is there.
+it is new. In a list, `values[0] = 5` changes the first value in the same way. `in` asks whether a
+key is there; on a list, it asks whether a value is there.
 
 ## Example
 

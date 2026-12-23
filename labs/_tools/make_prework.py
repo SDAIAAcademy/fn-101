@@ -25,7 +25,7 @@ VALUES = [
     ("reading = \"0.742\"\nprint(reading * 2)", "The quotes make it text. Text times 2 is the text twice."),
     ("reading = float(\"0.742\")\nprint(reading * 2)", "float turns the text into a number first."),
     ("total = 3\ntotal = total + 2\ntotal += 1\nprint(total)", "A name can be bound again; += is short for the line above it."),
-    ("price = 4\nprint(\"total: \" + price)", "Text and a number cannot be joined with +. Write str(price), or an f-string."),
+    ("price = 4\nprint(\"total: \" + price)", "Text and a number cannot be joined with +. Write \"total: \" + str(price): str turns the number into text."),
 ]
 CONDITIONS = [
     ("m3 = 0.9\nif m3 > 1:\n    print(\"high\")\nelse:\n    print(\"normal\")", "0.9 is not above 1, so the else branch runs."),
@@ -49,7 +49,8 @@ LOOPS = [
 DICTIONARIES_INTRO = """A list finds a value by its position. A **dictionary** finds a value by a name that you choose, its
 **key**. You write it in braces, as pairs of a key and a value with a colon between them. Square
 brackets with a key read the value. With `=` after them, they change the value, or add the key if
-it is new. `in` asks whether a key is there; on a list, it asks whether a value is there."""
+it is new. In a list, `values[0] = 5` changes the first value in the same way. `in` asks whether a
+key is there; on a list, it asks whether a value is there."""
 DICTIONARIES_EXAMPLE = (
     "reading = {\"meter_id\": \"M-0042\", \"m3\": 0.742}\nprint(reading[\"meter_id\"])\nreading[\"m3\"] = 0.75\nreading[\"day\"] = 3\n"
     "print(reading[\"m3\"], len(reading))\nprint(\"district\" in reading)",
@@ -176,8 +177,8 @@ def main() -> int:
         (LABS / "prework" / f"{number}_{name}.md").write_text("\n".join(sheet), encoding="utf-8", newline="\n")
     quiz = ["# Entry quiz", "",
             "Thirteen questions, twenty minutes, without running anything and without an assistant. Eleven right",
-            "answers, with questions 11, 12 and 13 among them, mean you are ready for Day 1. Otherwise, do the",
-            "sheet of the questions you missed again (sheet 4 for question 11, sheet 5 for 12, sheet 6 for 13),",
+            "answers, with questions 11, 12 and 13 among them, mean you are ready for Day 1. Otherwise, work",
+            "through the sheets of the questions you missed (sheet 4 for question 11, 5 for 12, 6 for 13),",
             "and tell your trainer before the course starts: nobody is turned away for the result.", ""]
     answers += ["## Entry quiz", ""]
     for n, (question, options, right, why) in enumerate(QUIZ, start=1):
