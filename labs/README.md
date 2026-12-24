@@ -36,7 +36,7 @@ Give the environment a short folder of its own first, in every terminal you use 
 | `kit/` | The workspace builder: starting files (`start/`), the reference package `readcheck` (`base/`), the checks, the data generator, the tutor's recorded hints |
 | `solutions/` | A reference answer for every lab, the answers of the drills and of the pre-work, and `answer_key.md` |
 | `drills/` | The four ten-minute paper drills that open the days, done with AI off |
-| `prework/` | Exercises and an entry quiz for those who have not programmed before |
+| `prework/` | Short explanations with exercises, and an entry quiz, for those who have not programmed before |
 | `followup/` | The tracked task after the course: one new rule, with tests and a peer review |
 | `capstone/` | The capstone's brief, data, public sample tests and README template |
 | `_tools/` | Scripts that write the drills, the pre-work, the notebooks and the capstone data; a grader for the capstone; a stand-in for a hosted model |

@@ -1,7 +1,7 @@
 ---
 course: "Python for Data and AI Work"
 code: "FN-101"
-version: "2027.8.0"
+version: "2027.8.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-101/index.html"
@@ -17,7 +17,7 @@ Read, trace and debug Python by hand, then write small typed functions that grow
 
 Participants write Python the way data and AI work needs it: small typed functions over collections and files, errors that fail loudly, and code moved out of notebooks into scripts that rerun. The case is a fictional regional water utility with synthetic meter readings in comma-separated values (CSV) files and bilingual service tickets in JavaScript Object Notation (JSON) Lines. Each day opens with an AI-off drill in reading, tracing or debugging code by hand, and the labs grow into a command-line tool that validates readings, flags anomalies and writes a summary report. Arabic text normalisation and SQL are left to FN-104, version control to FN-102.
 
-**Who it is for:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
+**Who it is for:** Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -216,4 +216,4 @@ A command-line tool that loads, validates and reports on a new synthetic dataset
 
 SDAIA Academy · Data & AI Foundations Track · Python for Data and AI Work
 
-Course version 2027.8.0 · engine 1.1.2 · built 2026-12-23 · commit 44a8ae0
+Course version 2027.8.1 · engine 1.1.2 · built 2026-12-24 · commit a4c78d3

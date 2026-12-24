@@ -2,35 +2,35 @@
 
 Every output below was produced by running the snippet. Check your sheet only after you have written all your answers.
 
+Where a snippet prints several lines, the answer gives them on one line, with ` / ` between them.
+
 ## Pre-work 1: Values, names and arithmetic
 
 **1.** `1.5`. / always gives a number with a decimal point.
 
 **2.** `4 2`. // is whole division, % is the remainder.
 
-**3.** `meter-42 / 5`. + joins two strings; len counts characters.
+**3.** `meter-42 / 5`. + joins two texts; len counts characters.
 
 **4.** `0.7420.742`. The quotes make it text. Text times 2 is the text twice.
 
 **5.** `1.484`. float turns the text into a number first.
 
-**6.** `6`. A name can be bound again; += is short for the line above it.
+**6.** `6`. A name can be given a new value; += is a shorter way to write the same.
 
 **7.** `error: TypeError: can only concatenate str (not "int") to str`. Text and a number cannot be joined with +. Write "total: " + str(price): str turns the number into text.
 
 ## Pre-work 2: Conditions
 
-**1.** `normal`. 0.9 is not above 1, so the else branch runs.
+**1.** `reject`. The first true condition wins; the others are not looked at.
 
-**2.** `reject`. The first true condition wins; the others are not looked at.
+**2.** `False / True`. Comparison of text is exact: capital letters count.
 
-**3.** `False / True`. Comparison of text is exact: capital letters count.
+**3.** `True / False / False`. and needs both sides; m3 == 5 is True, and not turns it into False.
 
-**4.** `True / False / False`. and needs both sides; not turns True into False.
+**4.** `empty`. An empty text counts as false in a condition.
 
-**5.** `empty`. An empty string counts as false in a condition.
-
-**6.** `error: SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?`. = binds a name, == compares. A condition needs ==.
+**5.** `error: SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='?`. = gives a name to a value, == compares. A condition needs ==: if m3 == 5:
 
 ## Pre-work 3: Loops and lists
 
@@ -46,7 +46,7 @@ Every output below was produced by running the snippet. Check your sheet only af
 
 **6.** `3 / 2 / 1 / done`. A while loop runs as long as its condition is true.
 
-**7.** `error: IndentationError: expected an indented block after 'for' statement on line 1`. The body of a loop must be indented.
+**7.** `error: IndentationError: expected an indented block after 'for' statement on line 1`. The body of a loop must be indented: put four spaces before print.
 
 ## Pre-work 4: Dictionaries
 
@@ -104,11 +104,11 @@ It prints `['D-05', 'D-04']`. The two text methods give the clean code, and appe
 
 **1.** B. Whole division gives 3, the remainder is 1.
 
-**2.** C. The right side is computed first, then the name is bound to the result.
+**2.** C. The right side is computed first, then the result gets the name.
 
 **3.** C. Both are text, so + joins them.
 
-**4.** B. == compares; = binds a name.
+**4.** B. == compares; = gives a name to a value.
 
 **5.** A. range(4) gives 0, 1, 2, 3.
 
