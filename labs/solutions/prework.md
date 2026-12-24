@@ -2,6 +2,8 @@
 
 Every output below was produced by running the snippet. Check your sheet only after you have written all your answers.
 
+Where a snippet prints several lines, the answer gives them on one line, with ` / ` between them.
+
 ## Pre-work 1: Values, names and arithmetic
 
 **1.** `1.5`. / always gives a number with a decimal point.

@@ -242,7 +242,8 @@ def run(source: str) -> str:
 
 def main() -> int:
     answers = ["# Pre-work: answers", "",
-               "Every output below was produced by running the snippet. Check your sheet only after you have written all your answers.", ""]
+               "Every output below was produced by running the snippet. Check your sheet only after you have written all your answers.", "",
+               "Where a snippet prints several lines, the answer gives them on one line, with ` / ` between them.", ""]
     for number, name, title, items, intro, examples in PARTS:
         sheet = [f"# Pre-work {number}: {title}", "", intro, ""]
         for n, (source, why) in enumerate(examples, start=1):
