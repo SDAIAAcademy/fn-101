@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.8.1 (2026-12-24)
+
+No outcome, slide, lab task, data, checkpoint key or practice question changed.
+
+- Pre-work sheets 1 to 3 (values, conditions, loops and lists) now start with a short explanation and one or two examples with their output, as sheets 4 to 6 do. Everything their exercises use is explained in the sheet or in one before it.
+- To keep the time the same, sheet 2 has five exercises (it had six): the first, a plain `if` and `else`, is now covered by the example. The sheets take 25, 20 and 25 minutes, then 30 minutes each for sheets 4 to 6; with the set-up and the quiz the pre-work takes three and a half hours, and with the follow-up task the six self-study hours.
+- A few answers use the words of the sheets instead of terms the sheets do not explain.
+- The audience line opens with "Practitioners": people who do, or are training to do, hands-on work in the field.
+
 ## 2027.8.0 (2026-12-23)
 
 No outcome, slide text, lab task, data, checkpoint key or practice question changed.

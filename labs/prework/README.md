@@ -17,21 +17,23 @@ before the course: it is the same setup the labs use.
 
 ## The six sheets
 
-| Sheet | What it practises |
-|---|---|
-| [`1_values.md`](1_values.md) | numbers and text, names, arithmetic, turning text into a number |
-| [`2_conditions.md`](2_conditions.md) | `if`, `elif`, `else`, comparisons, `and`, `or`, `not` |
-| [`3_loops.md`](3_loops.md) | `for` over a list, `range`, a running total, `while`, positions in a list |
-| [`4_dictionaries.md`](4_dictionaries.md) | values found by a key, `in`, a list of dictionaries |
-| [`5_functions.md`](5_functions.md) | `def`, parameters, calls and arguments, `return` |
-| [`6_methods.md`](6_methods.md) | calls with a dot on text and lists: `text.strip()`, `items.append(x)` |
+| Sheet | What it teaches | Minutes |
+|---|---|---|
+| [`1_values.md`](1_values.md) | numbers and text, names, arithmetic, turning text into a number | 25 |
+| [`2_conditions.md`](2_conditions.md) | `if`, `elif`, `else`, comparisons, `and`, `or`, `not` | 20 |
+| [`3_loops.md`](3_loops.md) | `for` over a list, `range`, a running total, `while`, positions in a list | 25 |
+| [`4_dictionaries.md`](4_dictionaries.md) | values found by a key, `in`, a list of dictionaries | 30 |
+| [`5_functions.md`](5_functions.md) | `def`, parameters, calls and arguments, `return` | 30 |
+| [`6_methods.md`](6_methods.md) | calls with a dot on text and lists: `text.strip()`, `items.append(x)` | 30 |
 
-Do the sheets in order. Allow about twenty minutes for each of sheets 1 to 3 and half an hour for
-each of sheets 4 to 6, which start with a short explanation and an example: read them, run the
-example, then do the exercises. The last exercise
-of each of these sheets asks you to write a few lines yourself.
+Do the sheets in order; each uses what the sheets before it explain. Every sheet starts with a short
+explanation and one or two examples: read them, run the examples, then do the exercises. In sheets
+4 to 6, the last exercise asks you to write a few lines yourself.
 
-For each snippet: **predict first**, on paper, what it prints. Then put it in `try.py`, run it
+The minutes are a guide. The sheets take two hours and forty minutes; with half an hour to set up
+and twenty minutes for the quiz, the pre-work takes three and a half hours.
+
+For each snippet (a few lines of code): **predict first**, on paper, what it prints. Then put it in `try.py`, run it
 and compare. When your prediction was wrong, do not move on: find the line you misread. This
 habit, predicting before running, is what the first day of the course is built on.
 
